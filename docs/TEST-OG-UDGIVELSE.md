@@ -55,12 +55,12 @@ Kør en enkelt test med eksempelvis `node tests/chips.cjs`. Ved visuelle ændrin
 
 | Test | Hvad den afslører |
 | --- | --- |
-| [advanced.cjs](../tests/advanced.cjs) | Forkerte udbetalinger og husfordele ved de 36 terningepar. Afprøver også afrunding på små Lay-indsatser, Odds-råd ved lav saldo, træningskurven, temaer og offlinegenstart. |
+| [advanced.cjs](../tests/advanced.cjs) | Forkerte udbetalinger og husfordele ved de 36 terningepar. Kontrollerer strategiguidens beløb, husfordel og sprog. Afprøver også afrunding på små Lay-indsatser, Odds-råd ved lav saldo, træningskurven, temaer og offlinegenstart. |
 | [chips.cjs](../tests/chips.cjs) | Ugyldige beløb, grænser, forslag, mobilbredder, gamle gemninger, deling af solospil mellem faner, fortrydelse og Come ved lav saldo. |
 | [languages.cjs](../tests/languages.cjs) | Manglende oversættelser og pladsholdere, forkert standardsprog, gemt sprogvalg og problemer ved forskellige skærmbredder. |
 | [multiplayer.cjs](../tests/multiplayer.cjs) | Seks lokale spillere, fyldt bord, blandede sprog, individuelle saldi, adskillelse fra solo, ugyldige kommandoer og genforbindelse. |
 | [point.cjs](../tests/point.cjs) | Pointtal, næste come-out, hvilende Place, aktive Come-indsatser, gentagne gevinster og nulstilling. |
-| [tables.cjs](../tests/tables.cjs) | Kasterens egen linjeindsats, lav saldo, QR, chat, turneringsslut, revanche, værtskifte og udfald. |
+| [tables.cjs](../tests/tables.cjs) | Strategiråd til kaster og medspiller, kasterens egen linjeindsats, lav saldo, QR, chat, turneringsslut, revanche, værtskifte og udfald. |
 
 Ved fejl skal du notere testfil, første fejlmeddelelse, gren og commit. Gentag den pågældende test alene. Ved `Cannot find module 'playwright'` skal du kontrollere `NODE_PATH` i den aktuelle terminal. Ved manglende browser skal du kontrollere `CHROMIUM_PATH` eller installere Playwrights Chromium. Ved en fejl i afregningen bør du skrive de to terninger, pointtallet, saldoen og alle åbne indsatser ned før og efter kastet.
 

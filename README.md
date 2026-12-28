@@ -1,6 +1,6 @@
 # Craps på dansk og engelsk
 
-[Spil version 4.4.1](https://jasperdk.github.io/craps/?v=4.4.1) · [Fortsæt i en ny session](docs/SESSION.md) · [Plan og teststatus](PLAN.md)
+[Spil version 4.5](https://jasperdk.github.io/craps/?v=4.5) · [Fortsæt i en ny session](docs/SESSION.md) · [Plan og teststatus](PLAN.md)
 
 Lær craps ved at spille alene eller sammen med op til fem venner. Guiden forklarer dit seneste kast og viser, hvad der kan ske med dine indsatser på det næste. Spillet er gratis og kræver ingen konto.
 
@@ -62,6 +62,20 @@ Når du har Pass Line og et pointtal, tjekker guiden, om du har råd til den min
 **Hvorfor?** forklarer de afgjorte indsatser. **Chancer** viser alle 36 terningepar. **Træning** har 17 øvelser med faste eksempler og egen saldo. Vælg mellem at minimere husfordelen og at begrænse beløbet i risiko. Rigtige spil bruger tilfældige kast.
 
 **Statistik** viser separate resultater for solo, træning og spil med venner på denne enhed. Gevinstprocenten er vundne divideret med vundne og tabte. Husfordelen vægtes efter oprindelig indsats og inkluderer åbne indsatser. Kurven viser formuen inklusive bundne indsatser over op til 200 kast. I træning viser kurven 1.000 plus det samlede nettoresultat af øvelserne. Du kan nulstille tallene for hver spiltype separat.
+
+### Strategiguide
+
+Vælg **Strategiguide** under **Din guide** eller i **Indstillinger**. Funktionen er slået fra til at begynde med. Dit valg gemmes i browseren. Guiden opdaterer sit forslag efter indsatser og kast. Du placerer selv jetonerne.
+
+| Strategi | Sådan vælger guiden |
+| --- | --- |
+| Lav risiko | Foreslår bordets minimum for at starte spillet. Undlader ekstra indsatser og foreslår at sidde over, når du er medspiller uden terningerne. |
+| Matematisk optimal | Prioriterer lavest teoretisk husfordel. På et åbent hovedbord foreslår den fx Don’t Pass på come-out. Har du kun en linjeindsats og et pointtal, kan den foreslå Odds op til linjeindsatsen. |
+| Balanceret | Starter med Pass Line og begrænser hvert forslag til 10 jetoner eller bordets minimum, hvis det er højere. Odds begrænses også til linjeindsatsen. |
+
+Har du 10 på Pass Line og point 6, kan guiden foreslå 10 på Odds. Kommer 6 før 7, vinder du 12 ekstra. Kommer 7 først, taber du de ekstra 10. Husfordelen på 0 % gælder kun Odds. Tallene viser den ekstra risiko og mulige nettogevinst ved forslaget. Husfordelen beregnes før afrunding og siger ikke, hvor ofte du vinder.
+
+Guiden kan foreslå at vente eller beholde de nuværende indsatser. Hvis du er meldt klar på et vennebord, eller der kun er ekstrakast tilbage, vises ingen nye forslag. Skift til **Slået fra** for at beholde den almindelige guide alene.
 
 ## Gem eller nulstil dit spil
 

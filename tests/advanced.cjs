@@ -20,9 +20,82 @@ const server=http.createServer((req,res)=>{
  const url='http://127.0.0.1:'+server.address().port+'/craps/';
  await p.goto(url);
  await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
- await p.context().setOffline(true);await p.goto(url+'?v=4.4.1');
+ await p.context().setOffline(true);await p.goto(url+'?v=4.5');
  await p.waitForSelector('#offline');await p.waitForSelector('#pass');
  assert.equal(await p.evaluate(()=>rulesOf(s).set),'classic');
+ // The strategy guide only advises. It never submits a bet.
+ assert.equal(await p.inputValue('#strategy'),'strategyOff');
+ assert.equal(await p.textContent('#strategyAdvice'),'');
+ await p.selectOption('#strategy','lowRisk');
+ assert.match(await p.textContent('#strategyAdvice strong'),/1 på Pass Line/);
+ await p.click('#skip');
+ await p.selectOption('#strategy','optimal');
+ assert.match(await p.textContent('#strategyAdvice strong'),/1 på Don’t Pass/);
+ assert.equal(await p.locator('#strategyAdvice dd').last().textContent(),'1,36 %');
+ await p.selectOption('#strategy','balanced');
+ assert.match(await p.textContent('#strategyAdvice strong'),/10 på Pass Line/);
+ assert.deepEqual(await p.evaluate(()=>[s.cash,s.bet,s.undo,s.rolls]),[1000,{},[],0]);
+ await p.reload();
+ assert.equal(await p.inputValue('#strategy'),'balanced');
+ await p.click('#pass');
+ await p.evaluate(()=>{randDie=()=>3});
+ await p.click('#roll');
+ assert.deepEqual(await p.locator('#strategyAdvice dd').allTextContents(),['10','+12','0 %']);
+ assert.match(await p.textContent('#strategyAdvice p'),/6 kommer før 7/);
+ await p.selectOption('#strategy','lowRisk');
+ assert.match(await p.textContent('#strategyAdvice strong'),/Undlad/);
+ await p.click('#settings');await p.selectOption('#strategySetting','optimal');await p.click('#close');
+ assert.equal(await p.inputValue('#strategy'),'optimal');
+ await p.click('#odds');
+ assert.equal(await p.locator('#strategyAdvice dd').count(),0);
+ await p.click('#undo');
+ await p.selectOption('#language','en');
+ assert.match(await p.textContent('#strategyAdvice p'),/6 comes before 7/);
+ await p.click('#toggle');assert.equal(await p.isVisible('#strategyPanel'),false);
+ await p.click('#toggle');
+ for(const width of [320,390,701,820,951,1280]){
+  await p.setViewportSize({width,height:844});
+  assert.equal(await p.evaluate(()=>['#strategyPanel','#strategyAdvice'].every(k=>$(k).scrollWidth<=$(k).clientWidth)&&document.documentElement.scrollWidth<=innerWidth),true,'strategy width '+width)
+ }
+ await p.setViewportSize({width:390,height:844});
+ const recommendations=await p.evaluate(()=>{
+  const original=s;
+  try{
+   let count=0;
+   for(const set of ['classic','extended'])for(const min of [1,5,10,25])for(const fee of [0,5])
+   for(const point of [0,4,5,6,8,9,10])for(const cash of [0,1,6,10,25,30,100])
+   for(const bet of [{},{pass:10},{dont:10},{pass:30},{pass:10,odds:10}])
+   for(const mode of ['lowRisk','balanced','optimal']){
+    s={...initial(),skip:true,rules:{...defaults,set,min,fee},point,bet,cash};
+    const before=JSON.stringify(s),a=recommend(mode);
+    if(before!==JSON.stringify(s))throw Error('Recommendation changed the game');
+    if(!a?.k)continue;
+    const g=structuredClone(s);
+    if(applyMove({game:g},{kind:'add',k:a.k,v:a.v}))throw Error(JSON.stringify([s,a]));
+    if(mode==='lowRisk'&&(point||a.v!==min)||mode==='balanced'&&a.v>Math.max(10,min))throw Error('Risk cap');
+    count++
+   }
+   return count
+  }finally{s=original}
+ });
+ assert.ok(recommendations>1000);
+ const examples=await p.evaluate(()=>{
+  const original=s;
+  const pick=(bet,rules={},cash=1000,point=6)=>{
+   s={...initial(),skip:true,rules:{...defaults,set:'extended',...rules},point,bet,cash};
+   const a=recommend('optimal');
+   return a?.k?[a.k,a.v,a.profit]:null
+  };
+  try{return [pick({dont:10}),pick({dont:10},{set:'classic'}),pick({},{fee:0}),pick({}),
+   pick({pass:10},{set:'classic'},4),pick({pass:30},{set:'classic',min:25},30,5),
+   pick({c6:10},{set:'classic'},0,0),pick({pass:10,odds:10})]}
+  finally{s=original}
+ });
+ assert.deepEqual(examples,[['layOdds',10,8.33],null,['b6',1,1.2],['dc',1,1],null,['odds',26,39],null,null]);
+ console.log(recommendations,'legal strategy suggestions checked');
+ await p.selectOption('#strategy','strategyOff');
+ await p.selectOption('#language','da');
+ await p.evaluate(()=>{s=initial();localStorage.removeItem(statsKey('solo'));render()});
  const checks=await p.evaluate(()=>{
   let count=0;
   function eq(x,y,label){if(Math.abs(x-y)>1e-8||!Number.isFinite(x))throw Error(label+' '+x+' != '+y);count++}

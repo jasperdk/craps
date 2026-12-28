@@ -61,6 +61,12 @@ Ved en tekstændring skal alle sprog have samme pladsholdere. Brug spillets tal 
 
 Ved et nyt sprog skal du også gennemgå sprogmenuer, talformat og lokal dealerstemme. Tilføj en browserprofil til [sprogtesten](../tests/languages.cjs). Bevar en test med et ikke-understøttet sprog, hvis det tidligere eksempel bliver understøttet.
 
+### Strategiguide
+
+`recommend` læser den lokale spillers spil og bordets status. `blockReason` og `checkStake` udelukker lukkede felter og ugyldige beløb. `edge` sammenligner teoretisk husfordel før afrunding. På et bord med pointtal og uden egne indsatser sammenlignes et udvalg af Come, Don’t Come, Place og Buy. Buy 6 repræsenterer de gebyrfri Buy- og Lay-valg ved lighed. Med kommission har Buy 4 og Buy 10 den laveste husfordel blandt Buy og Lay.
+
+`renderStrategy` viser forslaget uden at kalde `applyMove`. `pref.strategy` er adskilt fra træningens `pref.goal`. Valget ligger i `crapsPrefs4` og sendes ikke til værten. Kontrollér både kaster og medspiller ved ændringer i `needsLine`, `shortPlayOut` eller klarmelding.
+
 ## Gemte data
 
 | Lagring | Nøgle | Indhold |

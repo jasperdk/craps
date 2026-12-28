@@ -377,6 +377,18 @@ body:not([data-theme=vegas]) aside{background:#121922c9}
 .tools button{min-width:0;padding:5px;font-size:clamp(12px,1.9cqw,16px)}
 .tools svg{width:18px;height:18px;color:var(--gold)}
 .choice{background:#172624;max-width:51%}
+#strategyPanel{grid-column:1/-1;min-width:0}
+#strategyPanel label,.setting:has(#strategySetting){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}
+#strategyPanel label{font-size:14px;font-weight:bold;color:var(--cream)}
+#strategyPanel select,#strategySetting{max-width:100%;min-height:38px;flex:1 0 auto}
+#strategyPanel select{flex-grow:0}
+#strategyAdvice:not(:empty){margin-top:10px;padding:13px 15px;border-radius:12px;border:1px solid #73e8af38;background:#73e8af0b}
+#strategyAdvice strong{display:block;color:var(--green);font-size:16px}
+#strategyAdvice p{margin-top:5px;font-size:14px}
+#strategyAdvice dl{display:flex;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;margin:10px 0 0}
+#strategyAdvice dt{font-size:12px;color:#c1d1cb}
+#strategyAdvice dd{margin:0;font-weight:bold;font-variant-numeric:tabular-nums}
+#strategyAdvice small{display:block;color:#b8c7c2;margin-top:8px;line-height:1.4}
 .tools button:hover,.lessonList button:hover,.group button:hover,.sums button:hover,[data-tool][aria-pressed=true]{color:var(--gold);border-color:#e2bf717a;background:#99733424}
 #ruleTag,#hiddenBets{width:100%;display:block;text-align:center;color:#bfccc6;font-size:13px;min-height:32px}
 #hiddenBets{color:var(--gold);font-weight:bold}
@@ -570,6 +582,16 @@ dialog [data-tool].outline{min-height:42px;width:auto;padding:6px 12px}
 <div class="content">
 <div class="step"></div>
 <div aria-live="polite" aria-atomic="true" id="lesson"></div>
+<section id="strategyPanel" hidden>
+<label><span data-i18n="strategyTitle">Strategiguide</span>
+<select class="choice" id="strategy">
+<option value="strategyOff" data-i18n="strategyOff"></option>
+<option value="lowRisk" data-i18n="lowRisk"></option>
+<option value="optimal" data-i18n="optimal"></option>
+<option value="balanced" data-i18n="balanced"></option>
+</select></label>
+<div id="strategyAdvice" aria-live="polite" aria-atomic="true"></div>
+</section>
 <div id="feedback"></div>
 <div class="outcomes"></div>
 <div class="tip"><div class="tip-title">@bulb@ <span data-i18n="tip">Godt at vide</span></div><p></p></div>
@@ -647,6 +669,27 @@ for(const el of $$('button,.metric,.tip-title,.history .mini'))el.innerHTML=el.i
 // The player's language belongs to this browser, never to a room or a saved game.
 const languages={en:{name:'English',locale:'en-US'},da:{name:'Dansk',locale:'da-DK'}};
 const messages={
+ strategyTitle:{da:'Strategiguide',en:'Strategy guide'},
+ strategyOff:{da:'Slået fra',en:'Off'},
+ lowRisk:{da:'Lav risiko',en:'Low risk'},
+ optimal:{da:'Matematisk optimal',en:'Mathematically optimal'},
+ balanced:{da:'Balanceret',en:'Balanced'},
+ suggestBet:{da:'Forslag · {0} på {1}',en:'Suggestion · {0} on {1}'},
+ suggestHold:{da:'Undlad at satse mere',en:'Skip additional bets'},
+ suggestWait:{da:'Vent med at satse',en:'Wait before betting'},
+ riskCost:{da:'Ekstra risiko',en:'Extra risk'},
+ winAmount:{da:'Mulig gevinst',en:'Possible profit'},
+ edgeAmount:{da:'Husfordel',en:'House edge'},
+ strategyMinimum:{da:'Spil bordets minimum for at begrænse dit mulige tab.',en:'Bet the table minimum to limit your possible loss.'},
+ strategyLowest:{da:'Denne indsats har den laveste husfordel blandt de tilgængelige valg.',en:'This bet has the lowest house edge among the available options.'},
+ strategyModerate:{da:'Lav husfordel med en indsats på højst 10 eller bordets minimum, hvis det er højere.',en:'Low house edge with a stake of at most 10 or the table minimum if higher.'},
+ strategyOdds:{da:'Du har {0} på {1}. De ekstra jetoner vinder, hvis {2} kommer før {3}.',en:'You have {0} on {1}. The extra chips win if {2} comes before {3}.'},
+ strategyWhole:{da:'Vælg jetonen på {0}, tryk på {2} og vælg {1} i beløbsforslagene.',en:'Select the {0} chip, tap {2} and choose {1} from the suggestions.'},
+ strategyKeep:{da:'Der er allerede {0} på bordet. Du kan lade kastet afgøre dine indsatser uden at øge risikoen.',en:'You already have {0} on the table. Let the dice play out without increasing your risk.'},
+ strategyObserve:{da:'Du kan sidde over uden at risikere flere jetoner.',en:'You can sit out without risking more chips.'},
+ strategyNoFunds:{da:'Din saldo er under bordets minimum på {0}.',en:'Your balance is below the table minimum of {0}.'},
+ strategyNoBet:{da:'Ingen nye indsatser passer til strategien lige nu.',en:'No new bets fit this strategy right now.'},
+ strategyNote:{da:'Tallene gælder kun forslaget. Husfordelen er beregnet før afrunding. Selv ved 0 % kan du tabe indsatsen.',en:'Figures apply only to this suggestion. House edge is calculated before rounding. Even at 0% you can lose the stake.'},
  classic:{"da": "Klassisk", "en": "Classic"},
  wholeSteps:{"da":"Place 6 og 8 spilles i trin på 6. På 4, 5, 9 og 10 er trinnet 5. Så giver hver gevinst hele jetoner.","en":"Place 6 and 8 in multiples of 6. For 4, 5, 9 and 10 use multiples of 5. This keeps every payout in whole chips."},
  oddsSteps:{"da":"Odds på 4 og 10 kan være ethvert helt beløb. Brug lige beløb på 5 og 9 og trin på 5 på 6 og 8.","en":"For odds on 4 or 10 use any whole amount. Use even amounts on 5 or 9 and multiples of 5 on 6 or 8."},
@@ -1674,7 +1717,7 @@ const niceCode=c=>c.match(/.{4}/g).join('-');
 const cleanName=t=>typeof t==='string'?t.normalize().replace(/[^\p{L}\p{N} ._’-]/gu,'').slice(0,16).trim():'';
 const palette=['#f0cd84','#7fe1bd','#91bffc','#eda89e','#c8b0f5','#96dbe2'];
 const theme=i=>palette[i]||palette[0];
-const inviteUrl=c=>(location.protocol==='file:'?'https://jasperdk.github.io/craps/':location.origin+location.pathname)+'?v=4.4.1#bord='+c;
+const inviteUrl=c=>(location.protocol==='file:'?'https://jasperdk.github.io/craps/':location.origin+location.pathname)+'?v=4.5#bord='+c;
 const stateKey='crapsRoomV4';
 function recall(k){try{return sessionStorage.getItem(k)}catch{return null}}
 function remember(k,v){try{if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch{}}
@@ -2448,7 +2491,7 @@ window.addEventListener('pagehide',e=>{
 function readLocal(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
 function storeLocal(k,value){try{localStorage.setItem(k,JSON.stringify(value))}catch{}}
 const settingsKey='crapsPrefs4';
-const pref={theme:'vegas',level:'beginner',goal:'edge',chips:true,voice:false,ambience:false,vibrate:false,quiet:false,...readLocal(settingsKey,{})};
+const pref={theme:'vegas',level:'beginner',goal:'edge',strategy:'strategyOff',chips:true,voice:false,ambience:false,vibrate:false,quiet:false,...readLocal(settingsKey,{})};
 let extraOpen=false,chartMode='solo',lessonIndex=0;
 const mode=()=>room?'online':'solo';
 const percent=x=>x==null?'—':fmt(100*x)+' %';
@@ -2594,7 +2637,91 @@ function lesson(i,choice){
  }
  modal(tr('training')+' · '+lessonTitle(k),html+button('train','lessons','','small-button'))
 }
+// Advisory only. A recommendation never queues a move or changes the chip.
+const strategyModes=Array.from($('#strategy').options,o=>o.value);
+function changeStrategy(e){
+ pref.strategy=e.target.value;
+ storeLocal(settingsKey,pref);
+ if(pref.strategy!=='strategyOff'&&!s.guide){
+  s.guide=true;
+  $('#dialogMain [data-act="guide"]')?.setAttribute('aria-checked','true');
+  render()
+ }else renderStrategy()
+}
+$('#strategy').onchange=changeStrategy;
+
+function recommend(strategy){
+ if(strategy==='strategyOff'||!strategyModes.includes(strategy)||shortPlayOut()||
+    room&&(room.ready||room.paused||room.transferring||room.closing||room.finished))return null;
+ const r=rulesOf(s),b=s.bet,p=s.point,total=sum(b),required=needsLine();
+ const low=strategy==='lowRisk',balanced=strategy==='balanced';
+ const hold={reason:total?'strategyKeep':'strategyNoBet'};
+ if(s.cash<r.min)return {reason:'strategyNoFunds'};
+ if(s.undo.length>=500)return {reason:'larger'};
+ const guest=room&&room.slot!==room.shooter;
+ if(low&&!required&&(guest||p||total))return hold;
+ // Start at most one position. Only add odds to a lone line bet.
+ const line=b.pass?'pass':b.dont?'dont':null;
+ const odds=p&&line&&Object.keys(b).length===1;
+ if(total&&!required&&!odds)return hold;
+ let keys;
+ if(odds)keys=[line==='pass'?'odds':'layOdds'];
+ else if(!p)keys=balanced?['pass']:['dont','pass'];
+ else keys=['b6','b4','dc','come','p6'];
+ // Prefer Buy 6 on a commission-free tie. With a fee, Buy 4 has the
+ // lowest Buy/Lay edge. Place 6 ties Place 8. Skip high-edge bets.
+ const budget=low?r.min:balanced?Math.max(10,r.min):s.cash;
+ const limit=Math.min(budget,s.cash,odds?b[line]:Infinity);
+ const candidates=[];
+ for(const k of keys){
+  if(blockReason(k))continue;
+  const amounts=chipsFor(s).filter(v=>v<=limit&&!checkStake(s,k,v));
+  let v=strategy==='optimal'&&!odds?amounts[0]:amounts.at(-1),suggested=false;
+  // A minimum of 25 can require a custom amount, e.g. Place 6 for 30.
+  if(!v&&classicTerms(s,k)){
+   const unit=classicTerms(s,k)[1],next=Math.ceil(r.min/unit)*unit;
+   if(next<=limit&&validAmount(s,k,next)&&!checkStake(s,k,next)){v=next;suggested=true}
+  }
+  if(!v)continue;
+  let rate=1;
+  if(k==='odds')rate=lineOdds(p);
+  else if(isExtra(k))rate=extraRate(k,r,p);
+  else if(k==='p6')rate=placeOdds(6);
+  candidates.push({k,v,suggested,profit:round(v*rate),edge:edge(k,r)})
+ }
+ return candidates.sort((a,b)=>a.edge-b.edge)[0]||hold
+}
+function renderStrategy(){
+ const panel=$('#strategyPanel'),box=$('#strategyAdvice'),strategy=pref.strategy;
+ panel.hidden=!s.guide;
+ $('#strategy').value=strategy;
+ const a=s.guide&&recommend(strategy);
+ let html='';
+ if(a?.k){
+  const {k,v,profit}=a,lay=k==='layOdds',odds=lay||k==='odds';
+  const bet=odds?nameOf(k)+' · '+s.point:nameOf(k);
+  let why=tr(strategy==='lowRisk'?'strategyMinimum':strategy==='balanced'?'strategyModerate':'strategyLowest');
+  if(odds){
+   const line=lay?'dont':'pass';
+   why=tr('strategyOdds',fmt(s.bet[line]),nameOf(line),lay?7:s.point,lay?s.point:7)
+  }
+  if(a.suggested)why+=' '+tr('strategyWhole',rulesOf(s).min,v,nameOf(k));
+  const metrics=[['riskCost',fmt(v)],['winAmount','+'+fmt(profit)],['edgeAmount',percent(a.edge)]];
+  html='<strong>'+tr('suggestBet',fmt(v),bet)+'</strong><p>'+why+'</p><dl>'+
+   metrics.map(([label,value])=>'<div><dt>'+tr(label)+'</dt><dd>'+value+'</dd></div>').join('')+
+   '</dl><small>'+tr('strategyNote')+'</small>'
+ }else if(a){
+  const total=sum(s.bet);
+  let why=tr(a.reason,fmt(a.reason==='strategyKeep'?total:rulesOf(s).min));
+  if(needsLine())why+=' '+lineHint();
+  else if(!total&&room&&room.slot!==room.shooter)why=tr('strategyObserve');
+  html='<strong>'+tr(total?'suggestHold':'suggestWait')+'</strong><p>'+why+'</p>'
+ }
+ if(box.innerHTML!==html)box.innerHTML=html
+}
+
 function featureRender(){
+ renderStrategy();
  const r=rulesOf(s),extended=r.set==='extended';
  if(!extended)extraOpen=false;
  document.body.dataset.theme=pref.theme;
@@ -2728,11 +2855,13 @@ window.addEventListener('offline',()=>$('#offline').hidden=false);
 window.addEventListener('online',()=>$('#offline').hidden=true);
 function moreSettings(){
  return button('tableRules')+selectField('expertise','level',['beginner','medium','expert'],pref.level)+
+ selectField('strategySetting','strategyTitle',strategyModes,pref.strategy)+
  selectField('theme','style',['vegas','riviera','club'],pref.theme)+
  ['chips','ambience','voice',...('vibrate' in navigator?['vibrate']:[])].map(k=>'<div class="setting">'+tr(k)+'<button class="switch" aria-label="'+tr(k)+'" role="switch" aria-checked="'+pref[k]+'" data-pref="'+k+'"></button></div>').join('')+
  '<p class="muted">'+tr('voiceNote')+'</p><div class="group">'+(document.fullscreenEnabled?button('fullScreen',document.fullscreenElement?'leaveFull':'fullScreen'):'')+button('install')+(swReg?.waiting&&!room&&!s.point&&!sum(s.bet)?button('update'):'')+'</div>'
 }
 function bindSettings(){
+ $('#strategySetting').onchange=changeStrategy;
  for(const [id,key] of [['theme','theme'],['expertise','level']])$('#'+id).onchange=e=>{pref[key]=e.target.value;storeLocal(settingsKey,pref);render()};
  for(const b of $$('[data-pref]'))b.onclick=()=>{
   const key=b.dataset.pref;pref[key]=!pref[key];b.setAttribute('aria-checked',pref[key]);
