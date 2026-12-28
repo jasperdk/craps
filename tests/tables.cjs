@@ -1,0 +1,72 @@
+// Two independent clients exercise the shared table through real UI events.
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {chromium}=require('playwright');
+const errors=[];
+const site='http://localhost:3000/craps/';
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
+ const ctx=await browser.newContext({locale:'da-DK',viewport:{width:390,height:844},serviceWorkers:'block'});
+ await ctx.route(site+'**',route=>route.fulfill({path:path.join(__dirname,'..','index.html'),contentType:'text/html'}));
+ async function player(name,code){
+  const p=await ctx.newPage();p.setDefaultTimeout(13000);
+  p.on('pageerror',e=>{errors.push(e.stack);console.log(e.stack)});
+  await p.addInitScript(()=>{Object.defineProperty(window,'Peer',{get:()=>undefined,set:()=>{},configurable:true})});
+  await p.goto(site+(code?'?v=4#bord='+code:''));
+  await p.evaluate(()=>{s.motion=false});
+  if(!code){
+   await p.click('#friends');await p.click('#setup summary');
+   await p.selectOption('#rule-set','extended');await p.selectOption('#limit','5')
+  }
+  await p.fill('#nickname',name);await p.click('[type=submit]');
+  return p
+ }
+ try{
+ const h=await player('Ada'),code=await h.evaluate(()=>room.code);
+ assert.equal(await h.locator('.qr svg').count(),1);
+ await h.click('[data-mp=back]');
+ const g=await player('Bo',code);await g.waitForFunction(()=>room?.entered);
+ assert.equal(await g.evaluate(()=>s.rules.set),'extended');
+ await g.click('#chat');await g.fill('#chatLine','<b>Hej!</b>');await g.click('#talk button[type=submit]');
+ await h.waitForFunction(()=>room.chat.length===1);await h.click('#chat');
+ assert.equal(await h.locator('#chatList b').count(),1);assert.match(await h.locator('#chatList').textContent(),/<b>Hej!/);
+ await h.click('#close');await g.click('#close');
+ await h.click('[data-tool=advanced]');await h.click('#horn');await h.click('#horn');await h.click('#undo');
+ assert.equal(await h.evaluate(()=>s.bet.horn),40);
+ async function roll(shooter,other,a,b){
+  const n=await shooter.evaluate(()=>s.rolls+1);
+  await h.evaluate(([a,b])=>{let seq=[a,b];randDie=()=>seq.shift()},[a,b]);
+  await other.click('#roll');await shooter.waitForFunction(()=>readyToRoll(room));
+  await shooter.click('#roll');
+  for(const p of [h,g])await p.waitForFunction(n=>s.rolls===n&&!busy,n)
+ }
+ await roll(h,g,1,1);assert.equal(await h.evaluate(()=>s.cash),1270);
+ const extra=await player('Late',code);await extra.waitForFunction(()=>!room);await extra.close();
+ await roll(h,g,3,4);assert.equal(await g.evaluate(()=>room.shooter),0);
+ await roll(h,g,3,3);await g.click('[data-tool=advanced]');await g.click('#b4');
+ await h.waitForFunction(()=>room.roster[1].bet.b4===10);
+ await roll(h,g,3,4);assert.equal(await g.evaluate(()=>room.shooter),1);
+ assert.equal(await g.evaluate(()=>s.cash),990);
+ await roll(g,h,2,2);await roll(g,h,2,2);assert.equal(await h.evaluate(()=>room.shooter),1);
+ await g.click('#passDice');await h.waitForFunction(()=>room.shooter===0);
+ await roll(h,g,4,4);await h.click('[data-tool=advanced]');await h.click('#come');
+ await roll(h,g,4,4);assert.equal(await h.evaluate(()=>room.closing&&!room.finished),true);
+ await roll(h,g,4,4);await g.waitForSelector('#ranking');
+ assert.equal(await h.evaluate(()=>s.cash),1280);
+ await g.click('#close');await h.click('[data-tool=rematch]');
+ await g.waitForFunction(()=>!room.finished&&s.rolls===0);
+ assert.equal(await h.evaluate(()=>s.cash),1000);
+ await g.click('#horn');await h.waitForFunction(()=>room.roster[1].bet.horn===40&&room.seats[1].ack===room.seq);
+ await h.click('#friends');await h.click('[data-tool=handover]');await h.click('[data-tool=commitTransfer]');
+ await g.waitForFunction(()=>room?.host&&room.roster.every(x=>x.online));
+ await h.waitForFunction(()=>room&&!room.host&&!room.paused);
+ assert.equal(await g.evaluate(()=>s.bet.horn),40);
+ assert.equal(await h.evaluate(()=>room.roster[0].name),'Bo');
+ await g.close();
+ await h.waitForFunction(()=>room?.host,{},{timeout:32000});
+ assert.equal(await h.evaluate(()=>room.roster.find(p=>p.name==='Bo').bet.horn),40);
+ assert.deepEqual(errors,[]);
+ console.log('Passed QR, chat, shared advanced bets, locked entry, shooter rotation, tournament play-out, rematch, handover and host loss.');
+ }catch(e){for(const p of ctx.pages())console.log(await p.evaluate(()=>[room?.host,room?.status,room?.seq,room?.shooter,s.rolls,s.bet,room?.roster,document.querySelector('#modalHeading')?.textContent]));throw e}
+ finally{await browser.close()}
+})()

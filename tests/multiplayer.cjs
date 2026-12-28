@@ -11,7 +11,7 @@ const errors=[];
  const site='http://localhost:3000/';
  await ctx.route(site+'**',route=>route.fulfill({path:path.join(__dirname,'..','index.html'),contentType:'text/html'}));
  async function open(name,code){
-  const p=await ctx.newPage();p.setDefaultTimeout(12000);p.on('pageerror',e=>errors.push(String(e)));
+  const p=await ctx.newPage();p.setDefaultTimeout(12000);p.on('pageerror',e=>errors.push(e.stack));
   await p.goto(site);await p.evaluate(()=>{window.Peer=undefined});await p.click('#friends');
   if(code){await p.click('[data-mp=join]');await p.fill('#enterCode',code)}
   await p.fill('#nickname',name);await p.click('button[type=submit]');
@@ -41,8 +41,8 @@ const errors=[];
  assert.match(await h.locator('#feedback').textContent(),/Du tabte 10/);
  await guests[0].selectOption('#language','da');
  console.log('full table blocked, all payouts and mixed languages OK');
- await guests[0].evaluate(()=>send(room.conn,{t:'move',kind:'add',turn:0,k:'field',v:10}));
- await guests[0].evaluate(()=>send(room.conn,{t:'move',kind:'add',turn:1,k:'pass',v:-500}));
+ await guests[0].evaluate(()=>send(room.conn,{t:'move',match:room.match,kind:'add',turn:0,k:'field',v:10}));
+ await guests[0].evaluate(()=>send(room.conn,{t:'move',match:room.match,kind:'add',turn:1,k:'pass',v:-500}));
  await guests[0].click('#field');await guests[0].waitForFunction(()=>s.bet.field===10);
  assert.equal(await guests[0].evaluate(()=>s.cash),1010);
  await guests[0].reload();await guests[0].click('[type=submit]');

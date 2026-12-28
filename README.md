@@ -1,64 +1,64 @@
 # Craps på dansk og engelsk
 
-[Spil på GitHub Pages](https://jasperdk.github.io/craps/?v=3) · [Udviklingsplan](PLAN.md)
+[Spil på GitHub Pages](https://jasperdk.github.io/craps/?v=4) · [Plan og teststatus](PLAN.md)
 
-Lær craps ved at spille med 1.000 virtuelle jetoner. Guiden forklarer hvert kast, viser hvad der afgør din indsats og giver råd om sandsynligheder og husets fordel.
+Vælg en jeton, tryk på **Pass Line** og derefter **Kast terninger**. Du får 1.000 virtuelle jetoner uden pengeværdi. På første kast vinder 7 og 11, mens 2, 3 og 12 taber. Et andet tal bliver dit pointtal. Ram det før 7 for at vinde.
 
-![Det grønne crapsbord med terninger, jetoner og dansk spilguide](bord.png)
+![Crapsbordet med fælles kast, jetoner og individuel guide](bord.png)
 
-## Vælg sprog
+## Vælg bord
 
-Første gang følger spillet browserens sprog. Dansk og engelsk understøttes. Alle andre sprog giver engelsk. Skift med **DA / EN** øverst på bordet, i indstillingerne eller i invitationen. Browseren husker dit valg, hvis lokal lagring er tilladt.
+Tryk på **Klassisk** under jetonerne eller **Indstillinger → Bordregler**. Vælg **Klassisk** eller **Udvidet**, og tryk **Anvend**. Du kan skifte mellem runder, når alle indsatser er afgjort eller fjernet. På et fællesbord træffer værten valget i oprettelsesvinduet.
 
-Hver spiller vælger sit eget sprog. Du kan skifte midt i en runde og læse tidligere kast på det valgte sprog. Felter som **Pass Line** og **Come** har samme navn på begge sprog.
+| Bord | Væddemål |
+| --- | --- |
+| Klassisk | Pass Line, Don’t Pass, Odds på Pass Line, Come, Don’t Come, Field og Place |
+| Udvidet | Alle klassiske samt Hardways, Any Seven, Any Craps, Horn, Buy, Lay og Odds på Don’t Pass |
+
+**Flere felter** og **Hovedbord** skifter mellem de to dele af et udvidet bord. Du kan se indsatser på den anden del under jetonerne. Navnene beskriver udvalget i spillet. Fysiske casinoer kan tilbyde begge udvalg og forskellige regler.
+
+- I solo åbner Don’t Pass og Field efter én runde, Place efter to og Come og Don’t Come efter tre. Vælg **Spring introen over** for at åbne hovedbordet straks.
+- **Horn ×4** satser én jeton på hvert af tallene 2, 3, 11 og 12. Ved træf trækkes de tre tabte dele fra gevinsten.
+- Hardways, Buy, Lay og Place er på pause ved come-out. Alle gevinster afregnes én gang. Indsatsen kommer retur. Der afrundes til to decimaler pr. indsats.
+- Bordreglerne bestemmer minimum pr. felt, højeste ekstra risiko på Odds, udbetalingen på Field ved 12 og kommission ved gevinst. Buy beregner gebyret af indsatsen og Lay af bruttogevinsten.
+
+## Lær spillet
+
+**Hvorfor?** forklarer de afgjorte indsatser. **Chancer** viser alle 36 terningepar. **Træning** har 17 øvelser med faste eksempler og egen saldo. Vælg mellem at minimere husfordelen og at begrænse beløbet i risiko. Rigtige spil bruger tilfældige kast.
+
+**Statistik** viser separate resultater for solo, træning og spil med venner på denne enhed. Gevinstprocenten er vundne divideret med vundne og tabte. Husfordelen vægtes efter oprindelig indsats og inkluderer åbne indsatser. Kurven viser formuen inklusive bundne indsatser over op til 200 kast. Statistik starter med den nye version og kan nulstilles pr. spiltype.
 
 ## Spil med venner
 
-To til seks spillere deler bord og terningekast. Hver spiller har sin egen saldo, sine egne indsatser og sin egen guide. Alle væddemål er åbne fra start, så længe kastets fase tillader dem.
+1. Vælg **Spil med venner**, skriv dit navn og vælg bordtype. Åbn **Bordregler · Spilform** for at vælge fri leg eller en turnering på 5, 10 eller 20 runder.
+2. Vælg **Opret privat bord**. Del link, kode eller QR-kode med op til fem venner. Brug den samme version af spillet.
+3. Tryk på en spiller for at se indsatser. I kan chatte, reagere med emoji eller slå chat fra. Værten kan fjerne en spiller.
+4. Alle undtagen kasteren vælger **Klar** før hvert kast. Man kan sidde over eller vælge **Ret indsats**. Kasteren kaster, og værten afregner. 7 med aktivt pointtal giver turen videre. Kasteren kan også give terningerne videre frivilligt.
+5. Turneringer låser deltagerlisten ved første kast. Ved rundeloftet returneres frie indsatser, og bundne spilles færdig. Højeste formue vinder, og ved lighed deler spillerne førstepladsen. Værten kan starte en revanche.
 
-1. Værten vælger **Spil med venner**, skriver sit navn og trykker på **Opret privat bord**.
-2. Del invitationslinket eller bordkoden med vennerne. Med en kode vælger de **Spil med venner → Deltag**.
-3. Læg jetoner på bordet. Prikkerne viser de andre spilleres farver. Tryk på en spiller for at se alle indsatser.
-4. Alle gæster trykker **Klar** før hvert kast. Man kan godt sidde over. Tryk på **Ret indsats** for at ændre en klarmelding.
-5. Værten trykker **Kast terninger**, når alle er klar. Ved første kast skal mindst én spiller have satset.
+Gå til bordmenuen og vælg **Giv værtsrollen videre**, inden du lukker værtens fane. Værtskiftet kræver, at alle spillere er online og har kvitteret for den seneste tilstand. Vent på genforbindelse. Ved et uventet udfald forsøger en reservevært at overtage. En afbrudt plads er reserveret i 90 sekunder. Når du forlader bordet, får du dit solospil tilbage.
 
-**Hold værtens fane åben.** Bordet findes i værtens browser. Hvis værten lukker eller genindlæser siden, ophører spillet. Ved et kort afbrud forsøger gæster automatisk at genoprette forbindelsen. Værten holder en afbrudt plads i 90 sekunder og kan fjerne en spiller fra bordmenuen. Når du forlader fællesbordet, får du dit solospil tilbage.
+Del kun invitationen med venner, du stoler på. Alle med koden kan tilslutte sig et åbent bord og se saldi og indsatser. WebRTC kan vise deltagernes IP-adresser. Reserveværten modtager en kopi af bordets tilstand inklusive genforbindelsesnøgler i hukommelsen. Chat gemmes kun midlertidigt ved bordet. Brug et kaldenavn.
 
-Del kun koden med venner, du stoler på. Alle med koden kan deltage, og deltagerne kan se hinandens spillernavne, saldi og indsatser. WebRTC kan vise IP-adresser mellem deltagere. Hvis forbindelsen fejler, skal du kontrollere, at værtens fane stadig er åben, og eventuelt prøve et andet netværk. Nogle netværk blokerer WebRTC.
+## Sprog, grafik og mobil
 
-## Spil alene
+Ved første besøg vælger spillet dansk eller engelsk ud fra browserens sprog med engelsk som reserve. **DA / EN** gemmer dit eget valg. Alle kan skifte sprog uafhængigt. Tilføj nye sprog under `languages` og `messages` i HTML-filen. Bevar pladsholdere som `{0}`.
 
-Hent [index.html](index.html) med GitHubs **Download raw file**, og åbn filen i en browser. Grafik, lyde og spillogik er samlet i filen, så du kan spille offline uden installation.
+Under **Indstillinger** kan du vælge vejledningsniveau, Las Vegas, Monte Carlo eller VIP, 3D-fysik, vibration og separate lyde. Dealeren anvender kun en lokal stemme på det valgte sprog. Teksten vises også uden stemme. Fuldskærm og vibration afhænger af browseren.
 
-1. Vælg en jeton, og tryk på **Pass Line**.
-2. Tryk på **Kast terninger**. På første kast vinder 7 og 11, mens 2, 3 og 12 taber.
-3. Andre summer bliver dit pointtal. Ram det igen før 7 for at vinde.
+Åbn siden online én gang for at gemme den til offlinebrug. Brug **Installér spillet** eller browserens installationsmenu. På iOS vælger du **Del → Føj til hjemmeskærm** i Safari. Solo fungerer offline. Du kan også hente [index.html](index.html) som rå fil og åbne den direkte uden installation.
 
-## Flere væddemål i solospil
+## Drift og begrænsninger
 
-Når du har en indsats på Pass Line og et pointtal, kan du lægge en ekstra indsats på **Odds**.
+GitHub Pages leverer statiske filer. [PeerJS 1.5.5](https://github.com/peers/peerjs) og PeerJS Cloud formidler forbindelser. I samme browser kan spillet bruge BroadcastChannel. Ved overtagelse prøver reserveværten at registrere det samme Peer-ID eller få en eksklusiv Web Lock ved lokale borde. Der er ingen central database eller ny betalt tjeneste. Hvis reserveværten også forsvinder, den fælles tjeneste er nede, eller forbindelsen blokeres, kan bordet gå tabt. En ændring, som endnu ikke er nået til reserveværten, kan gå tabt ved nedbrud.
 
-| Afsluttede runder | Nye felter |
-| --- | --- |
-| 1 | Don’t Pass og Field |
-| 2 | Place på 4, 5, 6, 8, 9 og 10 |
-| 3 | Come og Don’t Come |
-
-Tryk på et låst felt for at læse reglerne. Du kan også åbne alle felter under **Indstillinger**. Nogle indsatser kræver stadig et aktivt pointtal.
-
-Solospillet gemmer saldo og de seneste 40 kast lokalt, hvis browseren tillader det. Jetoner har ingen pengeværdi.
-
-## Teknik
-
-Spillet er én HTML-fil med CSS og JavaScript. Multiplayer bruger [PeerJS 1.5.5](https://github.com/peers/peerjs) med PeerJS Cloud til at etablere WebRTC-forbindelser. To faner i samme browser kan bruge BroadcastChannel. Værtens browser validerer hver indsats og afregner alle spillere ud fra samme kast. Der er ingen central database. Solo kræver ingen forbindelse til PeerJS.
-
-PeerJS er indlejret med sin MIT-licens. Terningekast bruger browserens Web Crypto API. Skrifttypen Noto Serif Display er indlejret med sin SIL Open Font License i HTML-filen.
-
-For at tilføje et sprog angiver du sprogets navn og talformat i `languages` i `index.html` og tilføjer en oversættelse under hver nøgle i `messages`. Bevar pladsholdere som `{0}` og `{1}`. Sprogmenuerne dannes automatisk.
+[QR Code Generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4 genererer koder lokalt. [cannon-es](https://github.com/pmndrs/cannon-es) 0.20.0 simulerer kastet. Resultatet fastsættes med browserens Web Crypto API før animationen. MIT-licenserne og Noto Serif Displays SIL Open Font License er indlejret. Versionsnummeret i `sw.js` skal ændres ved hver ny udgivelse for at opdatere offlinekopien.
 
 ## Test
 
-Testene kræver Node.js, Playwright og Chromium. Sæt eventuelt miljøvariablen `CHROMIUM_PATH` til en lokalt installeret Chromium.
+Brug Node.js, Playwright og Chromium. Angiv eventuelt `CHROMIUM_PATH` til en lokal Chromium-installation.
 
-- `node tests/languages.cjs` kontrollerer browserens sprog, engelsk som reservesprog, sprogskift, gemte spil, invitationer, afregning og layout på 12 skærmbredder.
-- `node tests/multiplayer.cjs` tester et bord med seks spillere i samme browser, herunder forskellige sprog, afregning, ugyldige indsatser og genoprettelse efter genindlæsning.
+- `node tests/languages.cjs` tester sprog, gemte spil, invitationer og 12 skærmbredder.
+- `node tests/advanced.cjs` tester afregning og husfordel, alle øvelser, statistik, mobilvisning og offline genstart.
+- `node tests/multiplayer.cjs` tester seks spillere, blandede sprog, kontrol af ugyldige indsatser og genforbindelse.
+- `node tests/tables.cjs` tester QR, chat, en turnering, turfordeling, revanche, værtskifte og lukning af værtens fane.
