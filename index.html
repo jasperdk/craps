@@ -107,7 +107,9 @@ main{padding:clamp(22px,4.2vh,52px) 0 32px;display:grid;grid-template-columns:mi
 .chip:hover{translate:0 -4px}
 .c1{--light:#fffdf0;--dark:#bcb9af;--ink:#212426;--stripe:#35383a}
 .c5{--light:#f6524a;--dark:#a3101a}
+.c6{--light:#aa75f3;--dark:#59218d}
 .c10{--light:#4298f6;--dark:#0a408e}
+.c12{--light:#ffe292;--dark:#df8f22;--stripe:#582f14;--ink:#301c0e}
 .c25{--light:#37bd82;--dark:#06613a}
 .c100{--light:#50545d;--dark:#101114}
 .marker .chip{width:5.1cqw;font-size:1.8cqw}
@@ -466,6 +468,24 @@ dialog [data-tool].outline{min-height:42px;width:auto;padding:6px 12px}
  #extras .bet{font-size:clamp(10px,2.9cqw,14px)}
  .controls #roll{gap:4px}
 }
+.controls.classic .rack{gap:1.55cqw}
+.controls.classic .rack .chip{width:6.7cqw;font-size:2.25cqw}
+.controls.classic #roll{width:26%;gap:1cqw;font-size:clamp(14px,2.1cqw,20px)}
+#stakeHelp{border:1px solid #e8c06966;border-radius:14px;padding:14px 16px;background:#1f2c27}
+#stakeHelp p{font-size:14px;margin:4px 0;color:var(--cream)}
+#stakeHelp strong{color:var(--gold)}
+#stakeHelp .group{margin:10px 0 0}
+#stakeHelp .group button{color:var(--gold);border-color:#e8c06966;min-height:42px}
+#stakeHelp .group button:hover{background:#e8c06922}
+#stakeHelp .small-button{padding:5px}
+@container (max-width:560px){
+ .controls.classic{display:grid;grid-template-columns:1fr 2fr;gap:14px 10px;padding-top:8px}
+ .controls.classic .rack{grid-column:1/-1;grid-row:1;justify-content:space-between;padding:0 1.5cqw}
+ .controls.classic .rack .chip{width:11.5cqw;font-size:4cqw}
+ .controls.classic #roll{width:100%;height:46px;min-height:46px;font-size:16px}
+ .controls.classic .undo{flex-direction:row;font-size:13px;gap:7px;min-height:44px}
+ .controls.classic .undo span{display:inline;font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -505,6 +525,7 @@ dialog [data-tool].outline{min-height:42px;width:auto;padding:6px 12px}
 <div class="rack" role="group" data-aria-label="chooseChip"></div>
 <button id="roll" class="primary">@dice@<span data-i18n="roll">Kast terninger</span></button>
 </div>
+<div id="stakeHelp" aria-live="polite" hidden></div>
 <div>
  <p id="dealerCaption" aria-live="polite" hidden></p>
  <div class="tools">
@@ -627,6 +648,21 @@ for(const el of $$('button,.metric,.tip-title,.history .mini'))el.innerHTML=el.i
 const languages={en:{name:'English',locale:'en-US'},da:{name:'Dansk',locale:'da-DK'}};
 const messages={
  classic:{"da": "Klassisk", "en": "Classic"},
+ wholeSteps:{"da":"Place 6 og 8 spilles i trin på 6. På 4, 5, 9 og 10 er trinnet 5. Så giver hver gevinst hele jetoner.","en":"Place 6 and 8 in multiples of 6. For 4, 5, 9 and 10 use multiples of 5. This keeps every payout in whole chips."},
+ oddsSteps:{"da":"Odds på 4 og 10 kan være ethvert helt beløb. Brug lige beløb på 5 og 9 og trin på 5 på 6 og 8.","en":"For odds on 4 or 10 use any whole amount. Use even amounts on 5 or 9 and multiples of 5 on 6 or 8."},
+ unitError:{"da":"Vælg et beløb, der er deleligt med {0}, så gevinsten bliver i hele jetoner.","en":"Choose a multiple of {0} so the payout is in whole chips."},
+ unitExample:{"da":"{0} betaler {1} til {2}. En indsats på {3} giver {4} i gevinst.","en":"{0} pays {1} to {2}. A stake of {3} wins {4}."},
+ unitStep:{"da":"Brug trin på {0} for at få hele jetoner i gevinst.","en":"Use multiples of {0} to win whole chips."},
+ unitAdd:{"da":"Læg {0}","en":"Add {0}"},
+ unitMore:{"da":"Du har {0} på feltet. Vælg, hvor meget du vil tilføje.","en":"You have {0} on this bet. Choose how much to add."},
+ unitWait:{"da":"Der er ikke plads til et gyldigt beløb inden for saldoen og bordets grænser.","en":"No valid amount fits your balance and the table limits."},
+ oldStake:{"da":"Vi har ført {0} jetoner tilbage til din saldo fra tidligere Place- eller Odds-indsatser, der ikke passer til de nye beløbstrin.","en":"We returned {0} chips to your balance from previous Place or Odds bets that no longer fit the required multiples."},
+ settleRoll:{"da":"Ekstrakast","en":"Extra roll"},
+ settleCome:{"da":"Saldoen er under bordets minimum. Ekstrakast afgør dine bundne Come-indsatser uden at starte en ny runde eller trække flere jetoner.","en":"Your balance is below the table minimum. Extra rolls settle locked Come bets without starting a round or costing more chips."},
+ tableShort:{"da":"Ingen har råd til en ny linjeindsats. Brug ekstrakast til at afgøre de bundne Come-indsatser.","en":"Nobody can cover a new line bet. Use extra rolls to settle locked Come bets."},
+ outOfFunds:{"da":"Ingen har jetoner nok til bordets minimum, og alle indsatser er afgjort.","en":"Everyone is below the table minimum and all bets are settled."},
+ noOdds:{"da":"Den mindste mulige Odds-indsats er {0}. Din saldo eller grænsen for Odds er for lav. Du kan fortsætte med Pass Line alene.","en":"The smallest possible Odds bet is {0}. Your balance or odds limit is too low. You can continue with Pass Line alone."},
+ waitReturn:{"da":"Venter på, at en medspiller kommer tilbage.","en":"Waiting for another player to reconnect."},
  lineRequired:{"da":"Som kaster skal du satse på Pass Line eller Don’t Pass før hvert come-out.","en":"As the shooter, bet on Pass Line or Don’t Pass before every come-out."},
  lineFunds:{"da":"Tag en fri indsats hjem under Mine indsatser for at få råd til en linjeindsats.","en":"Take down a free bet under My bets to fund your line bet."},
  passIfShort:{"da":"Du kan også give terningerne videre.","en":"You can also pass the dice."},
@@ -728,7 +764,7 @@ const messages={
  tourney:{"da": "Runde {0} af {1}", "en": "Round {0} of {1}"},
  format:{"da": "Spilform", "en": "Format"},
  roundLimit:{"da": "{0} runder", "en": "{0} rounds"},
- tourneyInfo:{"da": "Turneringer starter med 1.000 hver. Første kast låser deltagerlisten. Ved rundeloftet returneres frie indsatser, og bundne spilles færdig. Højeste formue vinder.", "en": "Tournaments start with 1,000 each. The first roll locks entries. At the limit, free bets return and locked bets play out. Highest wealth wins."},
+ tourneyInfo:{"da": "Turneringer starter med 1.000 hver. Første kast låser deltagerlisten. Ved rundeloftet returneres frie indsatser, og bundne spilles færdig. På Klassisk slutter turneringen også, hvis alle er under bordets minimum og alle indsatser er afgjort. Højeste formue vinder.", "en": "Tournaments start with 1,000 each. The first roll locks entries. At the limit, free bets return and locked bets play out. Classic also ends the tournament if everyone is below the minimum and all bets have settled. Highest wealth wins."},
  matchLocked:{"da": "Turneringen er i gang. Kun tidligere deltagere kan vende tilbage.", "en": "Tournament in progress. Only returning players can rejoin."},
  matchOver:{"da": "Der er lukket for nye indsatser.", "en": "No new bets are allowed."},
  refunded:{"da": "Returneret ved rundeloftet", "en": "Refunded at round limit"},
@@ -904,7 +940,7 @@ const messages={
  empty:{"da": "Din saldo er under bordets minimum", "en": "Your balance is below the table minimum"},
  resetHelp:{"da": "Tryk på <em>Nyt spil</em> for at begynde igen med 1.000 virtuelle jetoner.", "en": "Tap <em>New game</em> to start again with 1,000 virtual chips."},
  observe:{"da": "Du kan følge med", "en": "You can watch"},
- observeText:{"da": "Du har ingen hele jetoner tilbage. Du kan stadig følge bordets kast.", "en": "You have no whole chips left. You can still watch the rolls."},
+ observeText:{"da": "Din saldo er under bordets minimum. Du kan stadig følge bordets kast.", "en": "Your balance is below the table minimum. You can still watch the rolls."},
  youReady:{"da": "Du er klar", "en": "You’re ready"},
  waitHost:{"da": "Kasteren kaster for alle. Tryk på Ret indsats for at ændre dit valg.", "en": "The shooter rolls for everyone. Tap Edit bets to make changes."},
  readyHelp:{"da": "Tryk på Klar, når kasteren må kaste.", "en": "Tap Ready when the shooter can roll."},
@@ -1028,10 +1064,10 @@ const messages={
  rulesIntro:{"da": "Vælg en jeton og tryk på et felt. De fleste væddemål afgøres af summen. På Hardways tæller det også, om du slår et par. Jetoner har ingen pengeværdi.", "en": "Pick a chip and tap a bet. Most bets depend on the total. Hardways also depend on rolling doubles. Chips have no cash value."},
  rulesFirst:{"da": "Start på Pass Line. Markøren viser OFF ved første kast, også kaldet come-out. Du vinder på 7 eller 11 og taber på 2, 3 eller 12.", "en": "Start on Pass Line. The puck shows OFF on the first roll, called the come-out roll. You win on 7 or 11 and lose on 2, 3 or 12."},
  rulesPoint:{"da": "Slår du 4, 5, 6, 8, 9 eller 10, er det dit pointtal. Markøren viser ON. Kast videre, indtil du rammer tallet igen (gevinst) eller 7 (tab). Så starter et nyt come-out.", "en": "If you roll 4, 5, 6, 8, 9 or 10, that number becomes the point. The puck shows ON. Keep rolling until you hit the point again (win) or roll 7 (loss). A new come-out roll follows."},
- rulesChips:{"da": "Hvert tryk lægger endnu en jeton. Fortryd fjerner seneste jeton før kastet. Under Mine indsatser kan du se og fjerne frie indsatser. Pass Line og Come er bundet, når deres pointtal er sat.", "en": "Each tap adds a chip. Undo removes the last chip before the roll. Open My bets to view your bets and remove any that are unlocked. Pass Line and Come are locked once their points are set."},
- rulesPay:{"da": "En gevinst på 3 til 2 giver 15 ekstra for en indsats på 10. Vi afrunder til to decimaler pr. indsats. På Klassisk bliver vindende Place-indsatser stående. På Udvidet får du også Place-indsatsen tilbage. Du kan kun vælge én side af linjen ad gangen.", "en": "A payout of 3 to 2 gives you 15 in profit on a bet of 10. Each payout is rounded to two decimal places. Winning Place bets stay up on Classic. On Extended you also get your Place stake back. You can bet on only one side of the line at a time."},
+ rulesChips:{"da": "Vælg en jeton og tryk på et felt. Hvis du får beløbsforslag, skal du vælge et beløb, før du satser. Fortryd fjerner det senest tilføjede beløb før kastet. Under Mine indsatser kan du se og fjerne frie indsatser. Pass Line og Come er bundet, når deres pointtal er sat.", "en": "Select a chip and tap a bet. If amounts are suggested, choose one to place the bet. Undo removes the last amount added before the roll. Open My bets to view your bets and remove any that are unlocked. Pass Line and Come are locked once their points are set."},
+ rulesPay:{"da": "En gevinst på 3 til 2 giver 15 ekstra for en indsats på 10. På Klassisk vinder du hele jetoner, og vindende Place-indsatser bliver stående. På Udvidet afrundes hver gevinst til to decimaler, og du får også Place-indsatsen tilbage. Du kan kun vælge én side af linjen ad gangen.", "en": "A payout of 3 to 2 gives you 15 in profit on a bet of 10. Classic pays in whole chips and winning Place bets stay up. Extended rounds each payout to two decimal places and also returns your Place stake. You can bet on only one side of the line at a time."},
  rulesOnline:{"da": "Opret et bord, og del linket eller koden. I får hver 1.000 jetoner og adgang til alle væddemål. Farvede prikker viser de andre spilleres felter. Tryk på en spiller for at se beløbene.", "en": "Create a table and share its link or code. Each player gets 1,000 chips and access to all bets. Colored dots show where other players have bet. Tap a player to see the amounts."},
- rulesReady:{"da": "Alle undtagen kasteren trykker Klar. Ved 7 med aktivt pointtal går turen videre. Du kan også give terningerne videre. Værten styrer afregningen.", "en": "Everyone except the shooter taps Ready. A 7 with the point on passes the dice. You can also pass them voluntarily. The host settles all bets."},
+ rulesReady:{"da": "Mindst to spillere skal være tilsluttet. Alle tilsluttede spillere undtagen kasteren trykker Klar. Ved 7 med aktivt pointtal går turen videre. Du kan også give terningerne videre. Værten styrer afregningen.", "en": "At least two players must be connected. All connected players except the shooter tap Ready. A 7 with the point on passes the dice. You can also pass them voluntarily. The host settles all bets."},
  rulesLevels:{"da": "Odds åbner ved et pointtal på Pass Line. Efter én afsluttet runde åbner Field og Don’t Pass, efter to åbner Place og efter tre åbner Come og Don’t Come. Du kan åbne alt under Indstillinger. Nogle felter kræver stadig et aktivt pointtal.", "en": "Odds become available when you have a point on Pass Line. One completed round unlocks Field and Don’t Pass, two unlock Place and three unlock Come and Don’t Come. You can unlock everything in Settings. Some bets still require an active point."},
  rulesWays:{"da": "Der er 36 lige sandsynlige kombinationer. Tabellen viser antal kombinationer for hver sum.", "en": "Two dice have 36 equally likely combinations. Here’s how many add up to each total."},
  rulesPairs:{"da": "2 og 12 · 1 hver<br>3 og 11 · 2 hver<br>4 og 10 · 3 hver<br>5 og 9 · 4 hver<br>6 og 8 · 5 hver<br>7 · 6", "en": "2 and 12 · 1 each<br>3 and 11 · 2 each<br>4 and 10 · 3 each<br>5 and 9 · 4 each<br>6 and 8 · 5 each<br>7 · 6"},
@@ -1068,7 +1104,7 @@ $('#language').onchange=e=>changeLanguage(e.target.value);
 function languageField(){
  return '<label class="setting">'+tr('language')+'<select id="dialogLang">'+langOptions()+'</select></label>'
 }
-const values=[1,5,10,25,100], numbers=[4,5,6,8,9,10];
+const values=[1,5,6,10,12,25,100], extendedValues=[1,5,10,25,100], numbers=[4,5,6,8,9,10];
 const bar='<span class="bar inline">Bar '+icon('six')+icon('six')+'</span>';
 const field='<span class="ring">2</span><span>3</span><span>4</span><span class="label">Field</span><span>9</span><span>10</span><span>11</span><span class="ring">12</span>';
 const titles={pass:'Pass Line',dont:'Don’t Pass',odds:'Odds',field:'Field',come:'Come',dc:'Don’t Come'};
@@ -1103,9 +1139,18 @@ function sound(type){
 const variants={set:['classic','extended'],min:[1,5,10,25],max:[1,2,3,5],field12:[2,3],fee:[5,0]};
 const defaults={set:'classic',min:1,max:2,field12:2,fee:5};
 const rulesOf=g=>g.rules||defaults;
+const chipsFor=g=>rulesOf(g).set==='classic'?values:extendedValues;
 const missingLine=g=>rulesOf(g).set==='classic'&&!g.point&&!g.bet.pass&&!g.bet.dont;
+// Do not start a new round without a line. If nobody can fund one,
+// let existing locked Come bets settle, with no new bets or points.
+function shortPlayOut(){
+ if(room?.closing||!missingLine(s))return false;
+ const players=room?room.roster:[s];
+ return players.some(p=>sum(p.bet)>0)&&players.every(p=>
+  p.cash<rulesOf(s).min&&Object.keys(p.bet).every(k=>/^c\d+$/.test(k)))
+}
 function needsLine(){
- return missingLine(s)&&(!room||(!room.closing&&room.slot===room.shooter))
+ return missingLine(s)&&!shortPlayOut()&&(!room||(!room.closing&&room.slot===room.shooter))
 }
 function lineHint(){
  if(!unlocked())return tr('passFirst');
@@ -1150,13 +1195,55 @@ function edge(k,r=defaults){
  }
 }
 function amountFor(k,v){return k==='horn'?4*v:v}
+// Numerator = profit, denominator = stake. Use the same terms for
+// validation, teaching examples and settlement.
+function terms(k,point){
+ const place=/^p\d+$/.test(k),n=place?+k.slice(1):point;
+ if(!numbers.includes(n))return;
+ if(place)return n===6||n===8?[7,6]:n===5||n===9?[7,5]:[9,5];
+ if(k==='odds')return n===6||n===8?[6,5]:n===5||n===9?[3,2]:[2,1]
+}
+function classicTerms(g,k){return rulesOf(g).set==='classic'?terms(k,g.point):null}
+function validAmount(g,k,v){
+ if(chipsFor(g).includes(v))return true;
+ const ratio=classicTerms(g,k);
+ return !!ratio&&Number.isInteger(v)&&v>0&&v<=100&&v%ratio[1]===0
+}
 function checkStake(g,k,v){
  const rule=rulesOf(g);
+ const unit=classicTerms(g,k)?.[1];
+ if(unit&&((g.bet[k]||0)+v)%unit!==0)return ['unitError',unit];
  if(!g.bet[k]&&v<rule.min)return ['minimum',rule.min];
  if(g.cash<v)return ['shortFunds',g.cash];
  if(['odds','layOdds'].includes(k)){
   const cap=rule.max*g.bet[k==='odds'?'pass':'dont'];
   if(v+(g.bet[k]||0)>cap)return ['maxOdds',cap]
+ }
+}
+function stakeExample(k,point,amount){
+ const [pay,unit]=terms(k,point);
+ return tr('unitExample',k==='odds'?'Odds · '+point:nameOf(k),pay,unit,fmt(amount),fmt(amount/unit*pay))
+}
+let stakeOffer;
+function suggestStake(k,selected,reason){
+ const [,unit]=classicTerms(s,k),held=s.bet[k]||0;
+ const choices=[];
+ for(let v=unit;v<=100;v+=unit)if(!checkStake(s,k,v))choices.push(v);
+ const nearest=choices.sort((a,b)=>Math.abs(a-selected)-Math.abs(b-selected)||a-b).slice(0,3).sort((a,b)=>a-b);
+ $('#snack').hidden=true;
+ const panel=$('#stakeHelp');
+ stakeOffer={game:s,turn:s.rolls,chip:s.chip,lang,cash:s.cash,match:room?.match};
+ const tip=reason[0]==='unitError'?tr('unitStep',unit):moveError(reason);
+ panel.innerHTML='<div class="flex between"><strong>'+nameOf(k)+' · '+tip+'</strong><button class="small-button" data-dismiss>'+tr('close')+'</button></div>'+
+  '<p>'+stakeExample(k,s.point,nearest[0]||unit)+'</p>'+
+  (held&&nearest.length?'<p>'+tr('unitMore',fmt(held))+'</p>':'')+
+  (nearest.length?'<div class="group">'+nearest.map(v=>'<button data-amount-choice="'+v+'">'+tr('unitAdd',fmt(v))+'</button>').join('')+'</div>':'<p>'+tr('unitWait')+'</p>');
+ panel.hidden=false;
+ panel.scrollIntoView({block:'nearest'});
+ panel.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  panel.hidden=true;
+  if(b.dataset.amountChoice)add(k,Number(b.dataset.amountChoice))
  }
 }
 const baseCells=[...numbers.map(n=>['p'+n,n]),['dc','Don’t Come '+bar],['come','Come'],['field',field],['dont','Don’t Pass '+bar],['pass','Pass Line'],['odds','Odds']];
@@ -1183,10 +1270,13 @@ function blockReason(k,state=s){
 function blocked(k){
  const reason=blockReason(k);return reason?tr(...reason):''
 }
-function add(k){
+function add(k,v=s.chip){
+ $('#stakeHelp').hidden=true;
  if(room&&locked())return;
  if(blocked(k))return explain(k);
- const m={kind:'add',k,v:s.chip};
+ const reason=checkStake(s,k,amountFor(k,v));
+ if(reason&&classicTerms(s,k))return suggestStake(k,v,reason);
+ const m={kind:'add',k,v};
  if(room)return playMove(m);
  const err=applyMove({game:s},m);if(err)return flash(moveError(err));
  sound('chip');render()
@@ -1202,12 +1292,13 @@ function undo(){
 function randDie(){
  const v=new Uint8Array(1);do{crypto.getRandomValues(v)}while(v[0]>=252);return v[0]%6+1
 }
-function lineOdds(n){return n===4||n===10?2:n===5||n===9?1.5:6/5}
-function placeOdds(n){return n===4||n===10?9/5:n===5||n===9?7/5:7/6}
-function resolve(a,b,state=s){
+function lineOdds(n){const [pay,unit]=terms('odds',n);return pay/unit}
+function placeOdds(n){const [pay,unit]=terms('p'+n);return pay/unit}
+function resolve(a,b,state=s,playOut=false){
  const n=a+b,p=state.point,was=state.rounds,r=rulesOf(state);
- const end=p?n===7||p===n:!numbers.includes(n);
- const next=p?(end?0:p):(end?0:n);
+ // Extra rolls settle locked Come bets only. There is no new come-out.
+ const end=!playOut&&(p?n===7||p===n:!numbers.includes(n));
+ const next=playOut?0:p?(end?0:p):(end?0:n);
  let net=0;const items=[];
  function settle(k,rate,keep=false){
   const v=state.bet[k];if(!v)return;
@@ -1221,7 +1312,7 @@ function resolve(a,b,state=s){
  if(end){
   const win=p?n===p:n===7||n===11;
   settle('pass',win?1:-1);settle('dont',!p&&n===12?0:win?-1:1);
-  settle('odds',win?lineOdds(p):-1);settle('layOdds',win?-1:1/lineOdds(p))
+  if(p){settle('odds',win?lineOdds(p):-1);settle('layOdds',win?-1:1/lineOdds(p))}
  }
  for(const x of numbers){
   if(x!==n&&n!==7)continue;
@@ -1242,7 +1333,7 @@ function resolve(a,b,state=s){
    settle(k,k==='come'?(plus?1:-1):n===12?0:plus?-1:1)
   }
  }
- const rec={a,b,n,net,items,p,next,end,r:was+1,open:{...state.bet}};
+ const rec={a,b,n,net,items,p,next,end,playOut,r:playOut?was:was+1,open:{...state.bet}};
  state.log.unshift(rec);state.log=state.log.slice(0,40);state.point=next;
  state.rolls++;if(end)state.rounds++;state.undo=[];
  return rec
@@ -1261,7 +1352,7 @@ function roll(){
   return flash(unlocked()?tr('betFirst'):tr('passFirst'))
  }
  const a=randDie(),b=randDie();
- const rec=resolve(a,b);
+ const rec=resolve(a,b,s,shortPlayOut());
  record(s,rec,'solo',makeCode());
  showResult(rec)
 }
@@ -1339,6 +1430,10 @@ function coach(){
   h=tr(r&&!r.p?'pointNow':'pointIs',p);
   txt=tr(b.pass?'passPoint':b.dont?'dontPoint':'tablePoint',p);
   tip=b.pass&&!b.odds?tr('oddsTip'):tr('pointWays',6-Math.abs(7-p),p);
+  if(b.pass&&!b.odds&&classicTerms(s,'odds')){
+   const unit=classicTerms(s,'odds')[1],minimum=Math.ceil(rulesOf(s).min/unit)*unit;
+   tip=checkStake(s,'odds',minimum)?tr('noOdds',minimum):tip+' '+tr('oddsSteps')
+  }
   if(b.odds)tip=tr('extraOdds',fmt(round(lineOdds(p)*b.odds)),p)
  }
  if(s.undo.length){
@@ -1348,6 +1443,7 @@ function coach(){
    txt=k==='field'?tr('fieldBet'):k==='odds'?tr('oddsBet',fmt(b.odds),p):k.startsWith('p')?tr('placeBet',k.slice(1),fmt(round(b[k]*placeOdds(+k.slice(1))))):tr(k==='come'?'comeBet':'dcBet');
    if(k==='come'||k==='dc')tip=tr('comeTip');
    if(/^p\d/.test(k))tip=tr(rulesOf(s).set==='classic'?'staysUp':'placeTip');
+   if(classicTerms(s,k))tip=stakeExample(k,p,b[k])+' '+tip;
    if(k==='field')tip=tr('fieldTip')
   }
  }
@@ -1365,7 +1461,7 @@ function coach(){
    tip=tr('manageTip')
   }
  }
- const moved=r?.items.find(i=>i.delta===undefined);
+ const moved=r?.items.find(i=>i.delta===undefined&&b[i.k[0]+r.n]);
  if(!s.undo.length&&moved){
   h=tr('comeOn',nameOf(moved.k),r.n);
   txt=moved.k==='come'?tr('comeGoal',r.n,7):tr('comeGoal',7,r.n)
@@ -1377,11 +1473,15 @@ function coach(){
  }
  if(s.cash<rulesOf(s).min&&!amt&&!p){h=tr('empty');txt=tr('resetHelp')}
  if(room){
-  if(s.cash<rulesOf(s).min&&!amt){h=tr('observe');txt=tr('observeText')}
+  if(s.cash<rulesOf(s).min&&!amt){h=tr('observe');txt=tr('observeText')+(needsLine()?' '+tr('passIfShort'):'')}
   if(guest){
    if(room.ready){h=tr('youReady');txt=tr('waitHost')}
    else txt+=' '+tr('readyHelp')
   }else if(room.roster.length===1){h=tr('inviteTitle');txt=tr('inviteText')}
+ }
+ if(shortPlayOut()){
+  h=tr('playOut');txt=tr(room?'tableShort':'settleCome');tip=tr('comeStays');
+  if(guest)txt+=' '+tr(room.ready?'waitHost':'readyHelp')
  }
  if(needsLine()&&amt)txt+=' '+lineHint();
  $('.step').hidden=!(s.guide&&(intro||firstResult));
@@ -1395,15 +1495,24 @@ function coach(){
  $('.guide-footer').hidden=!amt&&$('#skip').hidden
 }
 function render(){
+ // A remote player betting or getting ready must not dismiss a local choice.
+ const o=stakeOffer;
+ if(!o||o.game!==s||o.turn!==s.rolls||o.chip!==s.chip||o.lang!==lang||o.cash!==s.cash||o.match!==room?.match||room?.ready||room?.paused)$('#stakeHelp').hidden=true;
+ const chips=chipsFor(s);
+ if(!chips.includes(s.chip))s.chip=Math.max(10,rulesOf(s).min);
+ $('.controls').classList.toggle('classic',rulesOf(s).set==='classic');
  $('#cash').textContent=fmt(s.cash);$('#total').textContent=fmt(sum(s.bet));
- $('#round').textContent=tr('round',s.rounds+1);
- $('#phase').textContent=s.point?'Point '+s.point:'Come-out';
+ $('#round').textContent=tr('round',room?.closing||shortPlayOut()?s.rounds:s.rounds+1);
+ $('#phase').textContent=room?.finished?tr('endMatch'):room?.closing||shortPlayOut()?tr('settleRoll'):s.point?'Point '+s.point:'Come-out';
  $('#puck').textContent=s.point?'ON':'OFF';$('#puck').classList.toggle('on',!!s.point);
  const r=s.log[0];dice(r?.a||5,r?.b||3);
  $('.rollvals').innerHTML=Array.from({length:5},(_,i)=>'<span class="'+(!i&&r?'latest':'')+'">'+(s.log[i]?.n||'–')+'</span>').join('');
  $('#toggle').setAttribute('aria-checked',s.guide);
  $('#sound').innerHTML=icon(pref.muted?'mute':'sound');$('#sound').title=pref.muted?tr('unmute'):tr('mute');$('#sound').setAttribute('aria-pressed',!pref.muted);
- for(const el of $$('.rack button'))el.setAttribute('aria-pressed',+el.dataset.v===s.chip);
+ for(const el of $$('.rack button')){
+  el.hidden=!chips.includes(+el.dataset.v);
+  el.setAttribute('aria-pressed',+el.dataset.v===s.chip)
+ }
  $$('.otherBets').forEach(node=>node.remove());
  const odds=!!(s.point&&(s.bet.pass||room?.roster.some(p=>p.bet.odds)));
  $('#odds').hidden=!odds;$('#pass').classList.toggle('short',odds);
@@ -1422,7 +1531,7 @@ function render(){
   el.setAttribute('aria-label',el.title+(v?' · '+tr(onHold(k,s.point)?'onHold':'bet')+' '+fmt(v):''));
   const previous=Number(el.dataset.amount||0);
   el.dataset.amount=v;
-  el.querySelector('.marker').innerHTML=extra+(v?chip(values.filter(x=>x<=v).at(-1),fmt(v)):'');
+  el.querySelector('.marker').innerHTML=extra+(v?chip(chips.filter(x=>x<=v).at(-1),fmt(v)):'');
   const top=el.querySelector('.marker .chip');
   if(top){
    top.classList.toggle('off',onHold(k,s.point));
@@ -1434,7 +1543,7 @@ function render(){
  }
  $('#undo').disabled=!s.undo.length;
  $('#roll').disabled=false;$('#roll').classList.toggle('active',!!(sum(s.bet)||s.point));
- $('#roll span').textContent=s.cash<rulesOf(s).min&&!s.point&&!sum(s.bet)?tr('newGame'):tr('roll');
+ $('#roll span').textContent=s.cash<rulesOf(s).min&&!s.point&&!sum(s.bet)?tr('newGame'):shortPlayOut()?tr('settleRoll'):tr('roll');
  $('#roll .icon').outerHTML=icon(room&&room.slot!==room.shooter?(room.ready?'undo':'check'):'dice');
  if(room)renderTable();
  coach();featureRender();save();
@@ -1463,7 +1572,7 @@ function rules(){
 function historyLog(){
  modal(tr('history'),s.log.length?'<p>'+tr('historyIntro')+'</p>'+s.log.map(r=>
   '<div class="entry"><div class="flex between"><b>'+r.a+' + '+r.b+' = '+r.n+'</b><span>'+tr('round',r.r)+'</span><b class="'+(r.net>0?'win':r.net<0?'loss':'')+'">'+
-  (r.net>0?'+':'')+fmt(r.net)+'</b></div><p>'+(r.items.length?breakdown(r):tr('noneSettled'))+' · '+(r.end?tr('ended'):'Point '+r.next)+'</p></div>'
+  (r.net>0?'+':'')+fmt(r.net)+'</b></div><p>'+(r.items.length?breakdown(r):tr('noneSettled'))+' · '+(r.playOut?tr('settleRoll'):r.end?tr('ended'):'Point '+r.next)+'</p></div>'
  ).join(''):'<p>'+tr('historyEmpty')+'</p>')
 }
 function free(k){
@@ -1524,7 +1633,7 @@ const niceCode=c=>c.match(/.{4}/g).join('-');
 const cleanName=t=>typeof t==='string'?t.normalize().replace(/[^\p{L}\p{N} ._’-]/gu,'').slice(0,16).trim():'';
 const palette=['#f0cd84','#7fe1bd','#91bffc','#eda89e','#c8b0f5','#96dbe2'];
 const theme=i=>palette[i]||palette[0];
-const inviteUrl=c=>(location.protocol==='file:'?'https://jasperdk.github.io/craps/':location.origin+location.pathname)+'?v=4.3#bord='+c;
+const inviteUrl=c=>(location.protocol==='file:'?'https://jasperdk.github.io/craps/':location.origin+location.pathname)+'?v=4.4#bord='+c;
 const stateKey='crapsRoomV4';
 function recall(k){try{return sessionStorage.getItem(k)}catch{return null}}
 function remember(k,v){try{if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch{}}
@@ -1626,7 +1735,10 @@ function report(p){
  const who=p.slot===room.slot?' ('+tr('you')+')':'';
  return '<b>'+p.name+who+'</b><small>'+tr('funds',fmt(p.cash),fmt(sum(p.bet)))+'</small>'
 }
-function statusOf(p){return !p.online?tr('offline'):p.slot===room.roster[0].slot?tr('host'):p.ready?tr('ready'):tr('choosing')}
+function statusOf(p){
+ if(!p.online)return tr('offline');
+ return p.ready?tr('ready'):p.slot===room.roster[0].slot?tr('host'):tr('choosing')
+}
 function updateRoster(){
  if(!room||!$('#roster'))return;
  $('#roster').innerHTML=room.roster.map(p=>'<div class="flex rosterEntry">'+playerBadge(p)+'<div class="identity">'+report(p)+'<small>'+statusOf(p)+' · '+(Object.entries(p.bet).map(([k,v])=>nameOf(k)+' '+fmt(v)).join(', ')||tr('noBet'))+'</small></div>'+
@@ -1650,7 +1762,7 @@ function showBets(r){
  }
 }
 function renderTable(){
- const r=room,host=r.slot===r.shooter;
+ const r=room,shooter=r.slot===r.shooter;
  showBets(r);
  $('#tableInfo').hidden=false;
  $('#friends').classList.add('live');$('#friends span').textContent=tr('tableCount',r.roster.length);
@@ -1660,15 +1772,18 @@ function renderTable(){
  const waiting=r.roster.filter(p=>p.slot!==r.shooter&&p.online&&!p.ready);
  const canRoll=readyToRoll(r);
  $('#tableStatus').textContent=(r.status?tr(r.status):'')||(r.roster.length===1?tr('sharePrompt'):
-  host?(needsLine()?lineHint():waiting.length?tr('waitingFor',waiting.map(p=>p.name).join(', ')):tr('allReady')):
+  !hasCompany(r)?tr('waitReturn'):shooter?(needsLine()?lineHint():waiting.length?tr('waitingFor',waiting.map(p=>p.name).join(', ')):tr('allReady')):
   r.ready?tr('hostRolls',r.roster.find(p=>p.slot===r.shooter)?.name):tr('chooseBet'));
- $('#roll span').textContent=host?(r.roster.length===1?tr('inviteFriends'):canRoll?tr('roll'):tr('waiting')):r.paused?tr('reconnect'):r.ready?tr('edit'):tr('ready');
- if(r.finished)$('#roll span').textContent=tr('ranking');
+ $('#roll span').textContent=shooter?(r.roster.length===1?tr('inviteFriends'):canRoll?tr(shortPlayOut()||r.closing?'settleRoll':'roll'):tr('waiting')):r.paused?tr('reconnect'):r.ready?tr('edit'):tr('ready');
+ if(r.finished){
+  $('#roll span').textContent=tr('ranking');
+  $('#tableStatus').textContent=tr('endMatch')
+ }
  if(r.paused)$('#roll span').textContent=tr('reconnect');
- $('#roll').disabled=!!r.transferring||!!(host&&!r.finished&&!r.paused&&r.roster.length>1&&!canRoll);
+ $('#roll').disabled=!!r.transferring||!!(shooter&&!r.finished&&!r.paused&&r.roster.length>1&&!canRoll);
  $('#roll').classList.toggle('active',!$('#roll').disabled&&!r.ready);
  $('#undo').disabled=!s.undo.length||r.ready||r.paused;
- $('#invite').innerHTML=icon('link')+(host?tr('invite'):tr('viewTable'));
+ $('#invite').innerHTML=icon('link')+(r.host?tr('invite'):tr('viewTable'));
  updateRoster()
 }
 $('#players').onclick=showRoom;
@@ -1684,7 +1799,7 @@ function applyMove(seat,m){
  if(room?.closing)return ['matchOver'];
  if(seat.ready)return ['unready'];
  if(m.kind==='add'){
-  if(!cells.some(([key])=>key===k)||!values.includes(m.v))return ['unknownBet'];
+  if(!cells.some(([key])=>key===k)||!validAmount(g,k,m.v))return ['unknownBet'];
   const error=blockReason(k,g);if(error)return error;
   const err=checkStake(g,k,v);if(err)return err;
   if(g.undo.length>=500)return ['larger'];
@@ -1701,6 +1816,7 @@ function applyMove(seat,m){
 }
 function moveError(reason){
  const [key,value]=Array.isArray(reason)?reason:[];
+ if(key==='unitError'&&[2,5,6].includes(value))return tr(key,value);
  return ['matchOver','removeLay','needDont','onlyExtended','minimum','levelOne','levelMany','needPass','waitStart','waitPoint','oneLine','oneCome','unready','unknownBet','shortFunds','maxOdds','larger','cantChange'].includes(key)?
  tr(key,Number.isFinite(value)?fmt(value):''):tr('cantChange')
 }
@@ -1725,8 +1841,9 @@ function rotate(r){
  r.shooter=nextSeat(r.seats,r.shooter);
  for(const p of r.seats)p.ready=false
 }
+const hasCompany=r=>r.roster.some(p=>p.online&&p.slot!==r.shooter);
 function readyToRoll(r){
- return !r.finished&&r.roster.some(p=>p.online&&p.slot===r.shooter)&&r.roster.length>1&&r.roster.filter(p=>p.online&&p.slot!==r.shooter).every(p=>p.ready)
+ return !r.finished&&r.roster.some(p=>p.online&&p.slot===r.shooter)&&hasCompany(r)&&r.roster.filter(p=>p.online&&p.slot!==r.shooter).every(p=>p.ready)
 }
 function tableAction(){
  const r=room;
@@ -1745,7 +1862,8 @@ function hostRoll(r){
  // During tournament play-out no new bets can be placed.
  const shooter=r.seats.find(p=>p.slot===r.shooter);
  if(!shooter)return;
- if(!r.closing&&missingLine(shooter.game)){
+ const playOut=!!r.closing||shortPlayOut();
+ if(!playOut&&missingLine(shooter.game)){
   if(shooter.slot===r.slot)flash(lineHint());
   else send(shooter.conn,{t:'needBet'});
   return
@@ -1756,7 +1874,7 @@ function hostRoll(r){
   return
  }
  const a=randDie(),b=randDie(),sevenOut=s.point&&a+b===7;
- for(const seat of r.seats){resolve(a,b,seat.game);seat.ready=false}
+ for(const seat of r.seats){resolve(a,b,seat.game,playOut);seat.ready=false}
  if(sevenOut)rotate(r);
  if(r.limit&&s.rounds>=r.limit){
   r.closing=true;
@@ -1771,7 +1889,6 @@ function hostRoll(r){
    }
    rec.open={...g.bet}
   }
-  r.finished=r.seats.every(p=>!sum(p.game.bet))
  }
  sync(r,true)
 }
@@ -1790,6 +1907,7 @@ function rankings(){
  const entries=r.roster.map(p=>({...p,wealth:round(p.cash+sum(p.bet))})).sort((a,b)=>b.wealth-a.wealth);
  const top=entries[0].wealth;
  modal(tr('ranking'),'<div id="ranking"><p>'+matchLabel(r)+'</p>'+
+ (r.finished&&s.rounds<r.limit?'<p>'+tr('outOfFunds')+'</p>':'')+
  (r.finished?'<h3>'+tr('champion',entries.filter(p=>p.wealth===top).map(p=>p.name).join(' · '))+'</h3>':'')+
  '<table><thead><tr><th>'+tr('players')+'</th><th>'+tr('wealth')+'</th><th>'+tr('profit')+'</th></tr></thead><tbody>'+
  entries.map(p=>'<tr><td>'+p.name+'</td><td>'+fmt(p.wealth)+'</td><td>'+signed(round(p.wealth-1000))+'</td></tr>').join('')+'</tbody></table>'+
@@ -1799,14 +1917,14 @@ function matchLabel(r){
  return !r.limit?tr('freePlay'):r.finished?tr('endMatch'):r.closing?tr('playOut'):tr('tourney',Math.min(r.limit,s.rounds+1),r.limit)
 }
 function passDice(r,slot){
- if(r.paused||r.transferring||r.finished||slot!==r.shooter||r.roster.length<2)return;
+ if(r.paused||r.transferring||r.finished||slot!==r.shooter||!hasCompany(r))return;
  if(r.host){rotate(r);sync(r)}else send(r.conn,{t:'passDice',turn:s.rolls,match:r.match})
 }
 function socialRender(r){
  const shooter=r.roster.find(p=>p.slot===r.shooter);
  if(!shooter)return;
  $('#shooter').textContent=tr('shooter',shooter.name);
- $('#passDice').hidden=r.slot!==r.shooter||r.roster.length<2||!!r.finished;
+ $('#passDice').hidden=r.slot!==r.shooter||!hasCompany(r)||!!r.finished;
  $('#rank').textContent=matchLabel(r)+' · '+tr('ranking');
  $('#chat').textContent=tr('chat')+(r.unread&&!pref.quiet?' ('+r.unread+')':'');
  if($('#modal').open&&$('#ranking')){if(!r.finished&&$('[data-tool=rematch]'))closeModal();else rankings()};
@@ -1880,6 +1998,11 @@ function sync(r,rolled=false){
   if(!r.restoreTurn)rotate(r)
  }else r.restoreTurn=false;
  r.roster=r.seats.map(({name,game,slot,ready,online})=>({name,slot,ready,online,cash:game.cash,bet:game.bet,net:game.log[0]?.net||0}));
+ // Check again when a player leaves during the final play-out.
+ if(r.limit&&!s.point&&r.roster.every(p=>!sum(p.bet))&&
+    (r.closing||rulesOf(s).set==='classic'&&r.roster.every(p=>p.cash<rulesOf(s).min))){
+  r.closing=true;r.finished=true
+ }
  r.ready=r.seats[0].ready;
  const backup=r.seats.slice(1).find(p=>p.online);
  r.backupSlot=backup?.slot;
@@ -2015,12 +2138,27 @@ function showRoll(r){
  showResult(rec);
  if(r.finished)rankings()
 }
-function validSnapshot(x){
+// Only the amount actually added this turn can be undone. Old Classic
+// stacks may have a legal total but contain individual chips that no longer fit.
+function safeUndo(g){
+ const left={...g.bet},invalid=new Set();
+ for(const [k,v] of g.undo){
+  const unit=classicTerms(g,k)?.[1]||1;
+  if(!cells.some(([key])=>key===k)||!(left[k]>=v)||v%unit||
+    (g.point&&['pass','dont'].includes(k)))invalid.add(k);
+  else left[k]-=v
+ }
+ return g.undo.filter(([k])=>!invalid.has(k))
+}
+function validSnapshot(x,legacy=false){
  const g=x.game,keys=[...cells.map(c=>c[0]),...numbers.flatMap(n=>['c'+n,'d'+n])];
  const ok=n=>Number.isFinite(n)&&n>=0;
  const bets=b=>b&&typeof b==='object'&&!Array.isArray(b)&&Object.entries(b).every(([k,v])=>keys.includes(k)&&ok(v));
  return Array.isArray(x.list)&&x.list.length>0&&x.list.length<=6&&x.list.every(p=>p&&Number.isInteger(p.slot)&&p.slot>=0&&p.slot<6&&p.name&&p.name===cleanName(p.name)&&ok(p.cash)&&bets(p.bet)&&Number.isFinite(p.net))&&
- x.list.some(p=>p.slot===x.slot)&&g&&validRules(g.rules)&&ok(g.cash)&&bets(g.bet)&&Array.isArray(g.undo)&&g.undo.every(a=>Array.isArray(a)&&keys.includes(a[0])&&values.includes(a[0]==='horn'?a[1]/4:a[1]))&&Number.isInteger(g.rolls)&&ok(g.rounds)&&[0,...numbers].includes(g.point)&&
+ x.list.some(p=>p.slot===x.slot)&&g&&validRules(g.rules)&&ok(g.cash)&&bets(g.bet)&&Array.isArray(g.undo)&&g.undo.every(a=>Array.isArray(a)&&keys.includes(a[0])&&validAmount(g,a[0],a[0]==='horn'?a[1]/4:a[1]))&&
+ (!g.bet.odds||g.point&&g.bet.pass)&&(!g.bet.layOdds||g.point&&g.bet.dont)&&
+ (legacy||safeUndo(g).length===g.undo.length&&Object.entries(g.bet).every(([k,v])=>v%(classicTerms(g,k)?.[1]||1)===0))&&
+ Number.isInteger(g.rolls)&&ok(g.rounds)&&[0,...numbers].includes(g.point)&&
  Array.isArray(g.log)&&g.log.length<=40&&g.log.every(y=>y&&[y.a,y.b].every(d=>Number.isInteger(d)&&d>0&&d<7)&&y.n===y.a+y.b&&ok(y.r)&&ok(y.p)&&ok(y.next)&&(!y.open||bets(y.open))&&Number.isFinite(y.net)&&Array.isArray(y.items)&&y.items.every(i=>i&&keys.includes(i.k)&&(i.v===undefined||ok(i.v))&&(i.delta===undefined||Number.isFinite(i.delta))))
 }
 function receiveState(r,x){
@@ -2103,6 +2241,7 @@ function hostDown(r){
  render();
  clearTimeout(r.retry);r.retry=setTimeout(()=>hostNetwork(r),6000)
 }
+const tableProtocol=5;
 function accept(r,c){
  let seat;
  const pending=setTimeout(()=>{if(!seat)c.close()},22000);
@@ -2119,7 +2258,7 @@ function accept(r,c){
   if(!seat){
    if(m.t!=='hello'||typeof m.token!=='string'||!/^[A-Z2-9]{24}$/.test(m.token)||!cleanName(m.name))return;
    clearTimeout(pending);
-   if(m.version!==4||r.transferring)return send(c,{t:'outdated'});
+   if(m.version!==tableProtocol||r.transferring)return send(c,{t:'outdated'});
    const existing=r.seats.find(p=>p.token===m.token);
    if(!existing&&r.limit&&s.rolls)return send(c,{t:'matchLocked'});
    if(!existing&&r.seats.length>=6){send(c,{t:'full'});return setTimeout(()=>c.close(),400)}
@@ -2174,7 +2313,7 @@ function joinNetwork(r){
    const msg={outdated:tr('outdated'),matchLocked:tr('matchLocked'),full:tr('full'),end:tr('closed'),removed:tr('removed'),replaced:tr('replaced')}[m.t];
    if(typeof msg==='string')depart(msg,false)
   });
-  const hello=()=>send(c,{t:'hello',version:4,token:r.token,name:r.name});
+  const hello=()=>send(c,{t:'hello',version:tableProtocol,token:r.token,name:r.name});
   if(c.open)hello();else c.on('open',hello)
  };
  const remote=()=>{
@@ -2296,8 +2435,8 @@ function extraHelp(k,r=rulesOf(s),point=s.point||6){
 function helpText(k){
  if(isExtra(k))return extraHelp(k);
  if(k==='field')return tr('fieldRule',rulesOf(s).field12);
- if(k==='odds')return tr('oddsRule',rulesOf(s).max);
- if(k==='place'||family(k)==='place')return tr('help_place')+' '+tr(rulesOf(s).set==='classic'?'staysUp':'comesDown');
+ if(k==='odds')return tr('oddsRule',rulesOf(s).max)+(rulesOf(s).set==='classic'?' '+tr('oddsSteps'):'');
+ if(k==='place'||family(k)==='place')return tr('help_place')+' '+(rulesOf(s).set==='classic'?tr('wholeSteps')+' '+tr('staysUp'):tr('comesDown'));
  return tr('help_'+(helpKeys.includes(k)?k:'place'))
 }
 function ledger(i,r){
@@ -2374,7 +2513,10 @@ function lesson(i,choice){
  lessonIndex=i;const [k,p,a,b,other]=lessons[i],key=k==='point'?'pass':k;
  const r={...rulesOf(s),min:1},options=i%2?[other,key]:[key,other];
  if(options.some(isExtra))r.set='extended';
- const risk=x=>x===key?20:10;
+ const risk=x=>{
+  const unit=classicTerms({rules:r,point:p},x)?.[1]||1;
+  return Math.ceil((x===key?20:10)/unit)*unit
+ };
  let html='<div class="small">'+tr('demo')+' · '+(p?'Point '+p:'Come-out')+'</div><p>'+(isExtra(key)?extraHelp(key,r,p):helpText(key))+'</p>'+
  '<p>'+tr('chooseGoal',tr(pref.goal))+'</p>';
  const base=k==='odds'?'Pass Line · 20':k==='layOdds'?'Don’t Pass · 20':k==='come'?'Pass Line · 10':'';
@@ -2421,13 +2563,14 @@ function featureRender(){
  }
  if(last?.items.length)$('#feedback').insertAdjacentHTML('beforeend','<details><summary>'+tr('why')+'</summary>'+breakdown(last)+'</details>');
  if(sum(s.bet))$('#feedback').insertAdjacentHTML('beforeend',openSummary(s.bet,s.point));
+ if(shortPlayOut()&&!sum(s.bet))$('.outcomes').hidden=true;
  if(room?.closing){
-  $('#lesson').innerHTML='<h1>'+matchLabel(room)+'</h1><p>'+tr(room.finished?'endMatch':'lockedBets')+'</p>';
+  $('#lesson').innerHTML='<h1>'+matchLabel(room)+'</h1>'+(room.finished?'':'<p>'+tr('lockedBets')+'</p>');
   $('.outcomes').hidden=true;$('.tip').hidden=true
  }
  if(pref.level!=='beginner')$('.tip').hidden=true;
  if(pref.level==='expert'){$('.step').hidden=true;$('.outcomes').hidden=true}
- $('#lesson').hidden=pref.level==='expert'&&!!last&&!!sum(s.bet)&&!room?.closing;
+ $('#lesson').hidden=pref.level==='expert'&&!!last&&!!sum(s.bet)&&!room?.closing&&!shortPlayOut();
  const selector=room&&room.shooter!==undefined;
  $('#social').hidden=!selector;
  if(selector)socialRender(room);
@@ -2479,7 +2622,7 @@ function outputResult(r){
 function flyChip(from,to,v){
  if(!from||!to||!to.offsetWidth||!from.offsetWidth||!s.motion||!Element.prototype.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const x=from.getBoundingClientRect(),y=to.getBoundingClientRect();
- const node=document.createElement('span');node.className='chip flyer c'+(values.filter(t=>t<=v).at(-1)||1);
+ const node=document.createElement('span');node.className='chip flyer c'+(chipsFor(s).filter(t=>t<=v).at(-1)||1);
  node.textContent=fmt(v);document.body.append(node);
  const at=(p,scale)=>'translate('+(p.left+p.width/2-16)+'px,'+(p.top+p.height/2-16)+'px) scale('+scale+')';
  const move=node.animate([{transform:at(x,.7)},{transform:at(y,1),opacity:.1}],{duration:420,easing:'ease-in-out'});
@@ -2543,15 +2686,25 @@ function bindSettings(){
  }
 }
 
+let returned=0;
 try{const saved=JSON.parse(localStorage.getItem('crapsDK1'));if(saved){
  const game={...initial(),...saved,rules:saved.rules||defaults};
  const list=[{name:'Solo',cash:game.cash,slot:0,net:0,bet:game.bet}];
- if(validSnapshot({game,list,slot:0})&&values.includes(game.chip))s=game;
+ if(validSnapshot({game,list,slot:0},true)&&values.includes(game.chip)){
+  for(const [k,v] of Object.entries(game.bet)){
+   const unit=classicTerms(game,k)?.[1];
+   if(unit&&v%unit){returned+=v;delete game.bet[k]}
+  }
+  game.cash=round(game.cash+returned);
+  game.undo=safeUndo(game);
+  s=game
+ }
  else localStorage.setItem('crapsBackup',JSON.stringify(saved))
 }}catch{}
 
 localize();
 render();
+if(returned)flash(tr('oldStake',fmt(returned)));
 checkInvite();
 </script>
 </body>

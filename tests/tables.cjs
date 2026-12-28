@@ -12,7 +12,7 @@ const site='http://localhost:3000/craps/';
   const p=await ctx.newPage();p.setDefaultTimeout(13000);
   p.on('pageerror',e=>{errors.push(e.stack);console.log(e.stack)});
   await p.addInitScript(()=>{Object.defineProperty(window,'Peer',{get:()=>undefined,set:()=>{},configurable:true})});
-  await p.goto(site+(code?'?v=4.3#bord='+code:''));
+  await p.goto(site+(code?'?v=4.4#bord='+code:''));
   await p.evaluate(()=>{s.motion=false});
   if(!code){
    await p.click('#friends');await p.click('#setup summary');
@@ -38,17 +38,34 @@ const site='http://localhost:3000/craps/';
  await shooter.click('#undo');await shooter.click('#dont');
  await shooter.waitForFunction(()=>s.bet.dont===10);await shooter.click('#roll');
  await owner.waitForFunction(()=>s.point===6);await shooter.waitForFunction(()=>s.point===6);
- await owner.click('#p6');await owner.click('#roll');
- await shooter.click('#p6');await shooter.waitForFunction(()=>s.bet.p6===10&&readyToRoll(room));
+ await owner.click('[data-v="12"]');await owner.click('#p6');
+ await shooter.click('#p6');await owner.click('#roll');
+ await shooter.waitForFunction(()=>readyToRoll(room));
+ await shooter.click('[data-amount-choice="12"]');await shooter.waitForFunction(()=>s.bet.p6===12&&readyToRoll(room));
  await shooter.click('#roll');
- for(const p of [owner,shooter])await p.waitForFunction(()=>s.rolls===2&&!s.point&&s.bet.p6===10);
- assert.equal(await owner.evaluate(()=>s.cash),1011.67);
- assert.equal(await shooter.evaluate(()=>s.cash),991.67);
+ for(const p of [owner,shooter])await p.waitForFunction(()=>s.rolls===2&&!s.point&&s.bet.p6===12);
+ assert.equal(await owner.evaluate(()=>s.cash),1012);
+ assert.equal(await shooter.evaluate(()=>s.cash),992);
  await owner.click('#roll');await shooter.waitForFunction(()=>readyToRoll(room));
  await shooter.click('#roll');assert.equal(await shooter.evaluate(()=>s.rolls),2);
  await shooter.click('#pass');await shooter.waitForFunction(()=>s.bet.pass===10);
  await shooter.click('#roll');await owner.waitForFunction(()=>s.rolls===3);
- assert.equal(await owner.evaluate(()=>s.cash),1011.67);
+ assert.equal(await owner.evaluate(()=>s.cash),1012);
+ // Neither player can afford the next line, but both still have a locked Come bet.
+ await owner.evaluate(()=>{
+  for(const seat of room.seats)Object.assign(seat.game,{point:0,cash:0,bet:{c6:10},undo:[]});
+  sync(room)
+ });
+ await shooter.waitForFunction(()=>shortPlayOut());
+ await owner.click('#roll');await shooter.waitForFunction(()=>readyToRoll(room));
+ await shooter.click('#roll');await shooter.waitForFunction(()=>s.rolls===4);
+ assert.deepEqual(await shooter.evaluate(()=>[s.cash,s.point,s.rounds,s.log[0].playOut]),[20,0,1,true]);
+ await owner.evaluate(()=>{let seq=[3,4];randDie=()=>seq.shift()});
+ for(const p of [owner,shooter]){await p.click('[data-v="10"]');await p.click('#dont');await p.click('#dont')}
+ await shooter.waitForFunction(()=>s.bet.dont===20);
+ await owner.click('#roll');await shooter.waitForFunction(()=>readyToRoll(room));
+ await shooter.click('#roll');await shooter.waitForSelector('#ranking');
+ assert.equal(await owner.evaluate(()=>room.finished&&s.cash===0),true);
  await owner.evaluate(()=>depart());await shooter.waitForFunction(()=>!room);
  await owner.close();await shooter.close();
  console.log('Classic shooter requirement and shared Place payouts passed.');
@@ -91,6 +108,7 @@ const site='http://localhost:3000/craps/';
  assert.equal(await g.evaluate(()=>s.cash===990&&s.log[0].items.some(i=>i.k==='p6'&&i.refund)),true);
  await roll(h,g,4,4);await g.waitForSelector('#ranking');
  assert.equal(await h.evaluate(()=>s.cash),1291.67);
+ for(const p of [h,g])assert.deepEqual(await p.evaluate(()=>[s.rounds,s.point,s.log[0].r,s.log[0].playOut]),[5,0,5,true]);
  await g.click('#close');await h.click('[data-tool=rematch]');
  await g.waitForFunction(()=>!room.finished&&s.rolls===0);
  assert.equal(await h.evaluate(()=>s.cash),1000);
@@ -103,6 +121,8 @@ const site='http://localhost:3000/craps/';
  await g.close();
  await h.waitForFunction(()=>room?.host,{},{timeout:32000});
  assert.equal(await h.evaluate(()=>room.roster.find(p=>p.name==='Bo').bet.horn),40);
+ assert.equal(await h.evaluate(()=>readyToRoll(room)),false);
+ assert.equal(await h.isDisabled('#roll'),true);
  assert.deepEqual(errors,[]);
  console.log('Passed QR, chat, shared advanced bets, locked entry, shooter rotation, tournament play-out, rematch, handover and host loss.');
  }catch(e){for(const p of ctx.pages())console.log(await p.evaluate(()=>[room?.host,room?.status,room?.seq,room?.shooter,s.rolls,s.bet,room?.roster,document.querySelector('#modalHeading')?.textContent]));throw e}
