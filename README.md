@@ -1,6 +1,6 @@
 # Craps på dansk og engelsk
 
-[Spil på GitHub Pages](https://jasperdk.github.io/craps/?v=4.2) · [Plan og teststatus](PLAN.md)
+[Spil på GitHub Pages](https://jasperdk.github.io/craps/?v=4.3) · [Plan og teststatus](PLAN.md)
 
 Vælg en jeton, tryk på **Pass Line** og derefter **Kast terninger**. Du får 1.000 virtuelle jetoner uden pengeværdi. På første kast vinder 7 og 11, mens 2, 3 og 12 taber. Et andet tal bliver dit pointtal. Ram det før 7 for at vinde.
 
@@ -19,8 +19,9 @@ Tryk på **Klassisk** under jetonerne eller **Indstillinger → Bordregler**. V�
 
 - I solo åbner Don’t Pass og Field efter én runde, Place efter to og Come og Don’t Come efter tre. Vælg **Spring introen over** for at åbne hovedbordet straks.
 - **Horn ×4** satser én jeton på hvert af tallene 2, 3, 11 og 12. Ved træf trækkes de tre tabte dele fra gevinsten.
-- Hardways, Buy, Lay og Place er på pause ved come-out. Alle gevinster afregnes én gang. Indsatsen kommer retur. Der afrundes til to decimaler pr. indsats.
-- Rammer du pointtallet, slutter runden. En Place-indsats på et andet tal får mærket **OFF**. Den er i ro under hele come-out, også hvis du slår dens tal eller 7. Fra kastet efter et nyt pointtal bliver den aktiv igen. Du kan tage den hjem under **Mine indsatser**. Et **C** eller **D** på et tal gælder derimod fortsat under come-out. Come vinder, hvis tallet kommer før 7, og Don’t Come vinder, hvis 7 kommer først.
+- På **Klassisk** skal kasteren selv satse på **Pass Line** eller **Don’t Pass** ved hvert come-out. De andre spillere kan frit vælge deres indsatser eller sidde over. En vindende Place-indsats bliver stående. Har du fx 12 på Place 6 og slår 6 med aktivt pointtal, får du 14 i gevinst og har stadig 12 på feltet. Du kan tage indsatsen hjem under **Mine indsatser**. Slår du 7 med aktivt pointtal, taber du den.
+- På **Udvidet** får du både gevinsten og Place-indsatsen tilbage. Kasteren kan spille uden en linjeindsats. Gevinster afrundes til to decimaler pr. indsats på begge borde.
+- Rammer du pointtallet, slutter runden. Tilbageværende Place-indsatser får mærket **OFF**. De er på pause under hele come-out, også hvis du slår deres tal eller 7. De bliver aktive fra kastet efter et nyt pointtal. Det samme gælder Hardways, Buy og Lay på Udvidet. Et **C** eller **D** på et tal gælder fortsat under come-out. Come vinder, hvis tallet kommer før 7, og Don’t Come vinder, hvis 7 kommer først.
 - Bordreglerne bestemmer minimum pr. felt, højeste ekstra risiko på Odds, udbetalingen på Field ved 12 og kommission ved gevinst. Buy beregner gebyret af indsatsen og Lay af bruttogevinsten.
 
 ## Lær spillet

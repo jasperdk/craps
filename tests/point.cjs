@@ -19,18 +19,26 @@ const {chromium}=require('playwright');
     const lineWin=10+({4:20,5:15,6:12,8:12,9:15,10:20})[point];
     const placeWin=({4:54,5:42,6:35,8:35,9:42,10:54})[x];
     if(!rec.end||g.point||g.rounds!==1||rec.net!==lineWin+(point===x?placeWin:0))throw Error('Incorrect settlement');
-    if(sum(g.bet)!==(point===x?0:50)||g.cash+sum(g.bet)!==1000+rec.net)throw Error('Missing stake');
+    if(sum(g.bet)!==(point===x?30:50)||g.cash+sum(g.bet)!==1000+rec.net)throw Error('Missing stake');
+    if(point===x&&!rec.items.find(i=>i.k==='p'+x)?.kept)throw Error('Winning Place taken down');
     const before=g.cash;
     const second=resolve(a,b,g);
     const decides=point!==x&&[x,7].includes(a+b);
-    if(second.net!==0||g.cash!==before+(decides?20:0)||sum(g.bet)!==(point===x?0:decides?30:50))throw Error('Incorrect carry-over');
-    if(point!==x&&g.bet['p'+x]!==30)throw Error('Place worked on come-out');
+    if(second.net!==0||g.cash!==before+(decides?20:0)||sum(g.bet)!==(point===x||decides?30:50))throw Error('Incorrect carry-over');
+    if(g.bet['p'+x]!==30)throw Error('Place worked on come-out');
     if(decides&&second.items.find(i=>i.k==='c'+x)?.delta!==(a+b===7?-10:10))throw Error('Come settled incorrectly');
     cases++;
    }
    return cases
   });
   assert.equal(count,1296);
+  const repeated=await p.evaluate(()=>{
+   const g={...initial(),cash:978,point:5,bet:{pass:10,p6:12}};
+   return [[3,3],[2,4],[4,3]].map(([a,b])=>{
+    const rec=resolve(a,b,g);return [g.cash,g.bet.p6||0,rec.net]
+   })
+  });
+  assert.deepEqual(repeated,[[992,12,14],[1006,12,14],[1006,0,-22]]);
   await p.click('#skip');await p.click('#pass');
   await p.evaluate(()=>{let dice=[3,3,3,3];randDie=()=>dice.shift()});
   await p.click('#roll');await p.click('#p8');await p.click('#roll');
@@ -42,9 +50,21 @@ const {chromium}=require('playwright');
   if(process.env.SHOTS)await p.screenshot({path:path.join(process.env.SHOTS,'paused.png'),fullPage:true});
   await p.reload();
   await p.evaluate(()=>{let dice=[3,4,4,4,4,4];randDie=()=>dice.shift()});
+  // Neither an existing Place nor a Field alone lets the shooter roll.
+  await p.click('#roll');assert.equal(await p.evaluate(()=>s.rolls),2);
+  assert.match(await p.locator('#snack').textContent(),/Pass Line.*Don’t Pass/);
+  await p.click('#field');await p.click('#roll');assert.equal(await p.evaluate(()=>s.rolls),2);
+  await p.click('#undo');await p.click('#pass');
   await p.click('#roll');assert.equal(await p.evaluate(()=>s.bet.p8),10);
+  await p.click('#roll');assert.equal(await p.evaluate(()=>s.rolls),3);
+  await p.click('#dont');
   await p.click('#roll');assert.equal(await p.locator('#p8 .chip.off').count(),0);
-  await p.click('#roll');assert.equal(await p.evaluate(()=>s.cash),1021.67);
+  await p.click('#roll');assert.equal(await p.evaluate(()=>s.cash),1011.67);
+  assert.equal(await p.locator('#p8 .chip.off').count(),1);
+  assert.match(await p.locator('#feedback').textContent(),/11,67 udbetalt · 10 bliver stående/);
+  await p.reload();assert.equal(await p.evaluate(()=>s.bet.p8),10);
+  await p.click('#manage');await p.click('[data-remove="p8"]');
+  assert.equal(await p.evaluate(()=>s.cash),1021.67);
   assert.equal(await p.evaluate(()=>sum(s.bet)),0);
   await p.click('#pass');await p.evaluate(()=>{randDie=()=>3});await p.click('#roll');
   await p.click('#p8');await p.click('#come');await p.click('#roll');

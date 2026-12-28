@@ -1,5 +1,5 @@
 // A waiting version takes over only between games or after all tabs close.
-const cacheName = 'jasperdk-craps-4.2.0';
+const cacheName = 'jasperdk-craps-4.3.0';
 const root = new URL('./', self.location).href;
 const shell = ['index.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(f=>root+f);
 self.addEventListener('install', event=>{

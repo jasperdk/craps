@@ -2,9 +2,9 @@
 
 Målet er ét craps-spil, hvor en ny spiller kan lære reglerne, forstå sine valg og spille med venner. Alle indsatser er virtuelle. Solo skal fortsat kunne bruges offline. Onlineborde skal fungere fra GitHub Pages på mobil og computer.
 
-## Status i version 4.2
+## Status i version 4.3
 
-Alle syv trin har en implementering i [spillet](https://jasperdk.github.io/craps/?v=4.2). Vælg Klassisk eller Udvidet under Bordregler i solo eller ved oprettelse af et fællesbord. Begge valg omfatter udelukkende craps.
+Alle syv trin har en implementering i [spillet](https://jasperdk.github.io/craps/?v=4.3). Vælg Klassisk eller Udvidet under Bordregler i solo eller ved oprettelse af et fællesbord. Begge valg omfatter udelukkende craps.
 
 - Automatiske tests dækker de 36 kastkombinationer, bordregler, statistik, lektioner, sprog, turneringer, chat, genforbindelse, værtskifte og offline genindlæsning. To separate Firefox-profiler har afprøvet WebRTC med skift af vært og et efterfølgende udfald.
 - Automatisk overtagelse bruger en reservekopi hos en medspiller og PeerJS Clouds eksisterende registrering af bordets ID. Lokale borde bruger Web Locks. Der er ikke bestilt ekstern lagring, og løsningen har ingen garanti for gendannelse ved samtidige udfald. Se [driftsgrænserne](README.md#drift-og-begrænsninger).

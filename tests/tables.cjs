@@ -8,20 +8,50 @@ const site='http://localhost:3000/craps/';
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
  const ctx=await browser.newContext({locale:'da-DK',viewport:{width:390,height:844},serviceWorkers:'block'});
  await ctx.route(site+'**',route=>route.fulfill({path:path.join(__dirname,'..','index.html'),contentType:'text/html'}));
- async function player(name,code){
+ async function player(name,code,set='extended'){
   const p=await ctx.newPage();p.setDefaultTimeout(13000);
   p.on('pageerror',e=>{errors.push(e.stack);console.log(e.stack)});
   await p.addInitScript(()=>{Object.defineProperty(window,'Peer',{get:()=>undefined,set:()=>{},configurable:true})});
-  await p.goto(site+(code?'?v=4.2#bord='+code:''));
+  await p.goto(site+(code?'?v=4.3#bord='+code:''));
   await p.evaluate(()=>{s.motion=false});
   if(!code){
    await p.click('#friends');await p.click('#setup summary');
-   await p.selectOption('#rule-set','extended');await p.selectOption('#limit','5')
+   await p.selectOption('#rule-set',set);await p.selectOption('#limit','5')
   }
   await p.fill('#nickname',name);await p.click('[type=submit]');
   return p
  }
  try{
+ // A guest is the shooter. The host's own line bet cannot satisfy the guest's obligation.
+ const owner=await player('Pia',null,'classic');
+ const shooter=await player('Kris',await owner.evaluate(()=>room.code));
+ await shooter.waitForFunction(()=>room?.entered);
+ await owner.click('[data-mp=back]');await owner.click('#passDice');
+ await shooter.waitForFunction(()=>room.shooter===room.slot);
+ await owner.click('#pass');await owner.click('#roll');
+ await shooter.click('#field');await shooter.waitForFunction(()=>s.bet.field===10&&readyToRoll(room));
+ await shooter.click('#roll');assert.match(await shooter.locator('#snack').textContent(),/Pass Line/);
+ await shooter.evaluate(()=>{document.querySelector('#snack').hidden=true;send(room.conn,{t:'shoot',match:room.match,turn:s.rolls})});
+ await shooter.waitForSelector('#snack');assert.match(await shooter.locator('#snack').textContent(),/Pass Line/);
+ assert.equal(await owner.evaluate(()=>s.rolls),0);
+ await owner.evaluate(()=>{randDie=()=>3});
+ await shooter.click('#undo');await shooter.click('#dont');
+ await shooter.waitForFunction(()=>s.bet.dont===10);await shooter.click('#roll');
+ await owner.waitForFunction(()=>s.point===6);await shooter.waitForFunction(()=>s.point===6);
+ await owner.click('#p6');await owner.click('#roll');
+ await shooter.click('#p6');await shooter.waitForFunction(()=>s.bet.p6===10&&readyToRoll(room));
+ await shooter.click('#roll');
+ for(const p of [owner,shooter])await p.waitForFunction(()=>s.rolls===2&&!s.point&&s.bet.p6===10);
+ assert.equal(await owner.evaluate(()=>s.cash),1011.67);
+ assert.equal(await shooter.evaluate(()=>s.cash),991.67);
+ await owner.click('#roll');await shooter.waitForFunction(()=>readyToRoll(room));
+ await shooter.click('#roll');assert.equal(await shooter.evaluate(()=>s.rolls),2);
+ await shooter.click('#pass');await shooter.waitForFunction(()=>s.bet.pass===10);
+ await shooter.click('#roll');await owner.waitForFunction(()=>s.rolls===3);
+ assert.equal(await owner.evaluate(()=>s.cash),1011.67);
+ await owner.evaluate(()=>depart());await shooter.waitForFunction(()=>!room);
+ await owner.close();await shooter.close();
+ console.log('Classic shooter requirement and shared Place payouts passed.');
  const h=await player('Ada'),code=await h.evaluate(()=>room.code);
  assert.equal(await h.locator('.qr svg').count(),1);
  await h.click('[data-mp=back]');
