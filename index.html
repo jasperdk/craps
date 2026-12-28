@@ -337,6 +337,29 @@ aside{min-height:var(--play-height)}
 #tableInfo:not([hidden])+main #field .otherBets{display:grid;grid-template-columns:repeat(3,1fr)}
 @media(max-width:480px){.otherBets{gap:.25cqw}.otherBets i{box-shadow:inset 0 0 0 .5px #fffb,0 1px 2px #00251eaa}}
 
+.language{display:flex;align-items:center;justify-content:center;position:relative;gap:6px;margin-left:14px;height:43px;min-width:76px;color:#e3e7e2;background:#ffffff04;border:1px solid #ffffff24;border-radius:12px}
+.language svg{width:17px;height:17px}
+.language b{font-size:13px;letter-spacing:.05em}
+.language:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.language select{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.language:hover{background:#ffffff12}
+@media(min-width:781px){.language{margin-right:clamp(14px,2vw,28px)}}
+#dialogLang{padding:7px 10px;border-radius:8px;border:1px solid #ffffff3b;color:var(--cream);background:#15211f;font-size:16px}
+.mp .setting{display:flex;align-items:center;justify-content:space-between;padding:0;border:none;margin:8px 0}
+@media(min-width:781px) and (max-width:1080px){
+ .language{min-width:57px;margin-left:8px}
+ .language svg{display:none}
+ .metric .icon{display:none}
+ .funds{gap:11px;margin-right:5px}.metric+.metric{min-width:62px;padding-left:11px}
+ #friends{margin-left:14px}
+}
+@media(max-width:780px){
+ .language{margin-left:0;order:4;height:36px;min-width:69px;border-radius:10px}
+ #friends{width:calc(100% - 77px)}
+}
+@media(max-width:400px){
+ .guide-footer{gap:8px;flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
@@ -345,37 +368,38 @@ aside{min-height:var(--play-height)}
 <g fill="url(#lg)" stroke="#0d1516" stroke-width="2.7">
 <g transform="translate(21 20) rotate(-23)"><rect x="-16" y="-16" width="32" height="32" rx="7"/><path stroke-width="5.6" stroke-linecap="round" d="M-7 -7h.01M7 -7h.01M0 0h.01M-7 7h.01M7 7h.01"/></g>
 <g transform="translate(36 30) rotate(17)"><rect x="-16" y="-16" width="32" height="32" rx="7"/><path stroke-width="5.6" stroke-linecap="round" d="M-7 7h.01M7 -7h.01M0 0h.01"/></g></g></svg>Craps</div>
-<button id="friends" class="outline">@people@ <span>Spil med venner</span></button>
+<button id="friends" class="outline">@people@ <span data-i18n="friends">Spil med venner</span></button>
+<label class="language"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><b id="langDisplay" aria-hidden="true"></b><select id="language" data-aria-label="language"></select></label>
 <div class="flex nav-right">
-<div class="flex funds" title="Du spiller med virtuelle jetoner uden pengeværdi">
-<div class="metric">@coins@<div><div class="small">Saldo</div><div class="value" id="cash"></div></div></div>
-<div class="metric">@stake@<div><div class="small">Indsats</div><div class="value" id="total"></div></div></div>
+<div class="flex funds" data-title="fundInfo">
+<div class="metric">@coins@<div><div class="small" data-i18n="balance">Saldo</div><div class="value" id="cash"></div></div></div>
+<div class="metric">@stake@<div><div class="small" data-i18n="bet">Indsats</div><div class="value" id="total"></div></div></div>
 </div>
-<button class="outline" id="rules" aria-label="Spilleregler" title="Spilleregler">@book@<span>Spilleregler</span></button>
-<button class="circle" id="sound" aria-label="Lyd"></button>
-<button class="circle" id="settings" title="Indstillinger" aria-label="Indstillinger">@gear@</button>
+<button class="outline" id="rules" data-aria-label="rules" data-title="rules">@book@<span data-i18n="rules">Spilleregler</span></button>
+<button class="circle" id="sound" data-aria-label="sound"></button>
+<button class="circle" id="settings" data-title="settings" data-aria-label="settings">@gear@</button>
 </div></div></header>
-<section class="wrap" id="tableInfo" aria-label="Spillere ved bordet" hidden>
- <div class="flex between roomTitle"><strong id="tableStatus" aria-live="polite"></strong><button id="invite" class="link">@link@ Invitér</button></div>
+<section class="wrap" id="tableInfo" data-aria-label="players" hidden>
+ <div class="flex between roomTitle"><strong id="tableStatus" aria-live="polite"></strong><button id="invite" class="link">@link@ <span data-i18n="invite">Invitér</span></button></div>
  <div id="players"></div>
 </section>
 <main class="wrap">
-<section class="play" aria-label="Crapsbord">
+<section class="play" data-aria-label="board">
 <div class="rail"><div class="felt">
 <div class="top">
 <div class="flex phase"><div class="puck inline" id="puck">OFF</div><div><div class="mini" id="round"></div><div id="phase">Come-out</div></div></div>
-<div class="dice" role="img" aria-label="Terningerne er klar"><div class="die"><img alt=""></div><div class="die"><img alt=""></div></div>
-<button class="history" id="history" aria-label="Vis kasthistorik"><span class="mini flex">@history@ Seneste kast</span><span class="rollvals"></span></button>
+<div class="dice" role="img" aria-label=""><div class="die"><img alt=""></div><div class="die"><img alt=""></div></div>
+<button class="history" id="history" data-aria-label="historyLabel"><span class="mini flex">@history@ <span data-i18n="history">Seneste kast</span></span><span class="rollvals"></span></button>
 </div>
 <div class="grid" id="board"></div>
 </div></div>
 <div class="controls">
-<button class="undo inline" id="undo" aria-label="Fortryd seneste indsats">@undo@<span>Fortryd</span></button>
-<div class="rack" role="group" aria-label="Vælg en jeton"></div>
-<button id="roll" class="primary">@dice@<span>Kast terninger</span></button>
+<button class="undo inline" id="undo" data-aria-label="undoLabel">@undo@<span data-i18n="undo">Fortryd</span></button>
+<div class="rack" role="group" data-aria-label="chooseChip"></div>
+<button id="roll" class="primary">@dice@<span data-i18n="roll">Kast terninger</span></button>
 </div>
 </section>
-<aside aria-label="Spilguide">
+<aside data-aria-label="guide">
 <div class="aside-heading">
 <svg class="portrait" viewBox="0 0 100 100" aria-hidden="true">
 <defs>
@@ -402,19 +426,19 @@ aside{min-height:var(--play-height)}
 <path fill="#fff" d="M39 59q11 4 22 0-10 10-22 0"/>
 </svg>
 
-<h2>Din guide</h2><button class="switch" id="toggle" role="switch" aria-label="Vis råd undervejs" title="Slå råd til eller fra"></button>
+<h2 data-i18n="yourGuide">Din guide</h2><button class="switch" id="toggle" role="switch" data-aria-label="guideOption" data-title="guideToggle"></button>
 </div>
 <div class="content">
 <div class="step"></div>
 <div aria-live="polite" aria-atomic="true" id="lesson"></div>
 <div id="feedback"></div>
 <div class="outcomes"></div>
-<div class="tip"><div class="tip-title">@bulb@ <span>Godt at vide</span></div><p></p></div>
-<div class="guide-footer"><button id="manage" class="link">@stake@ Mine indsatser</button><button class="link" id="skip">Spring introen over @arrow@</button></div>
+<div class="tip"><div class="tip-title">@bulb@ <span data-i18n="tip">Godt at vide</span></div><p></p></div>
+<div class="guide-footer"><button id="manage" class="link">@stake@ <span data-i18n="myBets">Mine indsatser</span></button><button class="link" id="skip">Spring introen over @arrow@</button></div>
 </div>
 </aside>
 </main>
-<dialog id="modal" aria-labelledby="modalHeading"><div class="flex between"><h2 id="modalHeading"></h2><button id="close" class="circle" aria-label="Luk">@close@</button></div><div id="dialogMain"></div></dialog>
+<dialog id="modal" aria-labelledby="modalHeading"><div class="flex between"><h2 id="modalHeading"></h2><button id="close" class="circle" data-aria-label="close">@close@</button></div><div id="dialogMain"></div></dialog>
 <div id="snack" role="status" hidden></div>
 <script>
 /* PeerJS 1.5.5
@@ -474,6 +498,298 @@ six:'<rect x="1" y="1" width="22" height="22" rx="3" fill="currentColor" stroke=
 const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)];
 const icon=k=>'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">'+paths[k]+'</svg>';
 for(const el of $$('button,.metric,.tip-title,.history .mini'))el.innerHTML=el.innerHTML.replace(/@(\w+)@/g,(_,k)=>icon(k));
+// The player's language belongs to this browser, never to a room or a saved game.
+const languages={en:{name:'English',locale:'en-US'},da:{name:'Dansk',locale:'da-DK'}};
+const messages={
+ pageTitle:{"da": "Craps · Lær at spille", "en": "Craps · Learn to play"},
+ language:{"da": "Sprog", "en": "Language"},
+ friends:{"da": "Spil med venner", "en": "Play with friends"},
+ fundInfo:{"da": "Du spiller med virtuelle jetoner uden pengeværdi", "en": "These virtual chips have no cash value"},
+ balance:{"da": "Saldo", "en": "Balance"},
+ bet:{"da": "Indsats", "en": "Bet"},
+ rules:{"da": "Spilleregler", "en": "How to play"},
+ sound:{"da": "Lyd", "en": "Sound"},
+ settings:{"da": "Indstillinger", "en": "Settings"},
+ players:{"da": "Spillere ved bordet", "en": "Players at the table"},
+ invite:{"da": "Invitér", "en": "Invite"},
+ board:{"da": "Crapsbord", "en": "Craps table"},
+ round:{"da": "Runde {0}", "en": "Round {0}"},
+ diceReady:{"da": "Klar til første kast", "en": "Ready for the first roll"},
+ diceTotal:{"da": "{0} og {1}, i alt {2}", "en": "{0} and {1}, total {2}"},
+ historyLabel:{"da": "Vis kasthistorik", "en": "Show roll history"},
+ history:{"da": "Seneste kast", "en": "Recent rolls"},
+ undoLabel:{"da": "Fortryd seneste indsats", "en": "Undo last bet"},
+ undo:{"da": "Fortryd", "en": "Undo"},
+ chooseChip:{"da": "Vælg en jeton", "en": "Choose a chip"},
+ chipLabel:{"da": "Vælg jeton på {0}", "en": "Select a {0} chip"},
+ roll:{"da": "Kast terninger", "en": "Roll dice"},
+ guide:{"da": "Spilguide", "en": "Game guide"},
+ yourGuide:{"da": "Din guide", "en": "Your guide"},
+ guideOption:{"da": "Vis råd undervejs", "en": "Show tips while playing"},
+ guideToggle:{"da": "Slå råd til eller fra", "en": "Turn tips on or off"},
+ tip:{"da": "Godt at vide", "en": "Good to know"},
+ myBets:{"da": "Mine indsatser", "en": "My bets"},
+ skip:{"da": "Spring introen over", "en": "Skip intro"},
+ close:{"da": "Luk", "en": "Close"},
+ levelOne:{"da": "Åbner efter én afsluttet runde.", "en": "Unlocks after one completed round."},
+ levelMany:{"da": "Åbner efter {0} afsluttede runder.", "en": "Unlocks after {0} completed rounds."},
+ needPass:{"da": "Kræver et aktivt pointtal og en indsats på Pass Line.", "en": "You need an active point and a Pass Line bet."},
+ waitStart:{"da": "Vent til næste come-out, hvor en ny runde starter.", "en": "Wait for the next come-out roll to start a new round."},
+ waitPoint:{"da": "Vent, til et pointtal er slået.", "en": "Wait until a point is established."},
+ oneLine:{"da": "Du kan kun vælge én side af linjen. Fortryd først din anden indsats.", "en": "Choose one side of the line. Undo your other bet first."},
+ oneCome:{"da": "Vælg enten Come eller Don’t Come i dette kast.", "en": "Choose either Come or Don’t Come for this roll."},
+ maxOdds:{"da": "Du kan højst lægge {0} på Odds. Vælg evt. en mindre jeton.", "en": "The most you can put on Odds is {0}. Try a smaller chip."},
+ shortFunds:{"da": "Du har {0} tilbage. Vælg en mindre jeton eller fortryd en indsats.", "en": "You have {0} left. Choose a smaller chip or undo a bet."},
+ push:{"da": "går lige op", "en": "push"},
+ moved:{"da": "{0} flytter til {1}", "en": "{0} moves to {1}"},
+ betFirst:{"da": "Læg først en jeton på Pass Line, Don’t Pass eller Field.", "en": "Place a chip on Pass Line, Don’t Pass or Field first."},
+ passFirst:{"da": "Tryk først på Pass Line for at lægge en jeton.", "en": "Tap Pass Line to place your first chip."},
+ netWon:{"da": "Du vandt {0}", "en": "You won {0}"},
+ netLost:{"da": "Du tabte {0}", "en": "You lost {0}"},
+ even:{"da": "Det gik lige op", "en": "You broke even"},
+ noChange:{"da": "Ingen gevinst eller tab", "en": "No gain or loss"},
+ fieldNext:{"da": "Field på næste kast", "en": "Field on the next roll"},
+ double:{"da": "Dobbelt gevinst", "en": "Pays double"},
+ win:{"da": "Du vinder", "en": "You win"},
+ lose:{"da": "Du taber", "en": "You lose"},
+ nextRoll:{"da": "Næste kast på bordet", "en": "Next roll at the table"},
+ ends:{"da": "Runden slutter", "en": "Round ends"},
+ other:{"da": "Andre tal", "en": "Other totals"},
+ continues:{"da": "Spillet fortsætter", "en": "Play continues"},
+ firstBet:{"da": "{0} på første kast", "en": "{0} on the come-out roll"},
+ nextBet:{"da": "{0} på næste kast", "en": "{0} on the next roll"},
+ returned:{"da": "Indsatsen retur", "en": "Bet returned"},
+ becomes:{"da": "Bliver dit pointtal", "en": "Becomes your point"},
+ again:{"da": "Kast igen", "en": "Roll again"},
+ chipOne:{"da": "{0} jeton", "en": "{0} chip"},
+ chipMany:{"da": "{0} jetoner", "en": "{0} chips"},
+ startTip:{"da": "På Pass Line er husets fordel ca. 1,41 %. Det svarer til et gennemsnitligt tab på 1,41 for hver 100 jetoner, du satser over mange spil.", "en": "The house edge on Pass Line is about 1.41%. Over many games, that works out to an average loss of 1.41 chips for every 100 you bet."},
+ readyRound:{"da": "Klar til en ny runde?", "en": "Ready for a new round?"},
+ firstTitle:{"da": "Din første indsats", "en": "Your first bet"},
+ placeFirst:{"da": "En jeton på <em>{0}</em> er valgt. Tryk på <em>Pass Line</em> for at lægge den på bordet.", "en": "You’ve selected a <em>{0}</em> chip. Tap <em>Pass Line</em> to put it on the table."},
+ startLine:{"da": "Start på <em>Pass Line</em> eller <em>Don’t Pass</em>. Du kan også vælge <em>Field</em> for kun at spille på ét kast.", "en": "Start with <em>Pass Line</em> or <em>Don’t Pass</em>. For a single roll, try <em>Field</em>."},
+ roundDone:{"da": "Runden er slut", "en": "Round over"},
+ sevenBefore:{"da": "7 kom før pointtallet {0}.", "en": "A 7 came up before the point of {0}."},
+ madePoint:{"da": "Du ramte pointtallet {0} igen.", "en": "You hit the point of {0} again."},
+ rolledFirst:{"da": "Du slog {0} på første kast.", "en": "You rolled {0} on the come-out roll."},
+ firstWins:{"da": "{0} på første kast vinder på {1}.", "en": "A come-out roll of {0} wins on {1}."},
+ firstLoses:{"da": "{0} på første kast taber på {1}.", "en": "A come-out roll of {0} loses on {1}."},
+ firstPush:{"da": "{0} på første kast giver indsatsen retur på {1}.", "en": "A come-out roll of {0} returns your {1} bet."},
+ newOptions:{"da": "Nu kan du også spille på <em>Don’t Pass</em> og <em>Field</em>.", "en": "You can now bet on <em>Don’t Pass</em> and <em>Field</em> too."},
+ newNumbers:{"da": "Når du får et pointtal, kan du nu også spille direkte på <em>tallene</em>.", "en": "Once a point is set, you can now bet directly on the <em>numbers</em>."},
+ newCome:{"da": "Du har åbnet alle felter. Prøv <em>Come</em> efter næste pointtal.", "en": "You’ve unlocked every bet. Try <em>Come</em> once the next point is set."},
+ keepPlaying:{"da": "Læg en ny indsats for at spille videre.", "en": "Place another bet to keep playing."},
+ independent:{"da": "Hvert kast er uafhængigt. Et tal bliver aldrig mere sandsynligt, fordi det ikke er kommet længe.", "en": "Every roll is independent. A number is no more likely to come up just because you haven’t seen it in a while."},
+ fieldWays:{"da": "På Field vinder syv forskellige tal, men de rammer kun i 16 af 36 kombinationer. De mest almindelige summer ligger uden for feltet.", "en": "Seven totals win on Field, but they cover only 16 of the 36 combinations. The most common totals lose."},
+ placeWays:{"da": "6 og 8 kan hver slås på fem måder, mens 4 og 10 kun kan slås på tre. Derfor giver 4 og 10 større gevinst på Place.", "en": "There are five ways each to roll 6 or 8 and only three each for 4 or 10. That’s why Place bets on 4 and 10 pay more."},
+ personalPoint:{"da": "Come har sit eget pointtal. Det følger din indsats, selv når markøren på bordet skifter til OFF.", "en": "Come has its own point. It stays with your bet even when the table puck switches to OFF."},
+ limitTip:{"da": "Vælg en fast grænse for, hvor mange jetoner du vil bruge. En større indsats efter et tab ændrer ikke chancen for at vinde.", "en": "Set a limit on how many chips you’ll use. Increasing your bet after a loss won’t improve your chance of winning."},
+ rollTitle:{"da": "Kast terningerne", "en": "Roll the dice"},
+ against:{"da": "Spil mod linjen", "en": "Bet against the line"},
+ comeOutReady:{"da": "Klar til come-out", "en": "Ready for the come-out"},
+ oneRoll:{"da": "Ét kast ad gangen", "en": "One roll at a time"},
+ passIntro:{"da": "Du har <em>{0}</em> på Pass Line. Det første kast kaldes come-out.", "en": "You have <em>{0}</em> on Pass Line. The first roll is called the come-out roll."},
+ pressRoll:{"da": "Tryk på <em>Kast terninger</em>.", "en": "Tap <em>Roll dice</em>."},
+ dontIntro:{"da": "Du har valgt Don’t Pass. På første kast håber du på <em>2 eller 3</em>.", "en": "You chose Don’t Pass. On the come-out roll, you want a <em>2 or 3</em>."},
+ fieldIntro:{"da": "Field afgøres i næste kast. Hold øje med de syv tal på feltet.", "en": "Field is decided on the next roll. Watch for the seven numbers in the field."},
+ stillOpen:{"da": "Dine tidligere indsatser står stadig. Du kan spille på linjen igen.", "en": "Your previous bets are still in play. You can bet on the line again."},
+ sevenWays:{"da": "Der er 36 mulige kombinationer med to terninger. Seks af dem giver 7, så det er den mest sandsynlige sum.", "en": "Two dice have 36 possible combinations. Six add up to 7, making it the most likely total."},
+ placePaused:{"da": "Dine Place-indsatser holder pause under come-out. De bliver aktive igen, når der er et pointtal.", "en": "Your Place bets are off during the come-out roll. They resume when a point is set."},
+ pointNow:{"da": "Dit pointtal er {0}", "en": "Your point is {0}"},
+ pointIs:{"da": "Pointtallet er {0}", "en": "The point is {0}"},
+ passPoint:{"da": "Ram <em>{0}</em> igen før <em>7</em> for at vinde på Pass Line. Alle andre tal lader din indsats stå.", "en": "Hit <em>{0}</em> again before <em>7</em> to win on Pass Line. Any other total keeps the bet in play."},
+ dontPoint:{"da": "På Don’t Pass skal du slå <em>7</em> før <em>{0}</em>. Alle andre tal lader din indsats stå.", "en": "On Don’t Pass, you need a <em>7</em> before <em>{0}</em>. Any other total keeps the bet in play."},
+ tablePoint:{"da": "Runden fortsætter, indtil der kommer <em>{0}</em> eller <em>7</em>. Du kan også lægge en ny indsats.", "en": "The round continues until <em>{0}</em> or <em>7</em> comes up. You can also place another bet."},
+ oddsTip:{"da": "Nu er Odds åbent. Det er en ekstra indsats på dit pointtal, som betaler efter den reelle sandsynlighed. Du kan også bare kaste videre.", "en": "You can now take Odds, an extra bet on your point that pays true odds. You can also leave your bet as it is."},
+ pointWays:{"da": "Der er {0} måder at slå {1} på, men 6 måder at slå 7 på. De øvrige tal ændrer ikke pointtallet.", "en": "There are {0} ways to roll {1} and 6 ways to roll 7. Other totals leave the point unchanged."},
+ extraOdds:{"da": "Din ekstra Odds-indsats giver {0} i gevinst, hvis du rammer {1} før 7.", "en": "Your Odds bet pays an extra {0} if {1} comes up before 7."},
+ placed:{"da": "{0} er placeret", "en": "{0} bet placed"},
+ fieldBet:{"da": "Du vinder på <em>2, 3, 4, 9, 10, 11 eller 12</em> i næste kast. De øvrige tal taber.", "en": "You win if the next roll is <em>2, 3, 4, 9, 10, 11 or 12</em>. All other totals lose."},
+ oddsBet:{"da": "Du har nu <em>{0}</em> ekstra på, at {1} kommer før 7.", "en": "You’ve bet an extra <em>{0}</em> that {1} comes up before 7."},
+ placeBet:{"da": "Ram <em>{0}</em> før 7 for at vinde {1} på denne indsats.", "en": "Hit <em>{0}</em> before 7 to win {1} on this bet."},
+ comeBet:{"da": "Dit næste kast er som et nyt come-out for Come. 7 eller 11 vinder, og 2, 3 eller 12 taber.", "en": "Your next roll is a new come-out for Come. You win on 7 or 11 and lose on 2, 3 or 12."},
+ dcBet:{"da": "Dit næste kast vinder på 2 og 3, taber på 7 og 11 og går lige op ved 12.", "en": "The next roll wins on 2 or 3, loses on 7 or 11 and pushes on 12."},
+ comeTip:{"da": "Hvis du slår et pointtal, flyttes jetonen til tallet. C står for Come og D for Don’t Come. Din indsats afgøres uafhængigt af bordets pointtal.", "en": "If a point is rolled, your chip moves to that number. C means Come and D means Don’t Come. The table’s point is separate from your bet."},
+ placeTip:{"da": "Place er aktivt, når markøren viser ON. Du kan fjerne indsatsen igen under Mine indsatser, før du kaster.", "en": "Place bets are active when the puck shows ON. You can remove them in My bets before the next roll."},
+ fieldTip:{"da": "Selvom Field dækker syv tal, rammer kun 16 af de 36 mulige terningekombinationer feltet.", "en": "Field covers seven totals, but only 16 of the 36 possible combinations win."},
+ rolled:{"da": "Du slog {0}", "en": "You rolled {0}"},
+ miss:{"da": "Hverken <em>{0}</em> eller <em>7</em> kom op. Din Pass Line-indsats bliver stående. Målet er stadig <em>{0}</em> før 7.", "en": "Neither <em>{0}</em> nor <em>7</em> came up. Your Pass Line bet stays in play. You still need <em>{0}</em> before 7."},
+ pointChance:{"da": "Der er {0} måder at slå {1} på og 6 måder at slå 7 på. Chancen for at ramme {1} før 7 er derfor ca. {2} %.", "en": "There are {0} ways to roll {1} and 6 ways to roll 7. Your chance of hitting {1} before 7 is about {2}%."},
+ onTip:{"da": "Markøren viser ON, så 7 taber på Pass Line. Ved næste come-out vender den til OFF, og så vinder 7 igen.", "en": "The puck shows ON, so 7 loses on Pass Line. On the next come-out it switches to OFF and 7 wins again."},
+ newRound:{"da": "Ny runde", "en": "New round"},
+ activeBets:{"da": "Du har stadig indsatser på bordet. Du kan vælge en ny indsats på linjen eller fortsætte med dem, du har.", "en": "You still have bets on the table. Add a line bet or continue with your current bets."},
+ active:{"da": "{0} er stadig i spil", "en": "{0} is still in play"},
+ toWin:{"da": "Slå <em>{0}</em> før {1} for at vinde på denne indsats.", "en": "Roll <em>{0}</em> before {1} to win this bet."},
+ manageTip:{"da": "Se alle dine aktive væddemål under Mine indsatser. Her kan du også fjerne de indsatser, der ikke er bundet.", "en": "Open My bets to see your active bets. You can remove any that aren’t locked."},
+ comeOn:{"da": "{0} på {1}", "en": "{0} on {1}"},
+ comeGoal:{"da": "Din indsats har fået sit eget pointtal. Ram <em>{0}</em> før {1}. Det gælder også, når en ny runde starter.", "en": "Your bet now has its own point. Hit <em>{0}</em> before {1}, even if a new round starts."},
+ empty:{"da": "Du er løbet tør for jetoner", "en": "You’re out of chips"},
+ resetHelp:{"da": "Tryk på <em>Nyt spil</em> for at begynde igen med 1.000 virtuelle jetoner.", "en": "Tap <em>New game</em> to start again with 1,000 virtual chips."},
+ observe:{"da": "Du kan følge med", "en": "You can watch"},
+ observeText:{"da": "Du har ingen hele jetoner tilbage. Du kan stadig følge bordets kast.", "en": "You have no whole chips left. You can still watch the rolls."},
+ youReady:{"da": "Du er klar", "en": "You’re ready"},
+ waitHost:{"da": "Værten kaster for hele bordet. Tryk på <em>Ret indsats</em>, hvis du vil ændre noget inden kastet.", "en": "The host rolls for everyone. Tap <em>Edit bets</em> to make changes before the roll."},
+ readyHelp:{"da": "Tryk på <em>Klar</em>, når værten må kaste.", "en": "Tap <em>Ready</em> when the host can roll."},
+ inviteTitle:{"da": "Invitér dine venner", "en": "Invite your friends"},
+ inviteText:{"da": "Del bordets link med op til fem venner. Når alle er klar, kaster du for hele bordet.", "en": "Share the table link with up to five friends. When everyone is ready, you roll for the whole table."},
+ step:{"da": "Trin {0} af 3", "en": "Step {0} of 3"},
+ unlock:{"da": "Åbn alle felter", "en": "Unlock all bets"},
+ newGame:{"da": "Nyt spil", "en": "New game"},
+ mute:{"da": "Slå lyden fra", "en": "Mute sound"},
+ unmute:{"da": "Slå lyden til", "en": "Enable sound"},
+ remove:{"da": "Fjern", "en": "Remove"},
+ locked:{"da": "Bundet", "en": "Locked"},
+ openAll:{"da": "Åbn alle felter nu", "en": "Unlock all bets now"},
+ back:{"da": "Tilbage til bordet", "en": "Back to the table"},
+ placeTitle:{"da": "Place · Talfelterne", "en": "Place · Number bets"},
+ chipsTitle:{"da": "Jetoner og udbetaling", "en": "Chips and payouts"},
+ roundTitle:{"da": "Sådan spiller du en runde", "en": "How to play a round"},
+ levelsTitle:{"da": "Hvornår åbner felterne i solospillet?", "en": "When do solo bets unlock?"},
+ probTitle:{"da": "Sandsynligheder og husfordel", "en": "Probabilities and house edge"},
+ historyIntro:{"da": "Nyeste kast øverst. Beløbet er din samlede gevinst eller dit tab på kastet.", "en": "Newest rolls first. Each amount is your net win or loss on that roll."},
+ noneSettled:{"da": "Ingen afgjorte indsatser", "en": "No bets settled"},
+ ended:{"da": "Runden slut", "en": "Round over"},
+ historyEmpty:{"da": "Du har endnu ikke kastet. Her vises de sidste 40 kast med terninger, pointtal og resultat.", "en": "No rolls yet. You’ll see the dice, point and result for your last 40 rolls here."},
+ rollSound:{"da": "Lyd ved kast og indsatser", "en": "Dice and chip sounds"},
+ motion:{"da": "Animer terninger", "en": "Animate dice"},
+ extra:{"da": "Ekstra niveauer · {0} af 3", "en": "Extra levels · {0} of 3"},
+ all:{"da": "Åbn alle", "en": "Unlock all"},
+ saved:{"da": "Spillet gemmes på denne enhed, hvis browseren tillader det. Jetoner har ingen pengeværdi.", "en": "The game is saved on this device if your browser allows it. Chips have no cash value."},
+ roomSettings:{"da": "Indstillingerne gælder for din egen skærm. Dit solospil ligger klar, når du forlader bordet.", "en": "These settings are for your screen only. Your solo game resumes when you leave the table."},
+ startOver:{"da": "Start forfra", "en": "Start over"},
+ resetTitle:{"da": "Start forfra?", "en": "Start over?"},
+ resetWarn:{"da": "Du begynder igen med 1.000 jetoner og en ny introduktion. Dine nuværende indsatser og tidligere kast bliver slettet.", "en": "You’ll start again with 1,000 chips and a fresh tutorial. Your current bets and roll history will be cleared."},
+ cancel:{"da": "Annuller", "en": "Cancel"},
+ startGame:{"da": "Start nyt spil", "en": "Start new game"},
+ opened:{"da": "Alle væddemål er åbne. Nogle kræver et pointtal.", "en": "All bets are unlocked. Some still require a point."},
+ incomplete:{"da": "Linket er ufuldstændigt. Indtast bordkoden fra værten.", "en": "The link is incomplete. Enter the host’s table code."},
+ joinTable:{"da": "Deltag ved bordet", "en": "Join table"},
+ create:{"da": "Opret bord", "en": "Create table"},
+ join:{"da": "Deltag", "en": "Join"},
+ lobbyInfo:{"da": "Spil sammen med 1–5 venner. I får hver 1.000 virtuelle jetoner. Værten kaster, når alle gæster har meldt sig klar.", "en": "Play with 1–5 friends. Each player gets 1,000 virtual chips. The host rolls when all guests are ready."},
+ nickname:{"da": "Dit spillernavn", "en": "Your player name"},
+ placeholder:{"da": "Skriv dit navn", "en": "Enter your name"},
+ invitation:{"da": "Bordkode eller invitationslink", "en": "Table code or invitation link"},
+ privateTable:{"da": "Opret privat bord", "en": "Create private table"},
+ pause:{"da": "Dit solospil sættes på pause. Alle felter er åbne ved fællesbordet. Hold værtens fane åben.", "en": "Your solo game is paused. All bets are unlocked at the shared table. Keep the host’s tab open."},
+ privacy:{"da": "Spil kun med venner, du stoler på. PeerJS forbinder jer via WebRTC, som kan vise jeres IP-adresser til hinanden. Alle ved bordet ser navne, saldi og indsatser.", "en": "Play only with friends you trust. PeerJS uses WebRTC, which can reveal your IP addresses to each other. Players can see everyone’s names, balances and bets."},
+ enterName:{"da": "Skriv et navn med bogstaver eller tal.", "en": "Enter a name with letters or numbers."},
+ enterCode:{"da": "Brug de 12 tegn i bordkoden eller hele invitationslinket.", "en": "Enter the 12-character table code or the full invitation link."},
+ yourTable:{"da": "Dit bord", "en": "Your table"},
+ copyCode:{"da": "Bordkode · Tryk for at kopiere", "en": "Table code · Tap to copy"},
+ copyLink:{"da": "Kopiér link", "en": "Copy link"},
+ share:{"da": "Del", "en": "Share"},
+ copyThis:{"da": "Kopiér dette link", "en": "Copy this link"},
+ codeInfo:{"da": "Kun personer med koden eller linket kan deltage. Gæster kan melde sig klar uden at satse. Hold værtens fane åben, mens I spiller.", "en": "Only people with the link or code can join. Guests can mark themselves ready without placing a bet. Keep the host’s tab open while playing."},
+ toTable:{"da": "Til bordet", "en": "Go to table"},
+ endTable:{"da": "Luk bordet", "en": "Close table"},
+ leaveTable:{"da": "Forlad bordet", "en": "Leave table"},
+ askEnd:{"da": "Luk bordet?", "en": "Close the table?"},
+ askLeave:{"da": "Forlad bordet?", "en": "Leave the table?"},
+ endInfo:{"da": "Spillet slutter for alle ved bordet.", "en": "This ends the game for everyone at the table."},
+ leaveInfo:{"da": "Din plads og dine indsatser ved bordet bliver fjernet.", "en": "You’ll give up your seat and your bets at this table."},
+ resume:{"da": "Du vender tilbage til dit eget solospil.", "en": "You’ll return to your solo game."},
+ stay:{"da": "Bliv ved bordet", "en": "Stay at the table"},
+ endEveryone:{"da": "Luk for alle", "en": "Close for everyone"},
+ askRemove:{"da": "Fjern {0}?", "en": "Remove {0}?"},
+ removeInfo:{"da": "Spillerens indsatser og saldo fjernes fra bordet.", "en": "The player’s bets and balance will be removed from the table."},
+ removePlayer:{"da": "Fjern spiller", "en": "Remove player"},
+ shareMessage:{"da": "Kom med til mit crapsbord", "en": "Join my craps table"},
+ copied:{"da": "Kopieret ✓", "en": "Copied ✓"},
+ you:{"da": "dig", "en": "you"},
+ funds:{"da": "{0} fri · {1} i spil", "en": "{0} free · {1} in play"},
+ offline:{"da": "Afbrudt", "en": "Offline"},
+ host:{"da": "Vært", "en": "Host"},
+ ready:{"da": "Klar", "en": "Ready"},
+ choosing:{"da": "Vælger", "en": "Betting"},
+ noBet:{"da": "Ingen indsats", "en": "No bet"},
+ shareTip:{"da": "Del linket med dine venner. Koden kan også indtastes under Deltag.", "en": "Share the link with your friends. They can also enter the code under Join."},
+ tableCount:{"da": "Bord · {0}/6", "en": "Table · {0}/6"},
+ lastNet:{"da": "{0} sidst", "en": "{0} last roll"},
+ sharePrompt:{"da": "Del koden for at få venner med.", "en": "Share the code to invite friends."},
+ waitingFor:{"da": "Venter på {0}", "en": "Waiting for {0}"},
+ allReady:{"da": "Alle er klar. Det er dit kast!", "en": "Everyone’s ready. Your roll!"},
+ hostRolls:{"da": "Du er klar. {0} kaster.", "en": "You’re ready. {0} rolls for the table."},
+ chooseBet:{"da": "Vælg indsats, og tryk Klar. Du kan også sidde over.", "en": "Place a bet and tap Ready. You can also sit out."},
+ inviteFriends:{"da": "Invitér venner", "en": "Invite friends"},
+ waiting:{"da": "Venter…", "en": "Waiting…"},
+ reconnect:{"da": "Forbind igen", "en": "Reconnect"},
+ edit:{"da": "Ret indsats", "en": "Edit bets"},
+ viewTable:{"da": "Vis bord", "en": "View table"},
+ reconnectFirst:{"da": "Forbind til værten igen først.", "en": "Reconnect to the host first."},
+ editHint:{"da": "Tryk på Ret indsats for at ændre dine jetoner.", "en": "Tap Edit bets to change your chips."},
+ unready:{"da": "Ret først din klarmelding.", "en": "Tap Edit bets first."},
+ unknownBet:{"da": "Ukendt felt eller jeton.", "en": "Unknown bet or chip."},
+ larger:{"da": "Brug større jetoner til dette kast.", "en": "Use larger chips for this roll."},
+ cantChange:{"da": "Indsatsen kan ikke ændres nu.", "en": "You can’t change this bet right now."},
+ noHost:{"da": "Forbindelsen til værten mangler.", "en": "You’re not connected to the host."},
+ needBet:{"da": "Mindst én spiller skal lægge en indsats ved første kast.", "en": "At least one player must bet on the come-out roll."},
+ joined:{"da": "Du er med ved bordet.", "en": "You’ve joined the table."},
+ connecting:{"da": "Forbinder…", "en": "Connecting…"},
+ connectingTable:{"da": "Forbinder til bordet", "en": "Connecting to the table"},
+ searchHost:{"da": "Leder efter værten …", "en": "Looking for the host…"},
+ connectingPeer:{"da": "Forbinder til PeerJS…", "en": "Connecting to PeerJS…"},
+ peerError:{"da": "Kan ikke få kontakt til PeerJS. Tjek nettet. Prøver igen…", "en": "Can’t reach PeerJS. Check your connection. Retrying…"},
+ interrupted:{"da": "Forbindelsen er afbrudt. Prøver igen…", "en": "Connection interrupted. Retrying…"},
+ connectingHost:{"da": "Forbinder til værten…", "en": "Connecting to the host…"},
+ rollInProgress:{"da": "Kastet er i gang. Vent et øjeblik.", "en": "The dice are rolling. Please wait."},
+ full:{"da": "Der er allerede seks spillere ved bordet.", "en": "There are already six players at this table."},
+ closed:{"da": "Værten har lukket bordet.", "en": "The host closed the table."},
+ removed:{"da": "Værten har fjernet din plads.", "en": "The host removed you from the table."},
+ replaced:{"da": "Din plads er åbnet i en anden fane.", "en": "Your seat is open in another tab."},
+ cantJoin:{"da": "Ingen forbindelse. Tjek koden og at værtens fane er åben. Hvis netværket blokerer WebRTC, så prøv et andet netværk.", "en": "Can’t connect. Check the code and make sure the host’s tab is open. If WebRTC is blocked, try another network."},
+ hostLost:{"da": "Mistet forbindelse. Prøver at finde værten…", "en": "Connection lost. Looking for the host…"},
+ timeout:{"da": "Værten svarer ikke. Forbind igen, eller forlad bordet.", "en": "The host isn’t responding. Reconnect or leave the table."},
+ help_pass:{"da": "På første kast (come-out) vinder 7 og 11. Du taber på 2, 3 eller 12. Ellers bliver summen dit pointtal. Ram det igen før 7 for at vinde. Gevinsten er lig med indsatsen. Din indsats er bundet, når pointtallet er sat.", "en": "On the come-out roll, 7 and 11 win. You lose on 2, 3 or 12. Any other total sets the point. Hit the point again before 7 to win. Pass Line pays even money and is locked once the point is set."},
+ help_dont:{"da": "På come-out vinder 2 og 3. Du taber på 7 og 11, mens 12 giver indsatsen tilbage. Efter et pointtal vinder du, hvis 7 kommer først. Gevinsten er lig med indsatsen. Du kan trække Don’t Pass tilbage.", "en": "On the come-out roll, you win on 2 or 3 and lose on 7 or 11. A 12 returns your bet. Once the point is set, you win if 7 comes first. Don’t Pass pays even money and you can take it down."},
+ help_field:{"da": "Gælder kun næste kast. Du vinder på 2, 3, 4, 9, 10, 11 og 12. Her betaler 2 og 12 dobbelt gevinst, resten giver én gang indsatsen. Du taber på 5, 6, 7 og 8.", "en": "This bet lasts one roll. You win on 2, 3, 4, 9, 10, 11 or 12. At this table 2 and 12 pay double and the other winners pay even money. You lose on 5, 6, 7 or 8."},
+ help_odds:{"da": "Har du Pass Line og et pointtal, kan du satse op til det dobbelte af din Pass Line-indsats ekstra. Odds følger Pass Line og betaler 2 til 1 på 4 og 10, 3 til 2 på 5 og 9 eller 6 til 5 på 6 og 8. Huset har ingen fordel på selve Odds-indsatsen, men du risikerer flere jetoner.", "en": "With a Pass Line bet and an active point you can bet up to twice your original stake on Odds. Odds follow Pass Line and pay 2 to 1 on 4 or 10, 3 to 2 on 5 or 9 and 6 to 5 on 6 or 8. The Odds bet itself has no house edge, but you risk more chips."},
+ help_come:{"da": "Når bordet har et pointtal, kan du starte din egen Pass Line. Dit næste kast fungerer som et come-out for Come. Bliver det et pointtal, flytter jetonen til tallet med et C. Ram tallet før 7 for at vinde én gang indsatsen. Gælder også på næste rundes første kast.", "en": "Once the table has a point, you can start your own Pass Line bet. The next roll is your come-out for Come. If it sets a point, your chip moves to that number with a C. Hit it before 7 to win even money. It stays active on the next round’s come-out roll."},
+ help_dc:{"da": "Fungerer som Don’t Pass med dit eget pointtal. Næste kast vinder på 2 og 3, taber på 7 og 11 og går lige op ved 12. Ellers flytter indsatsen til tallet med et D. Derefter vinder 7 før tallet. Gælder også på næste rundes første kast.", "en": "Don’t Come works like Don’t Pass with its own point. The next roll wins on 2 or 3, loses on 7 or 11 and pushes on 12. Otherwise the bet moves to that number with a D. You then win if 7 comes first, even on the next round’s come-out roll."},
+ help_place:{"da": "Når der er et pointtal, kan du spille på et af de seks tal. Ram dit valgte tal før 7. Gevinsten er 9 til 5 på 4 og 10, 7 til 5 på 5 og 9 og 7 til 6 på 6 og 8. Place holder pause under come-out. Ved gevinst får du også indsatsen tilbage.", "en": "After a point is set, choose one of the six numbers. Hit it before 7 to win. The payouts are 9 to 5 on 4 and 10, 7 to 5 on 5 and 9, and 7 to 6 on 6 and 8. Place bets are off on the come-out roll. A win also returns your stake."},
+ rulesIntro:{"da": "Du spiller med virtuelle jetoner. Vælg en jeton, tryk på et felt og kast begge terninger. Det er <strong>summen</strong>, der tæller.", "en": "Play with virtual chips. Select a chip, tap a betting area and roll both dice. It’s the <strong>total</strong> that counts."},
+ rulesFirst:{"da": "Start på Pass Line. Markøren viser OFF ved første kast, også kaldet come-out. Du vinder på 7 eller 11 og taber på 2, 3 eller 12.", "en": "Start on Pass Line. The puck shows OFF on the first roll, called the come-out roll. You win on 7 or 11 and lose on 2, 3 or 12."},
+ rulesPoint:{"da": "Slår du 4, 5, 6, 8, 9 eller 10, er det dit pointtal. Markøren viser ON. Kast videre, indtil du rammer tallet igen (gevinst) eller 7 (tab). Så starter et nyt come-out.", "en": "If you roll 4, 5, 6, 8, 9 or 10, that number becomes the point. The puck shows ON. Keep rolling until you hit the point again (win) or roll 7 (loss). A new come-out roll follows."},
+ rulesChips:{"da": "Hvert tryk lægger endnu en jeton. Fortryd fjerner seneste jeton før kastet. Under Mine indsatser kan du se og fjerne frie indsatser. Pass Line og Come er bundet, når deres pointtal er sat.", "en": "Each tap adds a chip. Undo removes the last chip before the roll. Open My bets to view your bets and remove any that are unlocked. Pass Line and Come are locked once their points are set."},
+ rulesPay:{"da": "Ved gevinst får du også indsatsen tilbage. En gevinst på 3 til 2 giver fx 15 ekstra for en indsats på 10. Vi afrunder til to decimaler pr. indsats. På dette øvebord går Field og Place tilbage til dig ved gevinst, og du kan kun vælge én side af linjen ad gangen.", "en": "A win also returns your stake. A payout of 3 to 2 gives you 15 in profit on a bet of 10. We round each payout to two decimal places. At this practice table, Field and Place bets come down after a win. You can bet on only one side of the line at a time."},
+ rulesOnline:{"da": "Opret et bord, og del linket eller koden. I får hver 1.000 jetoner og adgang til alle væddemål. Farvede prikker viser de andre spilleres felter. Tryk på en spiller for at se beløbene.", "en": "Create a table and share its link or code. Each player gets 1,000 chips and access to all bets. Colored dots show where other players have bet. Tap a player to see the amounts."},
+ rulesReady:{"da": "Gæster trykker Klar før hvert kast, også når de sidder over. Tryk på Ret indsats for at ændre en klarmelding. Når alle gæster er klar, kaster værten for hele bordet. Hold værtens fane åben.", "en": "Guests tap Ready before each roll, even when sitting out. Tap Edit bets to change your mind. When all guests are ready, the host rolls for everyone. Keep the host’s tab open."},
+ rulesLevels:{"da": "Odds åbner ved et pointtal på Pass Line. Efter én afsluttet runde åbner Field og Don’t Pass, efter to åbner Place og efter tre åbner Come og Don’t Come. Du kan åbne alt under Indstillinger. Nogle felter kræver stadig et aktivt pointtal.", "en": "Odds become available when you have a point on Pass Line. One completed round unlocks Field and Don’t Pass, two unlock Place and three unlock Come and Don’t Come. You can unlock everything in Settings. Some bets still require an active point."},
+ rulesWays:{"da": "Der er 36 lige sandsynlige kombinationer. Tabellen viser antal kombinationer for hver sum.", "en": "Two dice have 36 equally likely combinations. Here’s how many add up to each total."},
+ rulesPairs:{"da": "2 og 12 · 1 hver<br>3 og 11 · 2 hver<br>4 og 10 · 3 hver<br>5 og 9 · 4 hver<br>6 og 8 · 5 hver<br>7 · 6", "en": "2 and 12 · 1 each<br>3 and 11 · 2 each<br>4 and 10 · 3 each<br>5 and 9 · 4 each<br>6 and 8 · 5 each<br>7 · 6"},
+ rulesEdge:{"da": "Husfordel er det gennemsnitlige tab som procent af indsatsen over mange spil. Her er den ca. 1,41 % på Pass Line, 1,36 % på Don’t Pass og 5,56 % på Field. Tidligere kast påvirker aldrig næste kast.", "en": "The house edge is the average loss as a percentage of the amount bet over many games. Here it’s about 1.41% for Pass Line, 1.36% for Don’t Pass and 5.56% for Field. Previous rolls never affect the next roll."}
+};
+const preference='crapsLanguage';
+function startLanguage(){
+ try{const saved=localStorage.getItem(preference);if(Object.hasOwn(languages,saved))return saved}catch{}
+ const preferred=(navigator.language||'').toLowerCase().split('-')[0];
+ return Object.hasOwn(languages,preferred)?preferred:'en'
+}
+let lang=startLanguage();
+function tr(id,...values){
+ const entry=messages[id];
+ return (entry[lang]??entry.en).replace(/\{(\d+)\}/g,(_,n)=>values[n])
+}
+function langOptions(){
+ return Object.entries(languages).map(([code,info])=>'<option value="'+code+'" lang="'+code+'" '+(code===lang?'selected':'')+'>'+info.name+'</option>').join('')
+}
+function localize(){
+ document.documentElement.lang=lang;document.title=tr('pageTitle');
+ for(const el of $$('[data-i18n]'))el.textContent=tr(el.dataset.i18n);
+ for(const a of ['title','aria-label','placeholder'])for(const el of $$('[data-'+a+']'))el.setAttribute(a,tr(el.getAttribute('data-'+a)));
+ $('#language').innerHTML=langOptions();$('#langDisplay').textContent=lang.toUpperCase();
+ for(const el of $$('.rack button'))el.setAttribute('aria-label',tr('chipLabel',el.dataset.v));
+ $('#snack').hidden=true;
+}
+function changeLanguage(next){
+ if(!Object.hasOwn(languages,next))return;
+ lang=next;try{localStorage.setItem(preference,lang)}catch{}
+ localize();render()
+}
+$('#language').onchange=e=>changeLanguage(e.target.value);
+function languageField(){
+ return '<label class="setting">'+tr('language')+'<select id="dialogLang">'+langOptions()+'</select></label>'
+}
 const values=[1,5,10,25,100], numbers=[4,5,6,8,9,10];
 const bar='<span class="bar inline">Bar '+icon('six')+icon('six')+'</span>';
 const field='<span class="ring">2</span><span>3</span><span>4</span><span class="label">Field</span><span>9</span><span>10</span><span>11</span><span class="ring">12</span>';
@@ -481,7 +797,7 @@ const titles={pass:'Pass Line',dont:'Don’t Pass',odds:'Odds',field:'Field',com
 const level=k=>k==='pass'||k==='odds'?0:k==='dont'||k==='field'?1:k.startsWith('p')?2:3;
 const nameOf=k=>titles[k]||({p:'Place',c:'Come',d:'Don’t Come'}[k[0]]+' '+k.slice(1));
 const chip=(v,x=v)=>'<span class="chip c'+v+'">'+x+'</span>';
-const fmt=x=>x.toLocaleString('da-DK',{maximumFractionDigits:2});
+const fmt=x=>x.toLocaleString(languages[lang].locale,{maximumFractionDigits:2});
 const round=x=>Math.round(x*100)/100;
 const sum=b=>round(Object.values(b).reduce((a,v)=>a+v,0));
 const initial=()=>({cash:1000,bet:{},undo:[],point:0,rounds:0,rolls:0,log:[],chip:10,guide:true,skip:false,sound:true,motion:true});
@@ -508,16 +824,18 @@ function sound(type){
 }
 const cells=[...numbers.map(n=>['p'+n,n]),['dc','Don’t Come '+bar],['come','Come'],['field',field],['dont','Don’t Pass '+bar],['pass','Pass Line'],['odds','Odds']];
 $('#board').innerHTML=cells.map(([k,t])=>'<button id="'+k+'" class="bet '+(k[0]==='p'&&k!=='pass'?'num':'')+'">'+(['dc','come','field','dont'].includes(k)?'<span class="lock">'+icon('lock')+'</span>':'')+t+'<span class="marker"></span></button>').join('');
-$('.rack').innerHTML=values.map(v=>'<button class="chip c'+v+'" data-v="'+v+'" aria-label="Vælg jeton på '+v+'">'+v+'</button>').join('');
+$('.rack').innerHTML=values.map(v=>'<button class="chip c'+v+'" data-v="'+v+'">'+v+'</button>').join('');
 const unlocked=(state=s)=>state.skip?3:Math.min(3,state.rounds);
-function blocked(k,state=s){
- if(level(k)>unlocked(state))return 'Åbner efter '+level(k)+(level(k)===1?' afsluttet runde.':' afsluttede runder.');
- if(k==='odds'&&!(state.point&&state.bet.pass))return 'Kræver et aktivt pointtal og en indsats på Pass Line.';
- if(state.point&&['pass','dont'].includes(k))return 'Vent til næste come-out, hvor en ny runde starter.';
- if(!state.point&&!['pass','dont','field'].includes(k))return 'Vent, til et pointtal er slået.';
- if((k==='dont'&&state.bet.pass)||(k==='pass'&&state.bet.dont))return 'Du kan kun vælge én side af linjen. Fortryd først din anden indsats.';
- if((k==='come'&&state.bet.dc)||(k==='dc'&&state.bet.come))return 'Vælg enten Come eller Don’t Come i dette kast.';
- return '';
+function blockReason(k,state=s){
+ if(level(k)>unlocked(state))return level(k)===1?['levelOne']:['levelMany',level(k)];
+ if(k==='odds'&&!(state.point&&state.bet.pass))return ['needPass'];
+ if(state.point&&['pass','dont'].includes(k))return ['waitStart'];
+ if(!state.point&&!['pass','dont','field'].includes(k))return ['waitPoint'];
+ if((k==='dont'&&state.bet.pass)||(k==='pass'&&state.bet.dont))return ['oneLine'];
+ if((k==='come'&&state.bet.dc)||(k==='dc'&&state.bet.come))return ['oneCome'];
+}
+function blocked(k){
+ const reason=blockReason(k);return reason?tr(...reason):''
 }
 function add(k){
  if(busy)return;
@@ -525,8 +843,8 @@ function add(k){
  if(room&&!blocked(k))return playMove({kind:'add',k,v:s.chip});
  if(blocked(k))return explain(k);
  const v=s.chip;
- if(k==='odds'&&v+(s.bet.odds||0)>s.bet.pass*2)return flash('Du kan højst lægge '+fmt(2*s.bet.pass)+' på Odds. Vælg evt. en mindre jeton.');
- if(s.cash<v)return flash('Du har '+fmt(s.cash)+' tilbage. Vælg en mindre jeton eller fortryd en indsats.');
+ if(k==='odds'&&v+(s.bet.odds||0)>s.bet.pass*2)return flash(tr('maxOdds',fmt(2*s.bet.pass)));
+ if(s.cash<v)return flash(tr('shortFunds',fmt(s.cash)));
  s.bet[k]=(s.bet[k]||0)+v;s.cash=round(s.cash-v);s.undo.push([k,v]);sound('chip');render()
 }
 function remove(k,v){
@@ -549,7 +867,7 @@ function resolve(a,b,state=s){
  function settle(k,rate){
   const v=state.bet[k];if(!v)return;
   const delta=round(v*rate);net=round(net+delta);state.cash=round(state.cash+v+delta);delete state.bet[k];
-  items.push({k,delta,txt:nameOf(k)+' '+(delta>0?'+':'')+(delta?fmt(delta):'går lige op')})
+  items.push({k,delta})
  }
  if(state.bet.field)settle('field',n===2||n===12?2:[3,4,9,10,11].includes(n)?1:-1);
  if(end){
@@ -566,7 +884,7 @@ function resolve(a,b,state=s){
   if(numbers.includes(n)){
    const key=k[0]+n;
    state.bet[key]=state.bet[k];delete state.bet[k];
-   items.push({k,txt:nameOf(k)+' flytter til '+n})
+   items.push({k})
   }else{
    const plus=n===7||n===11;
    settle(k,k==='come'?(plus?1:-1):n===12?0:plus?-1:1)
@@ -581,14 +899,14 @@ function resolve(a,b,state=s){
 const imgs=$$('.die img');
 function dice(a,b){
  imgs[0].src=assets[0][a];imgs[1].src=assets[1][b];
- $('.dice').setAttribute('aria-label',s.rolls?a+' og '+b+', i alt '+(a+b):'Klar til første kast')
+ $('.dice').setAttribute('aria-label',s.rolls?tr('diceTotal',a,b,a+b):tr('diceReady'))
 }
 function roll(){
  if(busy)return;
  if(room)return tableAction();
  if(!sum(s.bet)&&!s.point){
   if(s.cash<1)return restart();
-  return flash(unlocked()?'Læg først en jeton på Pass Line, Don’t Pass eller Field.':'Tryk først på Pass Line for at lægge en jeton.')
+  return flash(unlocked()?tr('betFirst'):tr('passFirst'))
  }
  const a=randDie(),b=randDie();
  animateRoll(a,b,()=>{resolve(a,b);render()})
@@ -609,143 +927,121 @@ function animateRoll(a,b,finish){
  }
  setTimeout(()=>{busy=false;finish()},t)
 }
-const help={
- pass:'På første kast (come-out) vinder 7 og 11. Du taber på 2, 3 eller 12. Ellers bliver summen dit pointtal. Ram det igen før 7 for at vinde. Gevinsten er lig med indsatsen. Din indsats er bundet, når pointtallet er sat.',
- dont:'På come-out vinder 2 og 3. Du taber på 7 og 11, mens 12 giver indsatsen tilbage. Efter et pointtal vinder du, hvis 7 kommer først. Gevinsten er lig med indsatsen. Du kan trække Don’t Pass tilbage.',
- field:'Gælder kun næste kast. Du vinder på 2, 3, 4, 9, 10, 11 og 12. Her betaler 2 og 12 dobbelt gevinst, resten giver én gang indsatsen. Du taber på 5, 6, 7 og 8.',
- odds:'Har du Pass Line og et pointtal, kan du satse op til det dobbelte af din Pass Line-indsats ekstra. Odds følger Pass Line og betaler 2 til 1 på 4 og 10, 3 til 2 på 5 og 9 eller 6 til 5 på 6 og 8. Huset har ingen fordel på selve Odds-indsatsen, men du risikerer flere jetoner.',
- come:'Når bordet har et pointtal, kan du starte din egen Pass Line. Dit næste kast fungerer som et come-out for Come. Bliver det et pointtal, flytter jetonen til tallet med et C. Ram tallet før 7 for at vinde én gang indsatsen. Gælder også på næste rundes første kast.',
- dc:'Fungerer som Don’t Pass med dit eget pointtal. Næste kast vinder på 2 og 3, taber på 7 og 11 og går lige op ved 12. Ellers flytter indsatsen til tallet med et D. Derefter vinder 7 før tallet. Gælder også på næste rundes første kast.',
- place:'Når der er et pointtal, kan du spille på et af de seks tal. Ram dit valgte tal før 7. Gevinsten er 9 til 5 på 4 og 10, 7 til 5 på 5 og 9 og 7 til 6 på 6 og 8. Place holder pause under come-out. Ved gevinst får du også indsatsen tilbage.'
-};
-const helpText=k=>help[k]||help.place;
+const helpKeys=['pass','dont','field','odds','come','dc','place'];
+const helpText=k=>tr('help_'+(helpKeys.includes(k)?k:'place'));
+// Version 2 stored Danish descriptions. Use only the bet and roll data to
+// present both saved and remote results, even after a language change.
+function itemLabel(i,r){
+ if(i.delta===undefined)return tr('moved',nameOf(i.k),r.n);
+ return nameOf(i.k)+' '+(i.delta>0?'+':'')+(i.delta?fmt(i.delta):tr('push'))
+}
 function lastText(r){
  if(!r)return '';
- let res=r.a+' + '+r.b+' = '+r.n+' · ';
- if(r.net>0)res+='Du vandt '+fmt(r.net);
- else if(r.net<0)res+='Du tabte '+fmt(-r.net);
- else res+=r.items.some(x=>x.delta!==undefined)?'Det gik lige op':'Ingen gevinst eller tab';
- return res
+ const outcome=r.net?tr(r.net>0?'netWon':'netLost',fmt(Math.abs(r.net))):tr(r.items.some(x=>x.delta!==undefined)?'even':'noChange');
+ return r.a+' + '+r.b+' = '+r.n+' · '+outcome
 }
 function targets(){
  const active=s.undo.at(-1)?.[0]||['pass','dont'].find(k=>s.bet[k])||Object.keys(s.bet).find(k=>!/^p\d/.test(k)||s.point)||'pass';
  const come=['come','dc'].includes(active);
- const personal=/^[cdp]\d+$/.test(active);
- const target=personal?+active.slice(1):s.point;
+ const target=/^[cdp]\d+$/.test(active)?+active.slice(1):s.point;
  const against=active==='dont'||active==='dc'||/^d\d/.test(active);
  const first=come||!target;
  let rows,heading;
  if(active==='field'){
-  heading='Field på næste kast';rows=[['2, 12','Dobbelt gevinst','win'],['3, 4, 9, 10, 11','Du vinder','win'],['5, 6, 7, 8','Du taber','loss']]
+  heading=tr('fieldNext');rows=[['2, 12','double','win'],['3, 4, 9, 10, 11','win','win'],['5, 6, 7, 8','lose','loss']]
  }else if(!sum(s.bet)&&s.point){
-  heading='Næste kast på bordet';rows=[[s.point,'Runden slutter'],['7','Runden slutter'],['Andre tal','Spillet fortsætter']]
+  heading=tr('nextRoll');rows=[[s.point,'ends'],['7','ends'],[tr('other'),'continues']]
  }else{
-  heading=nameOf(active)+(!come&&first?' på første kast':' på næste kast');
-  const positive=against?'loss':'win',negative=against?'win':'loss';
-  rows=first?[[against?'2, 3':'7, 11','Du vinder','win'],[against?'7, 11':'2, 3, 12','Du taber','loss'],...(against?[['12','Indsatsen retur']]:[]),['Andre tal','Bliver dit pointtal']]:
-   [[target,against?'Du taber':'Du vinder',positive],['7',against?'Du vinder':'Du taber',negative],['Andre tal','Kast igen']]
+  heading=tr(!come&&first?'firstBet':'nextBet',nameOf(active));
+  rows=first?[[against?'2, 3':'7, 11','win','win'],[against?'7, 11':'2, 3, 12','lose','loss'],...(against?[['12','returned']]:[]),[tr('other'),'becomes']]:
+   [[target,against?'lose':'win',against?'loss':'win'],['7',against?'win':'lose',against?'win':'loss'],[tr('other'),'again']]
  }
- return '<div class="section-title">'+heading+'</div>'+rows.map(([t,d,c])=>'<div class="outcome"><span class="tag '+(c||'')+'">'+t+'</span>'+d+'</div>').join('')
+ return '<div class="section-title">'+heading+'</div>'+rows.map(([total,d,c])=>'<div class="outcome"><span class="tag '+(c||'')+'">'+total+'</span>'+tr(d)+'</div>').join('')
 }
-function chipWord(v){return fmt(v)+(v===1?' jeton':' jetoner')}
+function chipWord(v){return tr(v===1?'chipOne':'chipMany',fmt(v))}
 function coach(){
  const r=s.log[0],p=s.point,b=s.bet,amt=sum(b),intro=!s.skip&&!s.rounds;
  const firstResult=!s.skip&&s.rounds===1&&r?.end&&!amt;
  const step=firstResult||p?3:amt?2:1;
- let h,txt,tip='På Pass Line er husets fordel ca. 1,41 %. Det svarer til et gennemsnitligt tab på 1,41 for hver 100 jetoner, du satser over mange spil.';
+ const guest=room&&!room.host;
+ let h,txt,tip=tr('startTip');
  if(!amt&&!p){
-  h=s.rounds||s.skip?'Klar til en ny runde?':'Din første indsats';
-  txt='En jeton på <em>'+s.chip+'</em> er valgt. Tryk på <em>Pass Line</em> for at lægge den på bordet.';
-  if(s.skip||s.rounds>0)txt='Start på <em>Pass Line</em> eller <em>Don’t Pass</em>. Du kan også vælge <em>Field</em> for kun at spille på ét kast.';
+  h=tr(s.rounds||s.skip?'readyRound':'firstTitle');
+  txt=s.skip||s.rounds?tr('startLine'):tr('placeFirst',s.chip);
   if(r?.end){
-   h=r.net>0?'Du vandt '+chipWord(r.net)+'!':r.net<0?'Du tabte '+chipWord(-r.net):'Runden er slut';
+   h=r.net>0?tr('netWon',chipWord(r.net))+'!':r.net<0?tr('netLost',chipWord(-r.net)):tr('roundDone');
    const line=r.items.find(i=>['pass','dont'].includes(i.k));
-   let why=r.p?(r.n===7?'7 kom før pointtallet '+r.p+'.':'Du ramte pointtallet '+r.p+' igen.'):'Du slog '+r.n+' på første kast.';
-   if(!r.p&&line)why=r.n+' på første kast '+(line.delta>0?'vinder på ':line.delta<0?'taber på ':'giver indsatsen retur på ')+nameOf(line.k)+'.';
-   txt=why+' '+(!s.skip&&s.rounds<4?['','Nu kan du også spille på <em>Don’t Pass</em> og <em>Field</em>.','Når du får et pointtal, kan du nu også spille direkte på <em>tallene</em>.','Du har åbnet alle felter. Prøv <em>Come</em> efter næste pointtal.'][s.rounds]:'Læg en ny indsats for at spille videre.');
-   tip=[
-    'Hvert kast er uafhængigt. Et tal bliver aldrig mere sandsynligt, fordi det ikke er kommet længe.',
-    'På Field vinder syv forskellige tal, men de rammer kun i 16 af 36 kombinationer. De mest almindelige summer ligger uden for feltet.',
-    '6 og 8 kan hver slås på fem måder, mens 4 og 10 kun kan slås på tre. Derfor giver 4 og 10 større gevinst på Place.',
-    'Come har sit eget pointtal. Det følger din indsats, selv når markøren på bordet skifter til OFF.',
-    'Vælg en fast grænse for, hvor mange jetoner du vil bruge. En større indsats efter et tab ændrer ikke chancen for at vinde.'
-   ][(s.rounds-1)%5];
+   let why=r.p?tr(r.n===7?'sevenBefore':'madePoint',r.p):tr('rolledFirst',r.n);
+   if(!r.p&&line)why=tr(line.delta>0?'firstWins':line.delta<0?'firstLoses':'firstPush',r.n,nameOf(line.k));
+   txt=why+' '+tr(!s.skip&&s.rounds<4?['','newOptions','newNumbers','newCome'][s.rounds]:'keepPlaying');
+   tip=tr(['independent','fieldWays','placeWays','personalPoint','limitTip'][(s.rounds-1)%5])
   }
  }else if(!p){
-  h=intro?'Kast terningerne':b.dont?'Spil mod linjen':b.pass?'Klar til come-out':'Ét kast ad gangen';
-  txt=b.pass?'Du har <em>'+fmt(b.pass)+'</em> på Pass Line. Tryk på <em>Kast terninger</em>. Det første kast kaldes come-out.':b.dont?'Du har valgt Don’t Pass. På første kast håber du på <em>2 eller 3</em>.':b.field?'Field afgøres i næste kast. Hold øje med de syv tal på feltet.':'Dine tidligere indsatser står stadig. Du kan spille på linjen igen.';
-  tip='Der er 36 mulige kombinationer med to terninger. Seks af dem giver 7, så det er den mest sandsynlige sum.';
-  if(Object.keys(b).some(k=>/^p\d/.test(k)))tip='Dine Place-indsatser holder pause under come-out. De bliver aktive igen, når der er et pointtal.'
+  h=tr(intro?'rollTitle':b.dont?'against':b.pass?'comeOutReady':'oneRoll');
+  txt=b.pass?tr('passIntro',fmt(b.pass))+(guest?'':' '+tr('pressRoll')):tr(b.dont?'dontIntro':b.field?'fieldIntro':'stillOpen');
+  tip=tr(Object.keys(b).some(k=>/^p\d/.test(k))?'placePaused':'sevenWays')
  }else{
-  h=r&&!r.p?'Dit pointtal er '+p:'Pointtallet er '+p;
-  txt=b.pass?'Slå <em>'+p+'</em> igen før <em>7</em> for at vinde på Pass Line. Alle andre tal lader din indsats stå. Kast igen.':b.dont?'På Don’t Pass skal du slå <em>7</em> før <em>'+p+'</em>. Alle andre tal lader din indsats stå.':'Runden fortsætter, indtil du slår <em>'+p+'</em> eller <em>7</em>. Du kan kaste videre eller lægge en ny indsats.';
-  tip=b.pass&&!b.odds?'Nu er Odds åbent. Det er en ekstra indsats på dit pointtal, som betaler efter den reelle sandsynlighed. Du kan også bare kaste videre.':'Der er '+(6-Math.abs(7-p))+' måder at slå '+p+' på, men 6 måder at slå 7 på. De øvrige tal ændrer ikke pointtallet.';
-  if(b.odds)tip='Din ekstra Odds-indsats giver '+fmt(round(lineOdds(p)*b.odds))+' i gevinst, hvis du rammer '+p+' før 7.';
+  h=tr(r&&!r.p?'pointNow':'pointIs',p);
+  txt=tr(b.pass?'passPoint':b.dont?'dontPoint':'tablePoint',p);
+  tip=b.pass&&!b.odds?tr('oddsTip'):tr('pointWays',6-Math.abs(7-p),p);
+  if(b.odds)tip=tr('extraOdds',fmt(round(lineOdds(p)*b.odds)),p)
  }
  if(s.undo.length){
   const k=s.undo.at(-1)[0];
   if(!['pass','dont'].includes(k)){
-   h=nameOf(k)+' er placeret';
-   txt=k==='field'?'Kast én gang. Du vinder på <em>2, 3, 4, 9, 10, 11 eller 12</em>. De øvrige tal taber.':k==='odds'?'Du har nu <em>'+fmt(b.odds)+'</em> ekstra på, at '+p+' kommer før 7. Kast, når du er klar.':k.startsWith('p')?'Ram <em>'+k.slice(1)+'</em> før 7 for at vinde '+fmt(round(b[k]*placeOdds(+k.slice(1))))+' på denne indsats.':k==='come'?'Dit næste kast er som et nyt come-out for Come. 7 eller 11 vinder, og 2, 3 eller 12 taber.':'Dit næste kast vinder på 2 og 3, taber på 7 og 11 og går lige op ved 12.';
-   if(k==='come'||k==='dc')tip='Hvis du slår et pointtal, flyttes jetonen til tallet. C står for Come og D for Don’t Come. Din indsats afgøres uafhængigt af bordets pointtal.';
-   if(/^p\d/.test(k))tip='Place er aktivt, når markøren viser ON. Du kan fjerne indsatsen igen under Mine indsatser, før du kaster.';
-   if(k==='field')tip='Selvom Field dækker syv tal, rammer kun 16 af de 36 mulige terningekombinationer feltet.';
+   h=tr('placed',nameOf(k));
+   txt=k==='field'?tr('fieldBet'):k==='odds'?tr('oddsBet',fmt(b.odds),p):k.startsWith('p')?tr('placeBet',k.slice(1),fmt(round(b[k]*placeOdds(+k.slice(1))))):tr(k==='come'?'comeBet':'dcBet');
+   if(k==='come'||k==='dc')tip=tr('comeTip');
+   if(/^p\d/.test(k))tip=tr('placeTip');
+   if(k==='field')tip=tr('fieldTip')
   }
  }
- if(!s.undo.length&&p&&r&&r.p&&b.pass&&!r.end){
-  h='Du slog '+r.n;
-  txt='Hverken <em>'+p+'</em> eller <em>7</em> kom op. Din Pass Line-indsats bliver stående. Kast igen og se, om du rammer <em>'+p+'</em> før 7.';
+ if(!s.undo.length&&p&&r?.p&&b.pass&&!r.end){
+  h=tr('rolled',r.n);txt=tr('miss',p);
   const ways=6-Math.abs(7-p);
-  tip=s.rolls%2?'Der er '+ways+' måder at slå '+p+' på og 6 måder at slå 7 på. Chancen for at ramme '+p+' før 7 er derfor ca. '+Math.round(100*ways/(ways+6))+' %.':'Markøren viser ON, så 7 taber på Pass Line. Ved næste come-out vender den til OFF, og så vinder 7 igen.';
+  tip=s.rolls%2?tr('pointChance',ways,p,Math.round(100*ways/(ways+6))):tr('onTip')
  }
- if(!s.undo.length&&!p&&amt&&r?.end){
-  h='Ny runde';
-  txt='Du har stadig indsatser på bordet. Du kan vælge en ny indsats på linjen eller kaste direkte.';
- }
+ if(!s.undo.length&&!p&&amt&&r?.end){h=tr('newRound');txt=tr('activeBets')}
  if(!s.undo.length&&amt&&!b.pass&&!b.dont){
   const k=Object.keys(b).find(key=>/^[cd]\d+$/.test(key)||p&&/^p\d+$/.test(key));
   if(k){
-   h=nameOf(k)+' er stadig i spil';
-   txt=k[0]==='d'?'Slå <em>7</em> før '+k.slice(1)+' for at vinde på denne indsats.':'Slå <em>'+k.slice(1)+'</em> før 7 for at vinde på denne indsats.';
-   tip='Se alle dine aktive væddemål under Mine indsatser. Her kan du også fjerne de indsatser, der ikke er bundet.';
+   h=tr('active',nameOf(k));
+   txt=k[0]==='d'?tr('toWin',7,k.slice(1)):tr('toWin',k.slice(1),7);
+   tip=tr('manageTip')
   }
  }
- if(!s.undo.length&&r&&r.items.some(i=>i.txt.includes('flytter'))){
-  const k=r.items.find(i=>i.txt.includes('flytter')).k;
-  h=nameOf(k)+' på '+r.n;
-  txt='Din indsats har fået sit eget pointtal. '+(k==='come'?'Ram <em>'+r.n+'</em> før 7.':'Ram <em>7</em> før '+r.n+'.')+' Den følger sit eget tal, også når en ny runde starter.';
+ const moved=r?.items.find(i=>i.delta===undefined);
+ if(!s.undo.length&&moved){
+  h=tr('comeOn',nameOf(moved.k),r.n);
+  txt=moved.k==='come'?tr('comeGoal',r.n,7):tr('comeGoal',7,r.n)
  }
- if(s.cash<1&&!amt&&!p){h='Du er løbet tør for jetoner';txt='Tryk på <em>Nyt spil</em> for at begynde igen med 1.000 virtuelle jetoner.'}
+ if(s.cash<1&&!amt&&!p){h=tr('empty');txt=tr('resetHelp')}
  if(room){
-  if(s.cash<1&&!amt){h='Du kan følge med';txt='Du har ingen hele jetoner tilbage. Du kan stadig følge bordets kast.'}
-  if(!room.host){
-   txt=txt.replace('Tryk på <em>Kast terninger</em>.','').replace(/Kast (igen[^.]*|videre[^.]*|én gang|når du er klar)\./gi,'').replace('Kast, når du er klar.','');
-   if(room.ready){h='Du er klar';txt='Værten kaster for hele bordet. Tryk på <em>Ret indsats</em>, hvis du vil ændre noget inden kastet.'}
-   else txt+=' Tryk på <em>Klar</em>, når værten må kaste.';
-  }else if(room.roster.length===1){
-   h='Invitér dine venner';txt='Del bordets link med op til fem venner. Når alle er klar, kaster du for hele bordet.';
-  }
+  if(s.cash<1&&!amt){h=tr('observe');txt=tr('observeText')}
+  if(guest){
+   if(room.ready){h=tr('youReady');txt=tr('waitHost')}
+   else txt+=' '+tr('readyHelp')
+  }else if(room.roster.length===1){h=tr('inviteTitle');txt=tr('inviteText')}
  }
- const showSteps=s.guide&&(intro||firstResult);
- $('.step').hidden=!showSteps;
- $('.step').innerHTML='Trin '+step+' af 3 <span class="bars">'+[1,2,3].map(i=>'<i class="'+(i<=step?'lit':'')+'"></i>').join('')+'</span>';
+ $('.step').hidden=!(s.guide&&(intro||firstResult));
+ $('.step').innerHTML=tr('step',step)+' <span class="bars">'+[1,2,3].map(i=>'<i class="'+(i<=step?'lit':'')+'"></i>').join('')+'</span>';
  $('#lesson').innerHTML='<h1>'+h+'</h1><p>'+txt+'</p>';
- $('#feedback').innerHTML=r?'<b>'+lastText(r)+'</b>'+(r.items.length?'<br><small>'+r.items.map(x=>x.txt).join(' · ')+'</small>':''):'';
+ $('#feedback').innerHTML=r?'<b>'+lastText(r)+'</b>'+(r.items.length?'<br><small>'+r.items.map(x=>itemLabel(x,r)).join(' · ')+'</small>':''):'';
  $('.outcomes').hidden=!s.guide;$('.outcomes').innerHTML=targets();
  $('.tip').hidden=!s.guide;$('.tip p').innerHTML=tip;
- $('#skip').hidden=s.skip||s.rounds>=3;$('#skip').childNodes[0].nodeValue=(s.rounds?'Åbn alle felter':'Spring introen over')+' ';
+ $('#skip').hidden=s.skip||s.rounds>=3;$('#skip').childNodes[0].nodeValue=tr(s.rounds?'unlock':'skip')+' ';
  $('#manage').hidden=!amt;
  $('.guide-footer').hidden=!amt&&$('#skip').hidden
 }
 function render(){
  $('#cash').textContent=fmt(s.cash);$('#total').textContent=fmt(sum(s.bet));
- $('#round').textContent='Runde '+(s.rounds+1);
+ $('#round').textContent=tr('round',s.rounds+1);
  $('#phase').textContent=s.point?'Point '+s.point:'Come-out';
  $('#puck').textContent=s.point?'ON':'OFF';$('#puck').classList.toggle('on',!!s.point);
  const r=s.log[0];dice(r?.a||5,r?.b||3);
  $('.rollvals').innerHTML=Array.from({length:5},(_,i)=>'<span class="'+(!i&&r?'latest':'')+'">'+(s.log[i]?.n||'–')+'</span>').join('');
  $('#toggle').setAttribute('aria-checked',s.guide);
- $('#sound').innerHTML=icon(s.sound?'sound':'mute');$('#sound').title=s.sound?'Slå lyden fra':'Slå lyden til';$('#sound').setAttribute('aria-pressed',s.sound);
+ $('#sound').innerHTML=icon(s.sound?'sound':'mute');$('#sound').title=s.sound?tr('mute'):tr('unmute');$('#sound').setAttribute('aria-pressed',s.sound);
  for(const el of $$('.rack button'))el.setAttribute('aria-pressed',+el.dataset.v===s.chip);
  $$('.otherBets').forEach(node=>node.remove());
  const odds=!!(s.point&&(s.bet.pass||room?.roster.some(p=>p.bet.odds)));
@@ -758,56 +1054,62 @@ function render(){
   el.title=nameOf(k)+(blocked(k)?' · '+blocked(k):'');
   let extra='';
   if(t)for(const l of ['c','d'])if(s.bet[l+t])extra+='<i>'+l.toUpperCase()+' '+s.bet[l+t]+'</i>';
-  el.setAttribute('aria-label',el.title+(v?' · Indsats '+v:''));
+  el.setAttribute('aria-label',el.title+(v?' · '+tr('bet')+' '+fmt(v):''));
   el.querySelector('.marker').innerHTML=extra+(v?chip(values.filter(x=>x<=v).at(-1),v):'')
  }
  $('#undo').disabled=!s.undo.length||busy;
  $('#roll').disabled=busy;$('#roll').classList.toggle('active',!!(sum(s.bet)||s.point));
- $('#roll span').textContent=s.cash<1&&!s.point&&!sum(s.bet)?'Nyt spil':'Kast terninger';
+ $('#roll span').textContent=s.cash<1&&!s.point&&!sum(s.bet)?tr('newGame'):tr('roll');
  $('#roll .icon').outerHTML=icon(room&&!room.host?(room.ready?'undo':'check'):'dice');
  if(room)renderTable();
  coach();save()
 }
 function modal(title,html){
  $('#modalHeading').textContent=title;$('#dialogMain').innerHTML=html;
- if(room&&title==='Indstillinger'){
-   $$('#dialogMain .setting').at(-1)?.remove();
-   $('#dialogMain p').textContent='Indstillingerne gælder for din egen skærm. Dit solospil ligger klar, når du forlader bordet.';
-   $('#dialogMain [data-act="restart"]').textContent=room.host?'Luk bordet':'Forlad bordet';
- }
  if(!$('#modal').open)$('#modal').showModal();$('#modal').scrollTop=0
 }
 function closeModal(){$('#modal').close()}
 function explain(k){
- modal(nameOf(k),'<p><em>'+blocked(k)+'</em></p><p>'+helpText(k)+'</p>'+(level(k)>unlocked()?'<button class="outline" data-act="unlock">Åbn alle felter nu</button>':'')+'<button class="primary" data-act="back">Tilbage til bordet</button>')
+ modal(nameOf(k),'<p><em>'+blocked(k)+'</em></p><p>'+helpText(k)+'</p>'+(level(k)>unlocked()?'<button class="outline" data-act="unlock">'+tr('openAll')+'</button>':'')+'<button class="primary" data-act="back">'+tr('back')+'</button>')
 }
 function rules(){
- modal('Spilleregler','<p>Du spiller med virtuelle jetoner. Vælg en jeton, tryk på et felt og kast begge terninger. Det er <strong>summen</strong>, der tæller.</p><details open><summary>Sådan spiller du en runde</summary><p>Start på Pass Line. Markøren viser OFF ved første kast, også kaldet come-out. Du vinder på 7 eller 11 og taber på 2, 3 eller 12.</p><p>Slår du 4, 5, 6, 8, 9 eller 10, er det dit pointtal. Markøren viser ON. Kast videre, indtil du rammer tallet igen (gevinst) eller 7 (tab). Så starter et nyt come-out.</p></details>'+
- Object.keys(help).map(k=>'<details><summary>'+(titles[k]||'Place · Talfelterne')+'</summary><p>'+help[k]+'</p></details>').join('')+
- '<details><summary>Jetoner og udbetaling</summary><p>Hvert tryk lægger endnu en jeton. Fortryd fjerner seneste jeton før kastet. Under Mine indsatser kan du se og fjerne frie indsatser. Pass Line og Come er bundet, når deres pointtal er sat.</p><p>Ved gevinst får du også indsatsen tilbage. En gevinst på 3 til 2 giver fx 15 ekstra for en indsats på 10. Vi afrunder til to decimaler pr. indsats. På dette øvebord går Field og Place tilbage til dig ved gevinst, og du kan kun vælge én side af linjen ad gangen.</p></details>'+
- '<details><summary>Spil med venner</summary><p>Opret et bord, og del linket eller koden. I får hver 1.000 jetoner og adgang til alle væddemål. Farvede prikker viser de andre spilleres felter. Tryk på en spiller for at se beløbene.</p><p>Gæster trykker Klar før hvert kast, også når de sidder over. Tryk på Ret indsats for at ændre en klarmelding. Når alle gæster er klar, kaster værten for hele bordet. Hold værtens fane åben.</p></details>'+
- '<details><summary>Hvornår åbner felterne i solospillet?</summary><p>Odds åbner ved et pointtal på Pass Line. Efter én afsluttet runde åbner Field og Don’t Pass, efter to åbner Place og efter tre åbner Come og Don’t Come. Du kan åbne alt under Indstillinger. Nogle felter kræver stadig et aktivt pointtal.</p></details>'+
- '<details><summary>Sandsynligheder og husfordel</summary><p>Der er 36 lige sandsynlige kombinationer. Tabellen viser antal kombinationer for hver sum.</p><p>2 og 12 · 1 hver<br>3 og 11 · 2 hver<br>4 og 10 · 3 hver<br>5 og 9 · 4 hver<br>6 og 8 · 5 hver<br>7 · 6</p><p>Husfordel er det gennemsnitlige tab som procent af indsatsen over mange spil. Her er den ca. 1,41 % på Pass Line, 1,36 % på Don’t Pass og 5,56 % på Field. Tidligere kast påvirker aldrig næste kast.</p></details>')
+ const section=(key,paragraphs,open=false)=>'<details'+(open?' open':'')+'><summary>'+tr(key)+'</summary>'+paragraphs.map(k=>'<p>'+tr(k)+'</p>').join('')+'</details>';
+ modal(tr('rules'),'<p>'+tr('rulesIntro')+'</p>'+
+  section('roundTitle',['rulesFirst','rulesPoint'],true)+
+  helpKeys.map(k=>'<details><summary>'+(titles[k]||tr('placeTitle'))+'</summary><p>'+helpText(k)+'</p></details>').join('')+
+  section('chipsTitle',['rulesChips','rulesPay'])+
+  section('friends',['rulesOnline','rulesReady'])+
+  section('levelsTitle',['rulesLevels'])+
+  section('probTitle',['rulesWays','rulesPairs','rulesEdge']))
 }
 function historyLog(){
- modal('Seneste kast',s.log.length?'<p>Nyeste kast øverst. Beløbet er din samlede gevinst eller dit tab på kastet.</p>'+s.log.map(r=>'<div class="entry"><div class="flex between"><b>'+r.a+' + '+r.b+' = '+r.n+'</b><span>Runde '+r.r+'</span><b class="'+(r.net>0?'win':r.net<0?'loss':'')+'">'+(r.net>0?'+':'')+fmt(r.net)+'</b></div><p>'+(r.items.map(x=>x.txt).join(' · ')||'Ingen afgjorte indsatser')+' · '+(r.end?'Runden slut':'Point '+r.next)+'</p></div>').join(''):'<p>Du har endnu ikke kastet. Her vises de sidste 40 kast med terninger, pointtal og resultat.</p>')
+ modal(tr('history'),s.log.length?'<p>'+tr('historyIntro')+'</p>'+s.log.map(r=>
+  '<div class="entry"><div class="flex between"><b>'+r.a+' + '+r.b+' = '+r.n+'</b><span>'+tr('round',r.r)+'</span><b class="'+(r.net>0?'win':r.net<0?'loss':'')+'">'+
+  (r.net>0?'+':'')+fmt(r.net)+'</b></div><p>'+(r.items.map(i=>itemLabel(i,r)).join(' · ')||tr('noneSettled'))+' · '+(r.end?tr('ended'):'Point '+r.next)+'</p></div>'
+ ).join(''):'<p>'+tr('historyEmpty')+'</p>')
 }
 function free(k){
  if(s.undo.some(a=>a[0]===k))return true;
  return k!=='pass'&&!/^c\d/.test(k)
 }
 function manage(){
- modal('Mine indsatser',Object.entries(s.bet).map(([k,v])=>'<div class="entry"><div class="flex between"><b>'+nameOf(k)+' · '+fmt(v)+'</b>'+(free(k)?'<button class="small-button" data-remove="'+k+'">Fjern</button>':'Bundet')+'</div><p>'+(/^c\d/.test(k)?'Vind med '+k.slice(1)+' før 7.':/^d\d/.test(k)?'Vind med 7 før '+k.slice(1)+'.':helpText(k))+'</p></div>').join(''))
+ modal(tr('myBets'),Object.entries(s.bet).map(([k,v])=>'<div class="entry"><div class="flex between"><b>'+nameOf(k)+' · '+fmt(v)+'</b>'+
+  (free(k)?'<button class="small-button" data-remove="'+k+'">'+tr('remove')+'</button>':tr('locked'))+'</div><p>'+
+  (/^c\d/.test(k)?tr('toWin',k.slice(1),7):/^d\d/.test(k)?tr('toWin',7,k.slice(1)):helpText(k))+'</p></div>').join(''))
 }
 function settings(){
- modal('Indstillinger','<div class="setting">Vis råd undervejs<button class="switch" aria-label="Vis råd undervejs" role="switch" aria-checked="'+s.guide+'" data-act="guide"></button></div><div class="setting">Lyd ved kast og indsatser<button class="switch" aria-label="Lyd" role="switch" aria-checked="'+s.sound+'" data-act="sound"></button></div><div class="setting">Animer terninger<button class="switch" aria-label="Animer terninger" role="switch" aria-checked="'+s.motion+'" data-act="motion"></button></div><div class="setting">Ekstra niveauer · '+unlocked()+' af 3 '+(unlocked()<3?'<button class="small-button" data-act="unlock">Åbn alle</button>':'')+'</div><p>Spillet gemmes på denne enhed, hvis browseren tillader det. Jetoner har ingen pengeværdi.</p><button class="primary" data-act="restart">Start forfra</button>')
+ const option=(key,label)=>'<div class="setting">'+tr(label)+'<button class="switch" aria-label="'+tr(label)+'" role="switch" aria-checked="'+s[key]+'" data-act="'+key+'"></button></div>';
+ modal(tr('settings'),languageField()+option('guide','guideOption')+option('sound','rollSound')+option('motion','motion')+
+  (room?'':'<div class="setting">'+tr('extra',unlocked())+(unlocked()<3?'<button class="small-button" data-act="unlock">'+tr('all')+'</button>':'')+'</div>')+
+  '<p>'+tr(room?'roomSettings':'saved')+'</p><button class="primary" data-act="restart">'+tr(room?(room.host?'endTable':'leaveTable'):'startOver')+'</button>');
+ $('#dialogLang').onchange=e=>{changeLanguage(e.target.value);settings();$('#dialogLang').focus()}
 }
 function restart(){
- modal('Start forfra?','<p>Du begynder igen med 1.000 jetoner og en ny introduktion. Dine nuværende indsatser og tidligere kast bliver slettet.</p><button class="outline" data-act="back">Annuller</button><button class="primary" data-act="reset">Start nyt spil</button>')
+ modal(tr('resetTitle'),'<p>'+tr('resetWarn')+'</p><button class="outline" data-act="back">'+tr('cancel')+'</button><button class="primary" data-act="reset">'+tr('startGame')+'</button>')
 }
 function unlock(){
  if(busy)return;
- s.skip=true;closeModal();render();flash('Alle væddemål er åbne. Nogle kræver et pointtal.')
+ s.skip=true;closeModal();render();flash(tr('opened'))
 }
 $('#dialogMain').onclick=e=>{
  const b=e.target.closest('button');if(!b||busy)return;
@@ -833,7 +1135,7 @@ $('#settings').onclick=()=>{if(!busy)settings()};
 $('#rules').onclick=rules;
 $('#toggle').onclick=()=>{if(!busy){s.guide=!s.guide;render()}};
 if('ResizeObserver' in window)new ResizeObserver(([entry])=>document.documentElement.style.setProperty('--play-height',entry.contentRect.height+'px')).observe($('.play'));
-$('#sound').onclick=()=>{s.sound=!s.sound;save();$('#sound').innerHTML=icon(s.sound?'sound':'mute');$('#sound').title=s.sound?'Slå lyden fra':'Slå lyden til';$('#sound').setAttribute('aria-pressed',s.sound);sound('chip')};
+$('#sound').onclick=()=>{s.sound=!s.sound;save();$('#sound').innerHTML=icon(s.sound?'sound':'mute');$('#sound').title=s.sound?tr('mute'):tr('unmute');$('#sound').setAttribute('aria-pressed',s.sound);sound('chip')};
 // Onlinebord. Værten ejer spillernes saldi, validerer hver handling og slår begge terninger.
 const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const makeCode=(n=12)=>Array.from(crypto.getRandomValues(new Uint8Array(n)),v=>alphabet[v%32]).join('');
@@ -843,7 +1145,7 @@ const niceCode=c=>c.match(/.{4}/g).join('-');
 const cleanName=t=>typeof t==='string'?t.normalize().replace(/[^\p{L}\p{N} ._’-]/gu,'').slice(0,16).trim():'';
 const palette=['#f0cd84','#7fe1bd','#91bffc','#eda89e','#c8b0f5','#96dbe2'];
 const theme=i=>palette[i]||palette[0];
-const inviteUrl=c=>(location.protocol==='file:'?'https://jasperdk.github.io/craps/':location.origin+location.pathname)+'?v=2#bord='+c;
+const inviteUrl=c=>(location.protocol==='file:'?'https://jasperdk.github.io/craps/':location.origin+location.pathname)+'?v=3#bord='+c;
 const stateKey='crapsRoomV1';
 function recall(k){try{return sessionStorage.getItem(k)}catch{return null}}
 function remember(k,v){try{if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch{}}
@@ -853,45 +1155,51 @@ function checkInvite(){
  if(room||busy)return;
  const c=parseInvite();
  if(c)lobby(true,c);
- else if(location.hash.startsWith('#bord='))lobby(true,'','Linket er ufuldstændigt. Indtast bordkoden fra værten.');
+ else if(location.hash.startsWith('#bord='))lobby(true,'',tr('incomplete'));
 }
 window.addEventListener('hashchange',checkInvite);
 function lobby(join=false,code='',message=''){
  if(room||busy)return;
  const who=cleanName(recall('crapsName'));
- modal(join?'Deltag ved bordet':'Spil med venner','<form class="mp" id="startRoom">'+
- '<div class="tabs"><button type="button" data-mp="new" aria-pressed="'+!join+'">Opret bord</button><button type="button" data-mp="join" aria-pressed="'+join+'">Deltag</button></div>'+
- '<p>Spil sammen med 1–5 venner. I får hver 1.000 virtuelle jetoner. Værten kaster, når alle gæster har meldt sig klar.</p>'+
- '<label for="nickname">Dit spillernavn</label><input id="nickname" maxlength="16" autocomplete="nickname" required placeholder="Skriv dit navn" value="'+who+'">'+
- (join?'<label for="enterCode">Bordkode eller invitationslink</label><input id="enterCode" required maxlength="512" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX" value="'+(validCode(code)?niceCode(code):'')+'">':'')+
+ modal(join?tr('joinTable'):tr('friends'),'<form class="mp" id="startRoom" novalidate>'+languageField()+
+ '<div class="tabs"><button type="button" data-mp="new" aria-pressed="'+!join+'">'+tr('create')+'</button><button type="button" data-mp="join" aria-pressed="'+join+'">'+tr('join')+'</button></div>'+
+ '<p>'+tr('lobbyInfo')+'</p>'+
+ '<label for="nickname">'+tr('nickname')+'</label><input id="nickname" maxlength="16" autocomplete="nickname" required placeholder="'+tr('placeholder')+'" value="'+who+'">'+
+ (join?'<label for="enterCode">'+tr('invitation')+'</label><input id="enterCode" required maxlength="512" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX" value="'+(validCode(code)?niceCode(code):'')+'">':'')+
  '<p id="joinError" role="alert" class="error"></p>'+
- '<button class="primary" type="submit">'+icon('people')+(join?'Deltag ved bordet':'Opret privat bord')+'</button>'+
- '<p class="muted">Dit solospil sættes på pause. Alle felter er åbne ved fællesbordet. Hold værtens fane åben.</p>'+
- '<p class="muted">Spil kun med venner, du stoler på. PeerJS forbinder jer via WebRTC, som kan vise jeres IP-adresser til hinanden. Alle ved bordet ser navne, saldi og indsatser.</p></form>');
+ '<button class="primary" type="submit">'+icon('people')+(join?tr('joinTable'):tr('privateTable'))+'</button>'+
+ '<p class="muted">'+tr('pause')+'</p>'+
+ '<p class="muted">'+tr('privacy')+'</p></form>');
  $('#joinError').textContent=message;
+ $('#dialogLang').onchange=e=>{
+  const name=$('#nickname').value,input=$('#enterCode')?.value;
+  changeLanguage(e.target.value);lobby(join,code);
+  $('#nickname').value=name;if(join)$('#enterCode').value=input;
+  $('#dialogLang').focus()
+ };
  $('#startRoom').onsubmit=e=>{
   e.preventDefault();
   const name=cleanName($('#nickname').value),key=join?cleanCode($('#enterCode').value):makeCode();
-  if(!name)return $('#joinError').textContent='Skriv et navn med bogstaver eller tal.';
-  if(!validCode(key))return $('#joinError').textContent='Brug de 12 tegn i bordkoden eller hele invitationslinket.';
+  if(!name)return $('#joinError').textContent=tr('enterName');
+  if(!validCode(key))return $('#joinError').textContent=tr('enterCode');
   remember('crapsName',name);startRoom(!join,key,name)
  };
 }
 function showRoom(){
  if(!room||busy)return;
  const r=room;
- modal('Dit bord','<div class="mp"><div class="codebox"><div class="small">Bordkode · Tryk for at kopiere</div><button class="inline" id="roomCode" data-mp="code">'+niceCode(r.code)+icon('copy')+'</button></div>'+
- '<div class="row flex"><button class="outline" data-mp="copy">'+icon('link')+' Kopiér link</button>'+
- (navigator.share?'<button class="outline" data-mp="share">'+icon('share')+' Del</button>':'')+'</div>'+
- '<div id="linkFallback" hidden><label for="linkText">Kopiér dette link</label><input id="linkText" readonly></div>'+
+ modal(tr('yourTable'),'<div class="mp"><div class="codebox"><div class="small">'+tr('copyCode')+'</div><button class="inline" id="roomCode" data-mp="code">'+niceCode(r.code)+icon('copy')+'</button></div>'+
+ '<div class="row flex"><button class="outline" data-mp="copy">'+icon('link')+' '+tr('copyLink')+'</button>'+
+ (navigator.share?'<button class="outline" data-mp="share">'+icon('share')+' '+tr('share')+'</button>':'')+'</div>'+
+ '<div id="linkFallback" hidden><label for="linkText">'+tr('copyThis')+'</label><input id="linkText" readonly></div>'+
  '<div id="connectMsg" class="muted" role="status"></div><div id="roster"></div>'+
- '<p class="muted">Kun personer med koden eller linket kan deltage. Gæster kan melde sig klar uden at satse. Hold værtens fane åben, mens I spiller.</p>'+
- '<button class="primary" data-mp="back">Til bordet</button><div class="inline"><button class="small-button warn" data-mp="exit">'+(r.host?'Luk bordet':'Forlad bordet')+'</button></div></div>');
+ '<p class="muted">'+tr('codeInfo')+'</p>'+
+ '<button class="primary" data-mp="back">'+tr('toTable')+'</button><div class="inline"><button class="small-button warn" data-mp="exit">'+(r.host?tr('endTable'):tr('leaveTable'))+'</button></div></div>');
  updateRoster()
 }
 function exitPrompt(){
  if(!room)return;
- modal(room.host?'Luk bordet?':'Forlad bordet?','<div class="mp"><p>'+(room.host?'Spillet slutter for alle ved bordet.':'Din plads og dine indsatser ved bordet bliver fjernet.')+' Du vender tilbage til dit eget solospil.</p><button class="outline" data-mp="back">Bliv ved bordet</button><button class="primary" data-mp="leave">'+(room.host?'Luk for alle':'Forlad bordet')+'</button></div>')
+ modal(room.host?tr('askEnd'):tr('askLeave'),'<div class="mp"><p>'+(room.host?tr('endInfo'):tr('leaveInfo'))+' '+tr('resume')+'</p><button class="outline" data-mp="back">'+tr('stay')+'</button><button class="primary" data-mp="leave">'+(room.host?tr('endEveryone'):tr('leaveTable'))+'</button></div>')
 }
 function roomButton(a,b){
  if(a==='back')return closeModal();
@@ -907,7 +1215,7 @@ function roomButton(a,b){
  if(a==='drop'&&r.host){
   const seat=r.seats.find(x=>x.slot===Number(b.dataset.slot));
   if(seat&&seat.slot!==0){
-   modal('Fjern '+seat.name+'?','<div class="mp"><p>Spillerens indsatser og saldo fjernes fra bordet.</p><button class="outline" data-mp="back">Annuller</button><button class="primary" data-mp="confirmDrop" data-slot="'+seat.slot+'">Fjern spiller</button></div>');
+   modal(tr('askRemove',seat.name),'<div class="mp"><p>'+tr('removeInfo')+'</p><button class="outline" data-mp="back">'+tr('cancel')+'</button><button class="primary" data-mp="confirmDrop" data-slot="'+seat.slot+'">'+tr('removePlayer')+'</button></div>');
    r.drop=seat;
   }
   return
@@ -917,9 +1225,9 @@ function roomButton(a,b){
  }
  if(!['code','copy','share'].includes(a))return;
  const value=a==='code'?niceCode(r.code):inviteUrl(r.code);
- if(a==='share'&&navigator.share)return navigator.share({title:'Craps',text:'Kom med til mit crapsbord',url:value}).catch(()=>{});
+ if(a==='share'&&navigator.share)return navigator.share({title:'Craps',text:tr('shareMessage'),url:value}).catch(()=>{});
  function manual(){if(!$('#linkText'))return;$('#linkFallback').hidden=false;$('#linkText').value=value;$('#linkText').select()}
- if(navigator.clipboard?.writeText)navigator.clipboard.writeText(value).then(()=>{if(b.isConnected)b.textContent='Kopieret ✓';setTimeout(()=>{if(b.isConnected)b.innerHTML=a==='code'?niceCode(r.code)+icon('copy'):icon('link')+' Kopiér link'},1600)}).catch(manual);
+ if(navigator.clipboard?.writeText)navigator.clipboard.writeText(value).then(()=>{if(b.isConnected)b.textContent=tr('copied');setTimeout(()=>{if(b.isConnected)b.innerHTML=a==='code'?niceCode(r.code)+icon('copy'):icon('link')+' '+tr('copyLink')},1600)}).catch(manual);
  else manual()
 }
 $('#modal').addEventListener('close',()=>{
@@ -932,15 +1240,15 @@ $('#friends').onclick=()=>room?showRoom():lobby(!!parseInvite(),parseInvite());
 $('#invite').onclick=showRoom;
 function playerBadge(p){return '<span class="avatar" style="--player:'+theme(p.slot)+'">'+p.name[0].toUpperCase()+'</span>'}
 function report(p){
- const who=p.slot===room.slot?' (dig)':'';
- return '<b>'+p.name+who+'</b><small>'+fmt(p.cash)+' fri · '+fmt(sum(p.bet))+' i spil</small>'
+ const who=p.slot===room.slot?' ('+tr('you')+')':'';
+ return '<b>'+p.name+who+'</b><small>'+tr('funds',fmt(p.cash),fmt(sum(p.bet)))+'</small>'
 }
-function statusOf(p){return !p.online?'Afbrudt':!p.slot?'Vært':p.ready?'Klar':'Vælger'}
+function statusOf(p){return !p.online?tr('offline'):!p.slot?tr('host'):p.ready?tr('ready'):tr('choosing')}
 function updateRoster(){
  if(!room||!$('#roster'))return;
- $('#roster').innerHTML=room.roster.map(p=>'<div class="flex rosterEntry">'+playerBadge(p)+'<div class="identity">'+report(p)+'<small>'+statusOf(p)+' · '+(Object.entries(p.bet).map(([k,v])=>nameOf(k)+' '+fmt(v)).join(', ')||'Ingen indsats')+'</small></div>'+
- (room.host&&p.slot?'<button data-mp="drop" data-slot="'+p.slot+'" class="small-button warn">Fjern</button>':'')+'</div>').join('');
- $('#connectMsg').textContent=room.status||'Del linket med dine venner. Koden kan også indtastes under Deltag.'
+ $('#roster').innerHTML=room.roster.map(p=>'<div class="flex rosterEntry">'+playerBadge(p)+'<div class="identity">'+report(p)+'<small>'+statusOf(p)+' · '+(Object.entries(p.bet).map(([k,v])=>nameOf(k)+' '+fmt(v)).join(', ')||tr('noBet'))+'</small></div>'+
+ (room.host&&p.slot?'<button data-mp="drop" data-slot="'+p.slot+'" class="small-button warn">'+tr('remove')+'</button>':'')+'</div>').join('');
+ $('#connectMsg').textContent=(room.status?tr(room.status):'')||tr('shareTip')
 }
 function readyToRoll(r){return r.roster.length>1&&r.roster.slice(1).every(p=>p.online&&p.ready)}
 function showBets(r){
@@ -962,38 +1270,38 @@ function renderTable(){
  const r=room,host=r.host;
  showBets(r);
  $('#tableInfo').hidden=false;
- $('#friends').classList.add('live');$('#friends span').textContent='Bord · '+r.roster.length+'/6';
+ $('#friends').classList.add('live');$('#friends span').textContent=tr('tableCount',r.roster.length);
  $('#players').innerHTML=r.roster.map(p=>'<button class="seat '+(p.slot===r.slot?'mine ':'')+(!p.online?'away':'')+'">'+
  playerBadge(p)+'<span class="identity">'+report(p)+'</span><span class="seatstatus"><b class="'+(!p.online?'loss':!p.slot?'amber':p.ready?'positive':'')+'">'+statusOf(p)+'</b>'+
- (p.net?'<small class="'+(p.net>0?'win':'loss')+'">'+(p.net>0?'+':'')+fmt(p.net)+' sidst</small>':'')+'</span></button>').join('');
+ (p.net?'<small class="'+(p.net>0?'win':'loss')+'">'+tr('lastNet',(p.net>0?'+':'')+fmt(p.net))+'</small>':'')+'</span></button>').join('');
  const waiting=r.roster.slice(1).filter(p=>!p.ready||!p.online);
  const canRoll=readyToRoll(r);
- $('#tableStatus').textContent=r.status||(r.roster.length===1?'Del koden for at få venner med.':
-  host?(waiting.length?'Venter på '+waiting.map(p=>p.name).join(', '):'Alle er klar. Det er dit kast!'):
-  r.ready?'Du er klar. '+r.roster[0].name+' kaster.':'Vælg indsats, og tryk Klar. Du kan også sidde over.');
- $('#roll span').textContent=host?(r.roster.length===1?'Invitér venner':canRoll?'Kast terninger':'Venter…'):r.paused?'Forbind igen':r.ready?'Ret indsats':'Klar';
+ $('#tableStatus').textContent=(r.status?tr(r.status):'')||(r.roster.length===1?tr('sharePrompt'):
+  host?(waiting.length?tr('waitingFor',waiting.map(p=>p.name).join(', ')):tr('allReady')):
+  r.ready?tr('hostRolls',r.roster[0].name):tr('chooseBet'));
+ $('#roll span').textContent=host?(r.roster.length===1?tr('inviteFriends'):canRoll?tr('roll'):tr('waiting')):r.paused?tr('reconnect'):r.ready?tr('edit'):tr('ready');
  $('#roll').disabled=busy||!!(host&&r.roster.length>1&&!canRoll);
  $('#roll').classList.toggle('active',!$('#roll').disabled&&!r.ready);
  $('#undo').disabled=busy||!s.undo.length||r.ready||r.paused;
- $('#invite').innerHTML=icon('link')+(host?'Invitér':'Vis bord');
+ $('#invite').innerHTML=icon('link')+(host?tr('invite'):tr('viewTable'));
  updateRoster()
 }
 $('#players').onclick=showRoom;
 function locked(){
- if(room.paused||room.ready){flash(room.paused?'Forbind til værten igen først.':'Tryk på Ret indsats for at ændre dine jetoner.');return true}
+ if(room.paused||room.ready){flash(room.paused?tr('reconnectFirst'):tr('editHint'));return true}
  return false
 }
 // A guest sends only commands. Cash, active bets and the dice never come from a guest.
 function applyMove(seat,m){
  const g=seat.game,k=m.k,v=m.v;
  if(m.kind==='ready'&&seat.slot&&typeof m.ready==='boolean'){seat.ready=m.ready;return}
- if(seat.ready)return 'Ret først din klarmelding.';
+ if(seat.ready)return ['unready'];
  if(m.kind==='add'){
-  if(!cells.some(([key])=>key===k)||!values.includes(v))return 'Ukendt felt eller jeton.';
-  const error=blocked(k,g);if(error)return error;
-  if(g.cash<v)return 'Vælg en mindre jeton. Du har '+fmt(g.cash)+' tilbage.';
-  if(k==='odds'&&v+(g.bet.odds||0)>g.bet.pass*2)return 'Højst '+fmt(g.bet.pass*2)+' på Odds.';
-  if(g.undo.length>=500)return 'Brug større jetoner til dette kast.';
+  if(!cells.some(([key])=>key===k)||!values.includes(v))return ['unknownBet'];
+  const error=blockReason(k,g);if(error)return error;
+  if(g.cash<v)return ['shortFunds',g.cash];
+  if(k==='odds'&&v+(g.bet.odds||0)>g.bet.pass*2)return ['maxOdds',g.bet.pass*2];
+  if(g.undo.length>=500)return ['larger'];
   g.bet[k]=(g.bet[k]||0)+v;g.cash=round(g.cash-v);g.undo.push([k,v]);return
  }
  if(m.kind==='undo'&&g.undo.length){
@@ -1002,16 +1310,21 @@ function applyMove(seat,m){
  if(m.kind==='remove'&&typeof k==='string'&&Object.hasOwn(g.bet,k)&&((k!=='pass'&&!/^c\d/.test(k))||g.undo.some(a=>a[0]===k))){
   g.cash=round(g.cash+g.bet[k]);delete g.bet[k];g.undo=g.undo.filter(a=>a[0]!==k);return
  }
- return 'Indsatsen kan ikke ændres nu.'
+ return ['cantChange']
+}
+function moveError(reason){
+ const [key,value]=Array.isArray(reason)?reason:[];
+ return ['levelOne','levelMany','needPass','waitStart','waitPoint','oneLine','oneCome','unready','unknownBet','shortFunds','maxOdds','larger','cantChange'].includes(key)?
+ tr(key,Number.isFinite(value)?fmt(value):''):tr('cantChange')
 }
 function playMove(m){
  if(!room||busy||(m.kind!=='ready'&&locked()))return;
  const r=room;
  if(r.host){
-  const err=applyMove(r.seats[0],m);if(err)return flash(err);
+  const err=applyMove(r.seats[0],m);if(err)return flash(moveError(err));
   sync(r)
  }else{
-  if(!r.conn?.open)return flash('Forbindelsen til værten mangler.');
+  if(!r.conn?.open)return flash(tr('noHost'));
   send(r.conn,{...m,t:'move',turn:s.rolls});
  }
  if(m.kind!=='ready')sound('chip')
@@ -1021,7 +1334,7 @@ function tableAction(){
  if(!r.host)return r.paused?reconnect(r):playMove({kind:'ready',ready:!r.ready});
  if(r.roster.length===1)return showRoom();
  if(!readyToRoll(r))return;
- if(!s.point&&!r.seats.some(p=>sum(p.game.bet)))return flash('Mindst én spiller skal lægge en indsats ved første kast.');
+ if(!s.point&&!r.seats.some(p=>sum(p.game.bet)))return flash(tr('needBet'));
  const a=randDie(),b=randDie();
  for(const seat of r.seats){resolve(a,b,seat.game);seat.ready=false}
  sync(r,true)
@@ -1031,7 +1344,11 @@ function sync(r,rolled=false){
  r.roster=r.seats.map(({name,game,slot,ready,online})=>({name,slot,ready,online,cash:game.cash,bet:game.bet,net:game.log[0]?.net||0}));
  const list=r.roster;
  for(const p of r.seats.slice(1)){
-  if(p.online)send(p.conn,{t:'state',slot:p.slot,list,game:p.game,rolled})
+  if(!p.online)continue;
+  // Older clients require a txt field. New clients always render structured results locally.
+  const game=p.modern?p.game:{...p.game,log:p.game.log.map(y=>({...y,items:y.items.map(i=>({...i,txt:
+    i.delta===undefined?nameOf(i.k)+' flytter til '+y.n:itemLabel(i,y)}))}))};
+  send(p.conn,{t:'state',slot:p.slot,list,game,rolled})
  }
  if(rolled)showRoll(r);
  else if(!busy)render();
@@ -1047,7 +1364,7 @@ function validSnapshot(x){
  const bets=b=>b&&Object.entries(b).every(([k,v])=>keys.includes(k)&&ok(v));
  return Array.isArray(x.list)&&x.list.length>0&&x.list.length<=6&&x.list.every(p=>p&&Number.isInteger(p.slot)&&p.slot>=0&&p.slot<6&&p.name&&p.name===cleanName(p.name)&&ok(p.cash)&&bets(p.bet)&&Number.isFinite(p.net))&&
  x.list.some(p=>p.slot===x.slot)&&g&&ok(g.cash)&&bets(g.bet)&&Array.isArray(g.undo)&&g.undo.every(a=>Array.isArray(a)&&keys.includes(a[0])&&values.includes(a[1]))&&Number.isInteger(g.rolls)&&ok(g.rounds)&&[0,...numbers].includes(g.point)&&
- Array.isArray(g.log)&&g.log.length<=40&&g.log.every(y=>y&&[y.a,y.b].every(d=>Number.isInteger(d)&&d>0&&d<7)&&y.n===y.a+y.b&&ok(y.r)&&ok(y.p)&&ok(y.next)&&Number.isFinite(y.net)&&Array.isArray(y.items)&&y.items.every(i=>i&&typeof i.txt==='string'&&!/[<>&]/.test(i.txt)&&keys.includes(i.k)))
+ Array.isArray(g.log)&&g.log.length<=40&&g.log.every(y=>y&&[y.a,y.b].every(d=>Number.isInteger(d)&&d>0&&d<7)&&y.n===y.a+y.b&&ok(y.r)&&ok(y.p)&&ok(y.next)&&Number.isFinite(y.net)&&Array.isArray(y.items)&&y.items.every(i=>i&&keys.includes(i.k)&&(i.delta===undefined||Number.isFinite(i.delta))))
 }
 function receiveState(r,x){
  if(!validSnapshot(x))return;
@@ -1057,7 +1374,7 @@ function receiveState(r,x){
  Object.assign(s,{cash,bet,point,rounds,rolls,log,undo});
  r.paused=false;r.status='';r.retries=0;clearTimeout(r.deadline);
  if(!r.entered){
-  r.entered=true;closeModal();flash('Du er med ved bordet.')
+  r.entered=true;closeModal();flash(tr('joined'))
  }
  if(roll&&!busy)showRoll(r);
  else if(!busy)render()
@@ -1087,7 +1404,7 @@ function startRoom(host,code,name){
  const solo=s;
  s={...initial(),skip:true,sound:solo.sound,guide:solo.guide,motion:solo.motion};
  const token=recall(stateKey+code)||makeCode(24);
- const r=room={host,code,name,token,solo,slot:host?0:-1,roster:[],ready:false,paused:!host,retries:0,status:'Forbinder…'};
+ const r=room={host,code,name,token,solo,slot:host?0:-1,roster:[],ready:false,paused:!host,retries:0,status:'connecting'};
  const seat={game:s,name,online:true,ready:false,slot:0};
  if(host){
   switchHash('');r.seats=[seat];
@@ -1101,7 +1418,7 @@ function startRoom(host,code,name){
   sync(r);showRoom();hostNetwork(r)
  }else{
   remember(stateKey+code,token);switchHash('#bord='+code);
-  modal('Forbinder til bordet','<div class="mp"><p id="connectMsg" role="status">Leder efter værten …</p><button class="outline" data-mp="leave">Annuller</button></div>');
+  modal(tr('connectingTable'),'<div class="mp"><p id="connectMsg" role="status">'+tr('searchHost')+'</p><button class="outline" data-mp="leave">'+tr('cancel')+'</button></div>');
   joinNetwork(r)
  }
  if(room===r)r.timer=setInterval(()=>heartbeat(r),5000)
@@ -1113,7 +1430,7 @@ function hostNetwork(r){
   if(old.disconnected)try{old.reconnect()}catch{}
   return
  }
- r.status='Forbinder til PeerJS…';if(!busy)render();
+ r.status='connectingPeer';if(!busy)render();
  let peer;
  try{peer=r.peer=new Peer('craps-dk1-'+r.code,{secure:true})}
  catch{return hostDown(r)}
@@ -1131,7 +1448,7 @@ function hostNetwork(r){
 }
 function hostDown(r){
  if(room!==r)return;
- r.status='Kan ikke få kontakt til PeerJS. Tjek nettet. Prøver igen…';
+ r.status='peerError';
  if(!busy)render();
  clearTimeout(r.retry);r.retry=setTimeout(()=>hostNetwork(r),6000)
 }
@@ -1164,7 +1481,7 @@ function accept(r,c){
     seat={token:m.token,slot,game,conn:c,name:cleanName(m.name),online:true,ready:false};
     r.seats.push(seat)
    }
-   seat.seen=Date.now();sync(r);return
+   seat.modern=m.version===3;seat.seen=Date.now();sync(r);return
   }
   if(seat.conn!==c)return;
   seat.seen=Date.now();
@@ -1175,7 +1492,7 @@ function accept(r,c){
    send(c,{t:'wait'});return
   }
   const err=applyMove(seat,m);
-  if(err)return send(c,{t:'notice',text:err});
+  if(err)return send(c,{t:'notice',reason:err,text:moveError(err)});
   sync(r)
  })
 }
@@ -1191,7 +1508,7 @@ function joinNetwork(r){
  const attempt=r.attempt=makeCode();
  const live=()=>room===r&&r.attempt===attempt;
  r.paused=true;r.seen=Date.now();
- r.status=r.entered?'Forbindelsen er afbrudt. Prøver igen…':'Forbinder til værten…';
+ r.status=r.entered?'interrupted':'connectingHost';
  if(r.entered&&!busy)render();
  r.deadline=setTimeout(()=>{if(live())disconnected(r)},20000);
  const connect=c=>{
@@ -1204,12 +1521,12 @@ function joinNetwork(r){
    r.seen=Date.now();
    if(m.t==='ping')return send(c,{t:'pong'});
    if(m.t==='state')return receiveState(r,m);
-   if(m.t==='notice')return flash(String(m.text).slice(0,200));
-   if(m.t==='wait')return flash('Kastet er i gang. Vent et øjeblik.');
-   const msg={full:'Der er allerede seks spillere ved bordet.',end:'Værten har lukket bordet.',removed:'Værten har fjernet din plads.',replaced:'Din plads er åbnet i en anden fane.'}[m.t];
+   if(m.t==='notice')return flash(moveError(m.reason));
+   if(m.t==='wait')return flash(tr('rollInProgress'));
+   const msg={full:tr('full'),end:tr('closed'),removed:tr('removed'),replaced:tr('replaced')}[m.t];
    if(typeof msg==='string')depart(msg,false)
   });
-  const hello=()=>send(c,{t:'hello',token:r.token,name:r.name});
+  const hello=()=>send(c,{t:'hello',version:3,token:r.token,name:r.name});
   if(c.open)hello();else c.on('open',hello)
  };
  const remote=()=>{
@@ -1243,12 +1560,12 @@ function disconnected(r){
  stopGuest(r);r.paused=true;r.ready=false;
  if(!r.entered){
   const code=r.code;depart('',false);
-  lobby(true,code,'Ingen forbindelse. Tjek koden og at værtens fane er åben. Hvis netværket blokerer WebRTC, så prøv et andet netværk.');
+  lobby(true,code,tr('cantJoin'));
   return
  }
- r.status='Mistet forbindelse. Prøver at finde værten…';
+ r.status='hostLost';
  if(++r.retries<=3)r.retry=setTimeout(()=>{if(room===r)joinNetwork(r)},1800*r.retries);
- else r.status='Værten svarer ikke. Forbind igen, eller forlad bordet.';
+ else r.status='timeout';
  if(!busy)render()
 }
 function reconnect(r){if(!r.host){stopGuest(r);r.retries=0;joinNetwork(r)}}
@@ -1278,7 +1595,7 @@ function depart(message='',notify=true){
  }
  setTimeout(()=>{r.conn?.close();r.peer?.destroy();r.seats?.forEach(p=>p.conn?.close())},450);
  s=r.solo;switchHash('');closeModal();$('#tableInfo').hidden=true;
- $('#friends').classList.remove('live');$('#friends span').textContent='Spil med venner';
+ $('#friends').classList.remove('live');$('#friends span').textContent=tr('friends');
  render();if(message)flash(message)
 }
 window.addEventListener('online',()=>{
@@ -1296,6 +1613,7 @@ window.addEventListener('pagehide',e=>{
  current.seats?.forEach(p=>{clearTimeout(p.grace);p.conn?.close()})
 });
 
+localize();
 render();
 checkInvite();
 </script>

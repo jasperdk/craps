@@ -7,7 +7,7 @@ const errors=[];
 (async()=>{
  const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
  try{
- const ctx=await b.newContext({viewport:{width:390,height:844}});
+ const ctx=await b.newContext({locale:'da-DK',viewport:{width:390,height:844}});
  const site='http://localhost:3000/';
  await ctx.route(site+'**',route=>route.fulfill({path:path.join(__dirname,'..','index.html'),contentType:'text/html'}));
  async function open(name,code){
@@ -30,10 +30,17 @@ const errors=[];
  const gf=await open('Uma',code);
  await gf.waitForFunction(()=>!room);assert.match(await gf.locator('#snack').innerText(),/seks spillere/);
 
+ await guests[0].selectOption('#language','en');
+ assert.match(await guests[0].locator('#roll').textContent(),/Edit bets/);
+ assert.equal(await h.locator('html').getAttribute('lang'),'da');
  await h.evaluate(()=>{randDie=()=>1});
  await h.click('#roll');for(const p of guests){await p.waitForFunction(()=>s.cash===1020&&!busy);assert.equal(await p.evaluate(()=>s.log[0].n),2)}
  assert.equal(await h.evaluate(()=>s.cash),990);
- console.log('full table blocked, all payouts OK');
+ assert.match(await guests[0].locator('#feedback').textContent(),/You won 20/);
+ assert.match(await guests[1].locator('#feedback').textContent(),/Du vandt 20/);
+ assert.match(await h.locator('#feedback').textContent(),/Du tabte 10/);
+ await guests[0].selectOption('#language','da');
+ console.log('full table blocked, all payouts and mixed languages OK');
  await guests[0].evaluate(()=>send(room.conn,{t:'move',kind:'add',turn:0,k:'field',v:10}));
  await guests[0].evaluate(()=>send(room.conn,{t:'move',kind:'add',turn:1,k:'pass',v:-500}));
  await guests[0].click('#field');await guests[0].waitForFunction(()=>s.bet.field===10);

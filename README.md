@@ -1,10 +1,16 @@
-# Craps på dansk
+# Craps på dansk og engelsk
 
-[Spil på GitHub Pages](https://jasperdk.github.io/craps/)
+[Spil på GitHub Pages](https://jasperdk.github.io/craps/?v=3) · [Udviklingsplan](PLAN.md)
 
 Lær craps ved at spille med 1.000 virtuelle jetoner. Guiden forklarer hvert kast, viser hvad der afgør din indsats og giver råd om sandsynligheder og husets fordel.
 
 ![Det grønne crapsbord med terninger, jetoner og dansk spilguide](bord.png)
+
+## Vælg sprog
+
+Første gang følger spillet browserens sprog. Dansk og engelsk understøttes. Alle andre sprog giver engelsk. Skift med **DA / EN** øverst på bordet, i indstillingerne eller i invitationen. Browseren husker dit valg, hvis lokal lagring er tilladt.
+
+Hver spiller vælger sit eget sprog. Du kan skifte midt i en runde og læse tidligere kast på det valgte sprog. Felter som **Pass Line** og **Come** har samme navn på begge sprog.
 
 ## Spil med venner
 
@@ -48,6 +54,11 @@ Spillet er én HTML-fil med CSS og JavaScript. Multiplayer bruger [PeerJS 1.5.5]
 
 PeerJS er indlejret med sin MIT-licens. Terningekast bruger browserens Web Crypto API. Skrifttypen Noto Serif Display er indlejret med sin SIL Open Font License i HTML-filen.
 
-## Test af multiplayer
+For at tilføje et sprog angiver du sprogets navn og talformat i `languages` i `index.html` og tilføjer en oversættelse under hver nøgle i `messages`. Bevar pladsholdere som `{0}` og `{1}`. Sprogmenuerne dannes automatisk.
 
-Med Node.js, Playwright og Chromium installeret kan du køre `node tests/multiplayer.cjs`. Testen bruger seks faner på samme maskine og kontrollerer bl.a. pladser, afregning, ugyldige indsatser og genoprettelse efter genindlæsning. Sæt eventuelt miljøvariablen `CHROMIUM_PATH` til en lokalt installeret Chromium.
+## Test
+
+Testene kræver Node.js, Playwright og Chromium. Sæt eventuelt miljøvariablen `CHROMIUM_PATH` til en lokalt installeret Chromium.
+
+- `node tests/languages.cjs` kontrollerer browserens sprog, engelsk som reservesprog, sprogskift, gemte spil, invitationer, afregning og layout på 12 skærmbredder.
+- `node tests/multiplayer.cjs` tester et bord med seks spillere i samme browser, herunder forskellige sprog, afregning, ugyldige indsatser og genoprettelse efter genindlæsning.
