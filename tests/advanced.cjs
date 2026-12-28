@@ -20,7 +20,7 @@ const server=http.createServer((req,res)=>{
  const url='http://127.0.0.1:'+server.address().port+'/craps/';
  await p.goto(url);
  await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
- await p.context().setOffline(true);await p.goto(url+'?v=4.1');
+ await p.context().setOffline(true);await p.goto(url+'?v=4.2');
  await p.waitForSelector('#offline');await p.waitForSelector('#pass');
  assert.equal(await p.evaluate(()=>rulesOf(s).set),'classic');
  const checks=await p.evaluate(()=>{

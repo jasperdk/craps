@@ -1,6 +1,6 @@
 # Craps på dansk og engelsk
 
-[Spil på GitHub Pages](https://jasperdk.github.io/craps/?v=4.1) · [Plan og teststatus](PLAN.md)
+[Spil på GitHub Pages](https://jasperdk.github.io/craps/?v=4.2) · [Plan og teststatus](PLAN.md)
 
 Vælg en jeton, tryk på **Pass Line** og derefter **Kast terninger**. Du får 1.000 virtuelle jetoner uden pengeværdi. På første kast vinder 7 og 11, mens 2, 3 og 12 taber. Et andet tal bliver dit pointtal. Ram det før 7 for at vinde.
 
@@ -20,6 +20,7 @@ Tryk på **Klassisk** under jetonerne eller **Indstillinger → Bordregler**. V�
 - I solo åbner Don’t Pass og Field efter én runde, Place efter to og Come og Don’t Come efter tre. Vælg **Spring introen over** for at åbne hovedbordet straks.
 - **Horn ×4** satser én jeton på hvert af tallene 2, 3, 11 og 12. Ved træf trækkes de tre tabte dele fra gevinsten.
 - Hardways, Buy, Lay og Place er på pause ved come-out. Alle gevinster afregnes én gang. Indsatsen kommer retur. Der afrundes til to decimaler pr. indsats.
+- Rammer du pointtallet, slutter runden. En Place-indsats på et andet tal får mærket **OFF**. Den er i ro under hele come-out, også hvis du slår dens tal eller 7. Fra kastet efter et nyt pointtal bliver den aktiv igen. Du kan tage den hjem under **Mine indsatser**. Et **C** eller **D** på et tal gælder derimod fortsat under come-out. Come vinder, hvis tallet kommer før 7, og Don’t Come vinder, hvis 7 kommer først.
 - Bordreglerne bestemmer minimum pr. felt, højeste ekstra risiko på Odds, udbetalingen på Field ved 12 og kommission ved gevinst. Buy beregner gebyret af indsatsen og Lay af bruttogevinsten.
 
 ## Lær spillet
@@ -60,5 +61,6 @@ Brug Node.js, Playwright og Chromium. Angiv eventuelt `CHROMIUM_PATH` til en lok
 
 - `node tests/languages.cjs` tester sprog, gemte spil, invitationer og 12 skærmbredder.
 - `node tests/advanced.cjs` tester afregning og husfordel, alle øvelser, statistik, mobilvisning og offline genstart.
+- `node tests/point.cjs` tester rundeskift med åbne indsatser, næste come-out, gemte spil og nulstilling til 1.000 jetoner.
 - `node tests/multiplayer.cjs` tester seks spillere, blandede sprog, kontrol af ugyldige indsatser og genforbindelse.
 - `node tests/tables.cjs` tester QR, chat, en turnering, turfordeling, revanche, værtskifte og lukning af værtens fane.

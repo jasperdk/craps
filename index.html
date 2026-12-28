@@ -392,6 +392,8 @@ body:not([data-theme=vegas]) aside{background:#121922c9}
 #feedback details{padding:9px 0 0;margin-top:8px}
 #feedback summary{font-size:14px}
 .remain{font-size:13px;color:var(--green);margin-top:5px}
+.resting{color:var(--gold)}
+.num .marker .chip.off:after{content:'OFF';position:absolute;right:95%;bottom:0;background:#141d1b;border:1px solid #efcc84;border-radius:4px;padding:0 2px;font:bold clamp(7px,1.05cqw,11px)/1.15 Arial;color:#ffe1a0}
 .settle p,.example p{font-size:14px;margin:6px 0}
 .example,.graph,#chatList{padding:14px;background:#070e0e69;border-radius:12px}
 .group{margin:12px 0}
@@ -703,6 +705,12 @@ const messages={
  oneOnly:{"da": "Gælder ét kast", "en": "One roll only"},
  working:{"da": "Aktiv til afgørelse", "en": "Active until settled"},
  offNow:{"da": "Pause under come-out", "en": "Off on come-out"},
+ pointComplete:{"da":"Point {0} ramt · ny runde","en":"Point {0} made · new round"},
+ onHold:{"da":"På pause","en":"On hold"},
+ waitForNewPoint:{"da":"Dine indsatser er på pause. De kan først vinde eller tabe på kastet efter et nyt pointtal. Du kan også tage dem hjem under Mine indsatser.","en":"Your bets are off. They can only win or lose on rolls after a new point is set. You can also take them down under My bets."},
+ comeStays:{"da":"Come og Don’t Come på et tal gælder stadig, også på første kast. Et C vinder på sit tal før 7. Et D vinder på 7 før sit tal.","en":"Come and Don’t Come on a number are still active on the come-out. C wins on its number before 7. D wins on 7 before its number."},
+ nextPoint:{"da":"Sætter nyt pointtal","en":"Sets the next point"},
+ stillOff:{"da":"Fortsat på pause","en":"Still on hold"},
  triple:{"da": "Tredobbelt gevinst", "en": "Pays triple"},
  ranking:{"da": "Resultater", "en": "Standings"},
  champion:{"da": "Førsteplads · {0}", "en": "First place · {0}"},
@@ -1252,14 +1260,25 @@ function lastText(r){
  const outcome=r.net?tr(r.net>0?'netWon':'netLost',fmt(Math.abs(r.net))):tr(r.items.some(x=>x.delta!==undefined)?'even':'noChange');
  return r.a+' + '+r.b+' = '+r.n+' · '+outcome
 }
+// After the point is made, only bets that work on come-out can settle on the next roll.
+const onHold=(k,point)=>!point&&/^[phbl]\d+$/.test(k);
+function openSummary(bets,point){
+ const entries=Object.entries(bets);
+ return [false,true].map(off=>{
+  const list=entries.filter(([k])=>onHold(k,point)===off);
+  return list.length?'<div class="remain'+(off?' resting':'')+'">'+tr(off?'onHold':'remaining')+' · '+list.map(([k,v])=>nameOf(k)+' '+fmt(v)).join(' · ')+'</div>':''
+ }).join('')
+}
 function targets(){
- const active=s.undo.at(-1)?.[0]||['pass','dont'].find(k=>s.bet[k])||Object.keys(s.bet).find(k=>!/^p\d/.test(k)||s.point)||'pass';
+ const active=s.undo.at(-1)?.[0]||['pass','dont'].find(k=>s.bet[k])||Object.keys(s.bet).find(k=>!onHold(k,s.point))||'pass';
  const come=['come','dc'].includes(active);
  const target=/^[cdp]\d+$/.test(active)?+active.slice(1):s.point;
  const against=active==='dont'||active==='dc'||/^d\d/.test(active);
  const first=come||!target;
  let rows,heading;
- if(active==='field'){
+ if(sum(s.bet)&&Object.keys(s.bet).every(k=>onHold(k,s.point))){
+  heading=tr('offNow');rows=[['4, 5, 6, 8, 9, 10','nextPoint'],[tr('other'),'stillOff']]
+ }else if(active==='field'){
   heading=tr('fieldNext');rows=[...(rulesOf(s).field12===3?[[2,'double','win'],[12,'triple','win']]:[['2, 12','double','win']]),['3, 4, 9, 10, 11','win','win'],['5, 6, 7, 8','lose','loss']]
  }else if(!sum(s.bet)&&s.point){
   heading=tr('nextRoll');rows=[[s.point,'ends'],['7','ends'],[tr('other'),'continues']]
@@ -1327,6 +1346,11 @@ function coach(){
   h=tr('comeOn',nameOf(moved.k),r.n);
   txt=moved.k==='come'?tr('comeGoal',r.n,7):tr('comeGoal',7,r.n)
  }
+ if(!p&&amt&&!s.undo.length){
+  if(r?.p&&r.end&&r.n===r.p)h=tr('pointComplete',r.p);
+  if(Object.keys(b).every(k=>onHold(k,p)))txt=tr('waitForNewPoint');
+  else if(Object.keys(b).some(k=>/^[cd]\d/.test(k)))txt=tr('comeStays')
+ }
  if(s.cash<rulesOf(s).min&&!amt&&!p){h=tr('empty');txt=tr('resetHelp')}
  if(room){
   if(s.cash<rulesOf(s).min&&!amt){h=tr('observe');txt=tr('observeText')}
@@ -1361,17 +1385,22 @@ function render(){
  $('#pass').classList.toggle('focus',!s.point&&!sum(s.bet)&&!unlocked());
  for(const [k] of cells){
   const el=$('#'+k),v=s.bet[k]||0,t=+k.slice(1);
-  el.classList.toggle('point',!!t&&t===s.point);
+  const numberCell=/^p\d+$/.test(k);
+  el.classList.toggle('point',numberCell&&t===s.point);
   el.classList.toggle('closed',!!blocked(k));
   el.title=nameOf(k)+(blocked(k)?' · '+blocked(k):'');
   let extra='';
-  if(t)for(const l of ['c','d'])if(s.bet[l+t])extra+='<i>'+l.toUpperCase()+' '+s.bet[l+t]+'</i>';
-  el.setAttribute('aria-label',el.title+(v?' · '+tr('bet')+' '+fmt(v):''));
+  if(numberCell)for(const l of ['c','d'])if(s.bet[l+t]){
+   extra+='<i>'+l.toUpperCase()+' '+fmt(s.bet[l+t])+'</i>';
+   el.title+=' · '+nameOf(l+t)+' '+fmt(s.bet[l+t])
+  }
+  el.setAttribute('aria-label',el.title+(v?' · '+tr(onHold(k,s.point)?'onHold':'bet')+' '+fmt(v):''));
   const previous=Number(el.dataset.amount||0);
   el.dataset.amount=v;
   el.querySelector('.marker').innerHTML=extra+(v?chip(values.filter(x=>x<=v).at(-1),fmt(v)):'');
   const top=el.querySelector('.marker .chip');
   if(top){
+   top.classList.toggle('off',onHold(k,s.point));
    top.classList.toggle('pile',v>1&&s.undo.filter(([key])=>key===k).length>1||v>100);
    top.classList.toggle('wide',v>=1000);
    if(v>previous&&s.undo.at(-1)?.[0]===k)flyChip($('.rack [aria-pressed=true]'),el,v)
@@ -1470,7 +1499,7 @@ const niceCode=c=>c.match(/.{4}/g).join('-');
 const cleanName=t=>typeof t==='string'?t.normalize().replace(/[^\p{L}\p{N} ._’-]/gu,'').slice(0,16).trim():'';
 const palette=['#f0cd84','#7fe1bd','#91bffc','#eda89e','#c8b0f5','#96dbe2'];
 const theme=i=>palette[i]||palette[0];
-const inviteUrl=c=>(location.protocol==='file:'?'https://jasperdk.github.io/craps/':location.origin+location.pathname)+'?v=4.1#bord='+c;
+const inviteUrl=c=>(location.protocol==='file:'?'https://jasperdk.github.io/craps/':location.origin+location.pathname)+'?v=4.2#bord='+c;
 const stateKey='crapsRoomV4';
 function recall(k){try{return sessionStorage.getItem(k)}catch{return null}}
 function remember(k,v){try{if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch{}}
@@ -2244,7 +2273,7 @@ function ledger(i,r){
 }
 function breakdown(r){
  return '<div class="settle">'+r.items.map(i=>'<p>'+ledger(i,r)+'</p>').join('')+
- (r.open&&sum(r.open)?'<p>'+tr('remaining')+' · '+Object.entries(r.open).map(([k,v])=>nameOf(k)+' '+fmt(v)).join(', ')+'</p>':'')+'</div>'
+ (r.open?openSummary(r.open,r.next):'')+'</div>'
 }
 function freshStats(){return {rolls:0,won:0,lost:0,push:0,net:0,largest:0,weight:0,cost:0,unknown:false,data:[],done:[],recent:[]}}
 const statsKey=m=>'crapsStats4.'+m;
@@ -2343,7 +2372,7 @@ function featureRender(){
  const active=Object.keys(s.bet).filter(k=>isExtra(k)!==extraOpen);
  $('#hiddenBets').hidden=!active.length;
  $('#hiddenBets').textContent=active.map(k=>nameOf(k)+' '+fmt(s.bet[k])).join(' · ');
- const last=s.log[0],focus=s.undo.at(-1)?.[0]||Object.keys(s.bet).find(isExtra);
+ const last=s.log[0],focus=s.undo.at(-1)?.[0]||Object.keys(s.bet).find(k=>isExtra(k)&&!onHold(k,s.point));
  if(focus&&isExtra(focus)){
   $('.step').hidden=true;
   $('.tip p').textContent=tr(['horn','seven','craps'].includes(focus)?'independent':'extrasRule');
@@ -2351,7 +2380,7 @@ function featureRender(){
   $('.outcomes').innerHTML='<em>'+tr(['horn','seven','craps'].includes(focus)?'oneOnly':s.point?'working':'offNow')+'</em>'
  }
  if(last?.items.length)$('#feedback').insertAdjacentHTML('beforeend','<details><summary>'+tr('why')+'</summary>'+breakdown(last)+'</details>');
- if(sum(s.bet))$('#feedback').insertAdjacentHTML('beforeend','<div class="remain">'+tr('remaining')+' · '+Object.keys(s.bet).map(k=>nameOf(k)+' '+fmt(s.bet[k])).join(' · ')+'</div>');
+ if(sum(s.bet))$('#feedback').insertAdjacentHTML('beforeend',openSummary(s.bet,s.point));
  if(room?.closing){
   $('#lesson').innerHTML='<h1>'+matchLabel(room)+'</h1><p>'+tr(room.finished?'endMatch':'lockedBets')+'</p>';
   $('.outcomes').hidden=true;$('.tip').hidden=true
