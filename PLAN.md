@@ -2,6 +2,8 @@
 
 Målet er ét craps-spil, hvor en ny spiller kan lære reglerne, forstå sine valg og spille med venner. Alle indsatser er virtuelle. Solo skal fortsat kunne bruges offline. Onlineborde skal fungere fra GitHub Pages på mobil og computer.
 
+> Skal du fortsætte arbejdet, så start i [sessionsguiden](docs/SESSION.md). De syv trin nedenfor er den oprindelige plan. Afsnittet om en separat tjeneste til værtskifte beskriver en tidlig idé. Den nuværende løsning er forklaret i [udviklerhåndbogen](docs/UDVIKLING.md#spil-med-venner).
+
 ## Status i version 4.4
 
 Alle syv trin har en implementering i [spillet](https://jasperdk.github.io/craps/?v=4.4). Vælg Klassisk eller Udvidet under Bordregler i solo eller ved oprettelse af et fællesbord. Begge valg omfatter udelukkende craps.

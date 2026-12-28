@@ -1,10 +1,27 @@
 # Craps på dansk og engelsk
 
-[Spil på GitHub Pages](https://jasperdk.github.io/craps/?v=4.4) · [Plan og teststatus](PLAN.md)
+[Spil version 4.4](https://jasperdk.github.io/craps/?v=4.4) · [Fortsæt i en ny session](docs/SESSION.md) · [Plan og teststatus](PLAN.md)
+
+Lær craps ved at spille alene eller sammen med op til fem venner. Guiden forklarer dit seneste kast og viser, hvad der kan ske med dine indsatser på det næste. Spillet er gratis og kræver ingen konto.
+
+## Første runde
 
 Vælg en jeton, tryk på **Pass Line** og derefter **Kast terninger**. Du får 1.000 virtuelle jetoner uden pengeværdi. På første kast vinder 7 og 11, mens 2, 3 og 12 taber. Et andet tal bliver dit pointtal. Ram det før 7 for at vinde.
 
 ![Crapsbordet med fælles kast, jetoner og individuel guide](bord.png)
+
+## Fortsæt arbejdet i en anden session
+
+Åbn [jasperdk/craps](https://github.com/jasperdk/craps) i den nye session, eller [overfør projektet som ZIP](docs/SESSION.md#hvis-en-ny-session-mangler-adgang-til-github). Indsæt denne besked, og erstat teksten i kantede parenteser med din opgave.
+
+> Fortsæt i jasperdk/craps. Læs AGENTS.md og docs/SESSION.md. Tjek den aktuelle gren, seneste commits og lokale ændringer. Min opgave er [beskriv ændringen og det forventede resultat]. Afprøv ændringen, og fortæl mig, hvad der er gemt lokalt, og hvad der er udgivet.
+
+| Jeg vil … | Læs |
+| --- | --- |
+| Genoptage projektet uden den gamle samtale | [Sessionsguide og status](docs/SESSION.md) |
+| Finde en regel, ændre en tekst eller følge et kast gennem koden | [Udviklerhåndbog](docs/UDVIKLING.md) |
+| Køre spillet lokalt, teste eller rette en fejl på GitHub Pages | [Test og udgivelse](docs/TEST-OG-UDGIVELSE.md) |
+| Se projektets oprindelige mål og godkendelseskriterier | [Udviklingsplan](PLAN.md) |
 
 ## Vælg bord
 
@@ -42,7 +59,17 @@ Hvis ingen kan dække en linjeindsats, og der kun er bundne Come-indsatser tilba
 
 **Hvorfor?** forklarer de afgjorte indsatser. **Chancer** viser alle 36 terningepar. **Træning** har 17 øvelser med faste eksempler og egen saldo. Vælg mellem at minimere husfordelen og at begrænse beløbet i risiko. Rigtige spil bruger tilfældige kast.
 
-**Statistik** viser separate resultater for solo, træning og spil med venner på denne enhed. Gevinstprocenten er vundne divideret med vundne og tabte. Husfordelen vægtes efter oprindelig indsats og inkluderer åbne indsatser. Kurven viser formuen inklusive bundne indsatser over op til 200 kast. Statistik starter med den nye version og kan nulstilles pr. spiltype.
+**Statistik** viser separate resultater for solo, træning og spil med venner på denne enhed. Gevinstprocenten er vundne divideret med vundne og tabte. Husfordelen vægtes efter oprindelig indsats og inkluderer åbne indsatser. Kurven viser formuen inklusive bundne indsatser over op til 200 kast. Du kan nulstille tallene for hver spiltype separat.
+
+## Gem eller nulstil dit spil
+
+Solospillet gemmes automatisk i den aktuelle browser, når den tillader lokal lagring. Brug samme browserprofil og samme adresse for at fortsætte. En anden enhed, en downloadet HTML-fil og GitHub Pages deler ikke automatisk saldo.
+
+| Hvad vil du gøre? | Sådan gør du |
+| --- | --- |
+| Starte forfra med 1.000 jetoner | Vælg **Indstillinger → Start forfra → Start nyt spil** i solo. Det sletter åbne indsatser og kasthistorik og starter introduktionen igen. Bordregler og statistik bevares. |
+| Slette statistikken for én spiltype | Vælg **Statistik → spiltype → Nulstil statistik → Bekræft**. Det sletter også fremskridt for den valgte spiltype. Saldoen bevares. |
+| Gå fra et fællesbord tilbage til solo | Vælg **Forlad bordet** som gæst. Er du vært, kan du først give værtsrollen videre. **Luk bordet** afslutter bordet for alle. |
 
 ## Spil med venner
 
@@ -58,7 +85,7 @@ Del kun invitationen med venner, du stoler på. Alle med koden kan tilslutte sig
 
 ## Sprog, grafik og mobil
 
-Ved første besøg vælger spillet dansk eller engelsk ud fra browserens sprog med engelsk som reserve. **DA / EN** gemmer dit eget valg. Alle kan skifte sprog uafhængigt. Tilføj nye sprog under `languages` og `messages` i HTML-filen. Bevar pladsholdere som `{0}`.
+Ved første besøg vælger spillet dansk eller engelsk ud fra browserens sprog med engelsk som reserve. **DA / EN** gemmer dit eget valg. Alle kan skifte sprog uafhængigt. Se [udviklerhåndbogen](docs/UDVIKLING.md#sprog-og-guide), hvis du vil tilføje et sprog.
 
 Under **Indstillinger** kan du vælge vejledningsniveau, Las Vegas, Monte Carlo eller VIP, jetonanimationer, vibration og separate lyde. Dealeren anvender kun en lokal stemme på det valgte sprog. Teksten vises også uden stemme. Fuldskærm og vibration afhænger af browseren.
 
@@ -66,17 +93,10 @@ Under **Indstillinger** kan du vælge vejledningsniveau, Las Vegas, Monte Carlo 
 
 ## Drift og begrænsninger
 
-GitHub Pages leverer statiske filer. [PeerJS 1.5.5](https://github.com/peers/peerjs) og PeerJS Cloud formidler forbindelser. I samme browser kan spillet bruge BroadcastChannel. Ved overtagelse prøver reserveværten at registrere det samme Peer-ID eller få en eksklusiv Web Lock ved lokale borde. Der er ingen central database eller ny betalt tjeneste. Hvis reserveværten også forsvinder, den fælles tjeneste er nede, eller forbindelsen blokeres, kan bordet gå tabt. En ændring, som endnu ikke er nået til reserveværten, kan gå tabt ved nedbrud.
+GitHub Pages leverer statiske filer. [PeerJS 1.5.5](https://github.com/peers/peerjs) og PeerJS Cloud formidler forbindelser. I samme browser kan spillet bruge BroadcastChannel. Ved overtagelse prøver reserveværten at registrere det samme Peer-ID eller få en eksklusiv Web Lock ved lokale borde. Spillet har ingen central database. Hvis reserveværten også forsvinder, den fælles tjeneste er nede, eller forbindelsen blokeres, kan bordet gå tabt. En ændring, som endnu ikke er nået til reserveværten, kan gå tabt ved nedbrud.
 
-[QR Code Generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4 genererer koder lokalt. Browserens Web Crypto API afgør kastet. Terningerne viser resultatet med det samme i både solo og multiplayer. MIT-licenserne og Noto Serif Displays SIL Open Font License er indlejret. Versionsnummeret i `sw.js` skal ændres ved hver ny udgivelse for at opdatere offlinekopien.
+[QR Code Generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4 genererer koder lokalt. Browserens Web Crypto API afgør kastet. Terningerne viser resultatet med det samme i både solo og multiplayer. MIT-licenserne og Noto Serif Displays SIL Open Font License er indlejret.
 
 ## Test
 
-Brug Node.js, Playwright og Chromium. Angiv eventuelt `CHROMIUM_PATH` til en lokal Chromium-installation.
-
-- `node tests/languages.cjs` tester sprog, gemte spil, invitationer og 12 skærmbredder.
-- `node tests/advanced.cjs` tester afregning og husfordel, alle øvelser, statistik, mobilvisning og offline genstart.
-- `node tests/chips.cjs` tester beløbstrin, udbetalinger, beløbsforslag, gamle gemte spil og ekstrakast ved lav saldo.
-- `node tests/point.cjs` tester rundeskift med åbne indsatser, næste come-out, gemte spil og nulstilling til 1.000 jetoner.
-- `node tests/multiplayer.cjs` tester seks spillere, blandede sprog, kontrol af ugyldige indsatser og genforbindelse.
-- `node tests/tables.cjs` tester QR, chat, en turnering, turfordeling, revanche, værtskifte og lukning af værtens fane.
+Spillet kræver ingen byggetrin. Med Node.js, Playwright og Chromium kan du fra projektets rod køre eksempelvis `node tests/point.cjs` for at kontrollere rundeskift. Se [installation, alle seks testsæt og udgivelse](docs/TEST-OG-UDGIVELSE.md).
