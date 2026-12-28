@@ -2,9 +2,9 @@
 
 Målet er ét craps-spil, hvor en ny spiller kan lære reglerne, forstå sine valg og spille med venner. Alle indsatser er virtuelle. Solo skal fortsat kunne bruges offline. Onlineborde skal fungere fra GitHub Pages på mobil og computer.
 
-## Status i version 4
+## Status i version 4.1
 
-Alle syv trin har en implementering i [spillet](https://jasperdk.github.io/craps/?v=4). Vælg Klassisk eller Udvidet under Bordregler i solo eller ved oprettelse af et fællesbord. Begge valg omfatter udelukkende craps.
+Alle syv trin har en implementering i [spillet](https://jasperdk.github.io/craps/?v=4.1). Vælg Klassisk eller Udvidet under Bordregler i solo eller ved oprettelse af et fællesbord. Begge valg omfatter udelukkende craps.
 
 - Automatiske tests dækker de 36 kastkombinationer, bordregler, statistik, lektioner, sprog, turneringer, chat, genforbindelse, værtskifte og offline genindlæsning. To separate Firefox-profiler har afprøvet WebRTC med skift af vært og et efterfølgende udfald.
 - Automatisk overtagelse bruger en reservekopi hos en medspiller og PeerJS Clouds eksisterende registrering af bordets ID. Lokale borde bruger Web Locks. Der er ikke bestilt ekstern lagring, og løsningen har ingen garanti for gendannelse ved samtidige udfald. Se [driftsgrænserne](README.md#drift-og-begrænsninger).
@@ -72,7 +72,7 @@ Hvert væddemål får et regneeksempel, en forklaring af risiko og husfordel, en
 
 ## 7. Grafik, lyd og dealer
 
-- Tilføj fysisk simulerede 3D-terninger med korrekte sider, sammenstød og bordkanter. Brug det fælles, allerede afgjorte kast som slutresultat. Behold en let visning til ældre telefoner og brugere med reduceret bevægelse.
+- Vis terningernes slutresultat med det samme for alle spillere. Fra version 4.1 vises kast uden animation.
 - Vis jetonstakke og animér indsatser, gevinster og tilbagebetalinger. Bevar læsbare totaler, også på små felter med flere spillere.
 - Tilføj originale bordtemaer inspireret af Las Vegas, Monte Carlo og et VIP-bord. Bevar genkendelig placering og tilstrækkelig kontrast.
 - Tilføj valgfri dansk og engelsk dealer med undertekster. Brug stemmer på enheden, når de findes. Giv separate kontroller til tale, kast, jetoner og casinoatmosfære.

@@ -34,7 +34,11 @@ const errors=[];
  assert.match(await guests[0].locator('#roll').textContent(),/Edit bets/);
  assert.equal(await h.locator('html').getAttribute('lang'),'da');
  await h.evaluate(()=>{randDie=()=>1});
- await h.click('#roll');for(const p of guests){await p.waitForFunction(()=>s.cash===1020&&!busy);assert.equal(await p.evaluate(()=>s.log[0].n),2)}
+ await h.click('#roll');for(const p of guests){await p.waitForFunction(()=>s.cash===1020);assert.equal(await p.evaluate(()=>s.log[0].n),2)}
+ for(const p of [h,...guests]){
+  assert.equal(await p.evaluate(()=>imgs.every((img,i)=>img.src===assets[i][1])
+    && !document.querySelector('.flight,.cube') && !document.querySelector('.dice').getAnimations({subtree:true}).length),true);
+ }
  assert.equal(await h.evaluate(()=>s.cash),990);
  assert.match(await guests[0].locator('#feedback').textContent(),/You won 20/);
  assert.match(await guests[1].locator('#feedback').textContent(),/Du vandt 20/);

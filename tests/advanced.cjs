@@ -20,7 +20,7 @@ const server=http.createServer((req,res)=>{
  const url='http://127.0.0.1:'+server.address().port+'/craps/';
  await p.goto(url);
  await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
- await p.context().setOffline(true);await p.goto(url+'?v=4');
+ await p.context().setOffline(true);await p.goto(url+'?v=4.1');
  await p.waitForSelector('#offline');await p.waitForSelector('#pass');
  assert.equal(await p.evaluate(()=>rulesOf(s).set),'classic');
  const checks=await p.evaluate(()=>{
@@ -77,7 +77,13 @@ const server=http.createServer((req,res)=>{
  assert.equal(await p.locator('.hit').count(),5);await shot('prob4');await p.click('#close');
  await p.click('[data-tool=advanced]');await p.selectOption('#rule-set','extended');await p.selectOption('#rule-field12','3');await p.click('[data-tool=saveRules]');
  await p.click('#horn');await shot('extra4');
- await p.evaluate(()=>{randDie=()=>1});await p.click('#roll');await p.waitForSelector('.cube',{state:'attached'});await p.waitForFunction(()=>!busy);
+ // Check the DOM in the same event, before any timer or animation can finish.
+ assert.equal(await p.evaluate(()=>{
+  randDie=()=>1;
+  document.querySelector('#roll').click();
+  return s.rolls===1 && s.cash===1270 && imgs.every((img,i)=>img.src===assets[i][1])
+    && !document.querySelector('.flight,.cube') && !document.querySelector('.dice').getAnimations({subtree:true}).length;
+ }),true);
  assert.equal(await p.evaluate(()=>s.cash),1270);
  await p.click('#settings');await p.selectOption('#theme','riviera');await p.click('[data-pref=voice]');await p.click('#close');
  await p.click('[data-tool=stats]');await shot('stats4');await p.click('#close');

@@ -1,6 +1,6 @@
 # Craps på dansk og engelsk
 
-[Spil på GitHub Pages](https://jasperdk.github.io/craps/?v=4) · [Plan og teststatus](PLAN.md)
+[Spil på GitHub Pages](https://jasperdk.github.io/craps/?v=4.1) · [Plan og teststatus](PLAN.md)
 
 Vælg en jeton, tryk på **Pass Line** og derefter **Kast terninger**. Du får 1.000 virtuelle jetoner uden pengeværdi. På første kast vinder 7 og 11, mens 2, 3 og 12 taber. Et andet tal bliver dit pointtal. Ram det før 7 for at vinde.
 
@@ -44,7 +44,7 @@ Del kun invitationen med venner, du stoler på. Alle med koden kan tilslutte sig
 
 Ved første besøg vælger spillet dansk eller engelsk ud fra browserens sprog med engelsk som reserve. **DA / EN** gemmer dit eget valg. Alle kan skifte sprog uafhængigt. Tilføj nye sprog under `languages` og `messages` i HTML-filen. Bevar pladsholdere som `{0}`.
 
-Under **Indstillinger** kan du vælge vejledningsniveau, Las Vegas, Monte Carlo eller VIP, 3D-fysik, vibration og separate lyde. Dealeren anvender kun en lokal stemme på det valgte sprog. Teksten vises også uden stemme. Fuldskærm og vibration afhænger af browseren.
+Under **Indstillinger** kan du vælge vejledningsniveau, Las Vegas, Monte Carlo eller VIP, jetonanimationer, vibration og separate lyde. Dealeren anvender kun en lokal stemme på det valgte sprog. Teksten vises også uden stemme. Fuldskærm og vibration afhænger af browseren.
 
 Åbn siden online én gang for at gemme den til offlinebrug. Brug **Installér spillet** eller browserens installationsmenu. På iOS vælger du **Del → Føj til hjemmeskærm** i Safari. Solo fungerer offline. Du kan også hente [index.html](index.html) som rå fil og åbne den direkte uden installation.
 
@@ -52,7 +52,7 @@ Under **Indstillinger** kan du vælge vejledningsniveau, Las Vegas, Monte Carlo 
 
 GitHub Pages leverer statiske filer. [PeerJS 1.5.5](https://github.com/peers/peerjs) og PeerJS Cloud formidler forbindelser. I samme browser kan spillet bruge BroadcastChannel. Ved overtagelse prøver reserveværten at registrere det samme Peer-ID eller få en eksklusiv Web Lock ved lokale borde. Der er ingen central database eller ny betalt tjeneste. Hvis reserveværten også forsvinder, den fælles tjeneste er nede, eller forbindelsen blokeres, kan bordet gå tabt. En ændring, som endnu ikke er nået til reserveværten, kan gå tabt ved nedbrud.
 
-[QR Code Generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4 genererer koder lokalt. [cannon-es](https://github.com/pmndrs/cannon-es) 0.20.0 simulerer kastet. Resultatet fastsættes med browserens Web Crypto API før animationen. MIT-licenserne og Noto Serif Displays SIL Open Font License er indlejret. Versionsnummeret i `sw.js` skal ændres ved hver ny udgivelse for at opdatere offlinekopien.
+[QR Code Generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4 genererer koder lokalt. Browserens Web Crypto API afgør kastet. Terningerne viser resultatet med det samme i både solo og multiplayer. MIT-licenserne og Noto Serif Displays SIL Open Font License er indlejret. Versionsnummeret i `sw.js` skal ændres ved hver ny udgivelse for at opdatere offlinekopien.
 
 ## Test
 

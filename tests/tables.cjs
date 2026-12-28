@@ -12,7 +12,7 @@ const site='http://localhost:3000/craps/';
   const p=await ctx.newPage();p.setDefaultTimeout(13000);
   p.on('pageerror',e=>{errors.push(e.stack);console.log(e.stack)});
   await p.addInitScript(()=>{Object.defineProperty(window,'Peer',{get:()=>undefined,set:()=>{},configurable:true})});
-  await p.goto(site+(code?'?v=4#bord='+code:''));
+  await p.goto(site+(code?'?v=4.1#bord='+code:''));
   await p.evaluate(()=>{s.motion=false});
   if(!code){
    await p.click('#friends');await p.click('#setup summary');
@@ -38,7 +38,7 @@ const site='http://localhost:3000/craps/';
   await h.evaluate(([a,b])=>{let seq=[a,b];randDie=()=>seq.shift()},[a,b]);
   await other.click('#roll');await shooter.waitForFunction(()=>readyToRoll(room));
   await shooter.click('#roll');
-  for(const p of [h,g])await p.waitForFunction(n=>s.rolls===n&&!busy,n)
+  for(const p of [h,g])await p.waitForFunction(n=>s.rolls===n,n)
  }
  await roll(h,g,1,1);assert.equal(await h.evaluate(()=>s.cash),1270);
  const extra=await player('Late',code);await extra.waitForFunction(()=>!room);await extra.close();
