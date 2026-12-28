@@ -30,6 +30,11 @@ const errors=[];
  const gf=await open('Uma',code);
  await gf.waitForFunction(()=>!room);assert.match(await gf.locator('#snack').innerText(),/seks spillere/);
 
+ // The rejected guest is back in solo. Its bet must only update the
+ // suspended solo game on each connected player's tab.
+ await gf.click('#pass');
+ await h.waitForFunction(()=>room.solo.bet.pass===10);
+ assert.equal(await guests[0].evaluate(()=>s.bet.pass),undefined);
  await guests[0].selectOption('#language','en');
  assert.match(await guests[0].locator('#roll').textContent(),/Edit bets/);
  assert.equal(await h.locator('html').getAttribute('lang'),'da');
@@ -56,6 +61,7 @@ const errors=[];
  await guests[0].waitForFunction(()=>!room);
  await h.click('#friends');await h.click('[data-mp=exit]');await h.click('[data-mp=leave]');
  for(const p of guests)await p.waitForFunction(()=>!room);
+ for(const p of [h,...guests])assert.deepEqual(await p.evaluate(()=>[s.cash,s.bet,s.rolls]),[990,{pass:10},0]);
  assert.deepEqual(errors,[]);console.log('invalid bets ignored, remove player, close room OK')
  }finally{await b.close()}
 })()

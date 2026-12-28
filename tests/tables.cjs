@@ -12,7 +12,7 @@ const site='http://localhost:3000/craps/';
   const p=await ctx.newPage();p.setDefaultTimeout(13000);
   p.on('pageerror',e=>{errors.push(e.stack);console.log(e.stack)});
   await p.addInitScript(()=>{Object.defineProperty(window,'Peer',{get:()=>undefined,set:()=>{},configurable:true})});
-  await p.goto(site+(code?'?v=4.4#bord='+code:''));
+  await p.goto(site+(code?'?v=4.4.1#bord='+code:''));
   await p.evaluate(()=>{s.motion=false});
   if(!code){
    await p.click('#friends');await p.click('#setup summary');

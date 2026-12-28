@@ -46,7 +46,7 @@ Ved det andet kast får spilleren 10 i oprindelig linjeindsats, 10 i linjegevins
 ## Regler der let forveksles
 
 - **Klassisk.** Kasteren skal selv have Pass Line eller Don’t Pass på hvert come-out. En anden spillers linjeindsats tæller ikke. `terms` giver gevinst og beløbstrin for Place og Pass Line Odds. Se [beløbstabellen](../README.md#hele-jetoner-på-klassisk). En vindende Place bliver stående.
-- **Udvidet.** Vindende Place returneres med gevinsten. Gevinsten afrundes pr. felt til to decimaler. `amountFor` behandler Horn som fire delindsatser. `extraRate` beregner blandt andet Buy og Lay med kommission.
+- **Udvidet.** Vindende Place returneres med gevinsten. Gevinsten afrundes pr. felt til to decimaler. `amountFor` behandler Horn som fire delindsatser. `extraRate` beregner blandt andet Buy og Lay med kommission. Ved gevinst på Lay regner `resolve` i hundrededele med heltal frem til den sidste division. Det sikrer, at fx 142,5 hundrededele bliver til 1,43.
 - **Rundeskift.** `p6` er Place 6. `c6` og `d6` er flyttede Come og Don’t Come med eget måltal. Under come-out hviler Place, Hardways, Buy og Lay, mens flyttede Come og Don’t Come stadig afgøres. `onHold` styrer visningen. `resolve` afgør, hvilke indsatser der afregnes, ud fra pointtallet **før** kastet.
 - **Ekstrakast.** `shortPlayOut` gælder på Klassisk uden aktivt point, når alle er under minimum, og de eneste åbne indsatser er bundne Come. Ved turneringens rundeloft returnerer `hostRoll` frie indsatser. Begge forløb kan bruge `playOut` uden at tælle nye runder eller sætte et nyt pointtal.
 - **Grænser.** `variants` definerer valgmulighederne. `defaults` har Klassisk, minimum 1, højst 2 gange linjen på Odds, dobbelt Field-gevinst på 12 og 5 % kommission, hvor den gælder. Minimum gælder ved åbning af et felt. Oddsloftet gælder samlet.
@@ -72,6 +72,10 @@ Ved et nyt sprog skal du også gennemgå sprogmenuer, talformat og lokal dealers
 | sessionStorage | `crapsName`, `crapsRoomV4` efterfulgt af bordkoden | Kaldenavn og nøgle til at genoptage en plads i samme fane |
 
 Indlæsningen sidst i scriptet kombinerer `initial()` med gemte felter og kontrollerer dem via `validSnapshot`. Ældre solospil behandles særskilt. `safeUndo` filtrerer ugyldige fortrydelser. Test en ændring i formatet med både en gammel og en ny gemning, og genindlæs to gange. En tilbagebetaling skal kun ske én gang. Brug en separat testprofil, så en rigtig gemning forbliver urørt.
+
+Fanerne deler solospil via `storage`. `refreshSolo` læser den aktuelle gemning og opdaterer `s` i solo eller `room.solo` ved et vennebord. `save` sammenligner også med den senest læste værdi før skrivning, fordi beskeden kan være forsinket. Et forældet kast må ikke registreres i statistikken. Læsning og skrivning i localStorage er to separate handlinger, så helt samtidige handlinger kan stadig kollidere.
+
+Træningskurven bruger 1.000 plus akkumuleret netto. For ældre træningsdata beregner `statsFor` kurven baglæns fra totalen, da en gammel øvelse gemte 1.000 plus øvelsens eget resultat. Ved næste registrering gemmes kurven med `cumulative` sat til sand.
 
 ## Spil med venner
 

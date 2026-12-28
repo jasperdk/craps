@@ -5,11 +5,12 @@ const {chromium}=require('playwright');
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
  try{
-  const p=await browser.newPage({locale:'da-DK',viewport:{width:390,height:844},serviceWorkers:'block'});
+  const ctx=await browser.newContext({locale:'da-DK',viewport:{width:390,height:844},serviceWorkers:'block'});
+  const p=await ctx.newPage();
   const errors=[];
   p.setDefaultTimeout(6000);
   p.on('pageerror',e=>errors.push(e.message));
-  await p.route('http://localhost:3000/**',route=>route.fulfill({path:path.join(__dirname,'..','index.html'),contentType:'text/html'}));
+  await ctx.route('http://localhost:3000/**',route=>route.fulfill({path:path.join(__dirname,'..','index.html'),contentType:'text/html'}));
   await p.goto('http://localhost:3000/');
   // Test through the same command path used by the host. Expected ratios
   // are independent of the application's own payout table.
@@ -90,6 +91,28 @@ const {chromium}=require('playwright');
    await p.click('#history');assert.doesNotMatch(await p.locator('#dialogMain').textContent(),/Point 0/);
    await p.click('#close')
   }
+  // Two tabs share solo progress. Changing the guide must not roll back a win.
+  await restore({});
+  const other=await ctx.newPage();
+  other.on('pageerror',e=>errors.push(e.message));
+  await other.goto(p.url());
+  await p.evaluate(()=>{let seq=[3,4];randDie=()=>seq.shift()});
+  await p.click('#pass');await p.click('#roll');
+  await other.click('#toggle');await p.reload();
+  const progress=()=>[s.cash,s.rolls,s.log[0]?.net,s.guide];
+  assert.deepEqual(await p.evaluate(progress),[1010,1,10,false]);
+  assert.deepEqual(await other.evaluate(progress),[1010,1,10,false]);
+  await other.click('#pass');
+  await p.waitForFunction(()=>s.bet.pass===10);
+  await p.click('#undo');
+  await other.waitForFunction(()=>s.cash===1010&&!s.bet.pass);
+  // Simulate a delayed storage event just before a stale roll.
+  assert.deepEqual(await p.evaluate(()=>{
+   add('pass');const before=statsFor('solo').rolls;
+   localStorage.setItem('crapsDK1',JSON.stringify({...s,cash:1010,bet:{},undo:[]}));
+   roll();return [s.cash,s.rolls,statsFor('solo').rolls-before,JSON.parse(localStorage.crapsDK1).cash]
+  }),[1010,1,0,1010]);
+  await other.close();
   assert.deepEqual(errors,[]);
   console.log(cases,'stake checks, chip layout, suggestions, restored games and locked Come play-out passed')
  }finally{await browser.close()}

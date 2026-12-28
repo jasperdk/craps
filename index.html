@@ -1116,7 +1116,37 @@ const round=x=>Math.round(x*100)/100;
 const sum=b=>round(Object.values(b).reduce((a,v)=>a+v,0));
 const initial=()=>({cash:1000,bet:{},undo:[],point:0,rounds:0,rolls:0,log:[],chip:10,guide:true,skip:false,sound:true,motion:true});
 let s=initial(),timer,room=null;
-function save(){if(room)return;try{localStorage.setItem('crapsDK1',JSON.stringify(s))}catch{}}
+const soloKey='crapsDK1';
+let soloRaw=null;
+// Always read the current value. A queued storage event may already be obsolete.
+function refreshSolo(){
+ const raw=localStorage.getItem(soloKey);
+ if(raw===soloRaw)return false;
+ const game=raw?JSON.parse(raw):initial();
+ const list=[{name:'Solo',cash:game.cash,slot:0,net:0,bet:game.bet}];
+ if(!validSnapshot({game:{...game,rules:rulesOf(game)},list,slot:0})||!values.includes(game.chip))return false;
+ soloRaw=raw;
+ if(room)room.solo=game;
+ else{
+  s=game;
+  if($('#dialogMain [data-remove],#dialogMain [data-act="reset"],#dialogMain [data-tool="saveRules"]'))closeModal()
+ }
+ return true
+}
+function save(){
+ if(room)return true;
+ try{
+  // Check again before writing, even if the storage event hasn't arrived yet.
+  if(refreshSolo())return false;
+  const raw=JSON.stringify(s);
+  if(raw!==soloRaw){localStorage.setItem(soloKey,raw);soloRaw=raw}
+ }catch{}
+ return true
+}
+window.addEventListener('storage',e=>{
+ if(e.key!==soloKey&&e.key!==null)return;
+ try{if(refreshSolo()&&!room)render(false)}catch{}
+});
 function flash(t){clearTimeout(timer);$('#snack').textContent=t;$('#snack').hidden=false;timer=setTimeout(()=>$('#snack').hidden=true,3200)}
 let audio;
 function sound(type){
@@ -1302,7 +1332,14 @@ function resolve(a,b,state=s,playOut=false){
  let net=0;const items=[];
  function settle(k,rate,keep=false){
   const v=state.bet[k];if(!v)return;
-  const delta=round(v*rate);net=round(net+delta);
+  // Compute winning Lay bets in cents before dividing by the odds.
+  // For example, 3 × 95 / 2 is exactly 142.5 cents.
+  let delta;
+  if(/^l\d/.test(k)&&rate>0){
+   const [pay,unit]=terms('odds',+k.slice(1));
+   delta=Math.round(v*(100-r.fee)*unit/pay)/100
+  }else delta=round(v*rate);
+  net=round(net+delta);
   state.cash=round(state.cash+(keep?0:v)+delta);
   if(!keep)delete state.bet[k];
   items.push(keep?{k,v,delta,kept:true}:{k,v,delta})
@@ -1353,11 +1390,12 @@ function roll(){
  }
  const a=randDie(),b=randDie();
  const rec=resolve(a,b,s,shortPlayOut());
+ if(!save())return render(false);
  record(s,rec,'solo',makeCode());
  showResult(rec)
 }
 function showResult(rec){
- render();
+ render(false);
  sound('roll');
  outputResult(rec)
 }
@@ -1430,9 +1468,11 @@ function coach(){
   h=tr(r&&!r.p?'pointNow':'pointIs',p);
   txt=tr(b.pass?'passPoint':b.dont?'dontPoint':'tablePoint',p);
   tip=b.pass&&!b.odds?tr('oddsTip'):tr('pointWays',6-Math.abs(7-p),p);
-  if(b.pass&&!b.odds&&classicTerms(s,'odds')){
-   const unit=classicTerms(s,'odds')[1],minimum=Math.ceil(rulesOf(s).min/unit)*unit;
-   tip=checkStake(s,'odds',minimum)?tr('noOdds',minimum):tip+' '+tr('oddsSteps')
+  if(b.pass&&!b.odds){
+   const ratio=classicTerms(s,'odds'),unit=ratio?.[1]||1;
+   const minimum=Math.ceil(rulesOf(s).min/unit)*unit;
+   if(checkStake(s,'odds',minimum))tip=tr('noOdds',minimum);
+   else if(ratio)tip+=' '+tr('oddsSteps')
   }
   if(b.odds)tip=tr('extraOdds',fmt(round(lineOdds(p)*b.odds)),p)
  }
@@ -1494,7 +1534,7 @@ function coach(){
  $('#manage').hidden=!amt;
  $('.guide-footer').hidden=!amt&&$('#skip').hidden
 }
-function render(){
+function render(persist=true){
  // A remote player betting or getting ready must not dismiss a local choice.
  const o=stakeOffer;
  if(!o||o.game!==s||o.turn!==s.rolls||o.chip!==s.chip||o.lang!==lang||o.cash!==s.cash||o.match!==room?.match||room?.ready||room?.paused)$('#stakeHelp').hidden=true;
@@ -1546,7 +1586,8 @@ function render(){
  $('#roll span').textContent=s.cash<rulesOf(s).min&&!s.point&&!sum(s.bet)?tr('newGame'):shortPlayOut()?tr('settleRoll'):tr('roll');
  $('#roll .icon').outerHTML=icon(room&&room.slot!==room.shooter?(room.ready?'undo':'check'):'dice');
  if(room)renderTable();
- coach();featureRender();save();
+ coach();featureRender();
+ if(persist&&!save())return render(false);
  $('#dealerCaption').hidden=!pref.voice||!r;
  $('#dealerCaption').textContent=r?tr('dealerLine',r.a,r.b,r.n)+' '+lastText(r).split(' · ').at(-1):''
 }
@@ -1633,7 +1674,7 @@ const niceCode=c=>c.match(/.{4}/g).join('-');
 const cleanName=t=>typeof t==='string'?t.normalize().replace(/[^\p{L}\p{N} ._’-]/gu,'').slice(0,16).trim():'';
 const palette=['#f0cd84','#7fe1bd','#91bffc','#eda89e','#c8b0f5','#96dbe2'];
 const theme=i=>palette[i]||palette[0];
-const inviteUrl=c=>(location.protocol==='file:'?'https://jasperdk.github.io/craps/':location.origin+location.pathname)+'?v=4.4#bord='+c;
+const inviteUrl=c=>(location.protocol==='file:'?'https://jasperdk.github.io/craps/':location.origin+location.pathname)+'?v=4.4.1#bord='+c;
 const stateKey='crapsRoomV4';
 function recall(k){try{return sessionStorage.getItem(k)}catch{return null}}
 function remember(k,v){try{if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch{}}
@@ -2455,7 +2496,20 @@ function breakdown(r){
 }
 function freshStats(){return {rolls:0,won:0,lost:0,push:0,net:0,largest:0,weight:0,cost:0,unknown:false,data:[],done:[],recent:[]}}
 const statsKey=m=>'crapsStats4.'+m;
-const statsFor=m=>({...freshStats(),...readLocal(statsKey(m),{})});
+function statsFor(m){
+ const t={...freshStats(),...readLocal(statsKey(m),{})};
+ if(m==='training'&&!t.cumulative){
+  // Old points stored 1000 + one lesson's net. Work backwards from the
+  // total so this also handles a history trimmed to the last 200 rolls.
+  let balance=round(1000+t.net);
+  for(let i=t.data.length-1;i>=0;i--){
+   const previous=round(balance-(t.data[i]-1000));
+   t.data[i]=balance;balance=previous
+  }
+  t.cumulative=true
+ }
+ return t
+}
 function weigh(stats,k,v,rules){
  const e=edge(k,rules);if(e===null)stats.unknown=true;
  else{stats.weight+=v;stats.cost+=v*e}
@@ -2472,7 +2526,8 @@ function record(g,rec,m,id,lesson){
   t.largest=Math.max(t.largest,i.delta);weigh(t,i.k,i.v,rulesOf(g))
  }
  if(lesson&&!t.done.includes(lesson))t.done.push(lesson);
- const wealth=round(g.cash+sum(g.bet));
+ // Lessons start from a fresh example, but the graph tracks cumulative results.
+ const wealth=m==='training'?round(1000+t.net):round(g.cash+sum(g.bet));
  if(!t.data.length)t.data.push(round(wealth-rec.net));
  t.data.push(wealth);t.data=t.data.slice(-201);
  storeLocal(statsKey(m),t)
@@ -2687,7 +2742,7 @@ function bindSettings(){
 }
 
 let returned=0;
-try{const saved=JSON.parse(localStorage.getItem('crapsDK1'));if(saved){
+try{soloRaw=localStorage.getItem(soloKey);const saved=JSON.parse(soloRaw);if(saved){
  const game={...initial(),...saved,rules:saved.rules||defaults};
  const list=[{name:'Solo',cash:game.cash,slot:0,net:0,bet:game.bet}];
  if(validSnapshot({game,list,slot:0},true)&&values.includes(game.chip)){

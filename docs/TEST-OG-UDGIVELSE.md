@@ -55,10 +55,10 @@ Kør en enkelt test med eksempelvis `node tests/chips.cjs`. Ved visuelle ændrin
 
 | Test | Hvad den afslører |
 | --- | --- |
-| [advanced.cjs](../tests/advanced.cjs) | Forkerte udbetalinger og husfordele ved de 36 terningepar. Afprøver desuden øvelser, statistik, temaer og offlinegenstart. |
-| [chips.cjs](../tests/chips.cjs) | Ugyldige beløb, grænser, forslag, mobilbredder, gamle gemninger, fortrydelse og Come ved lav saldo. |
+| [advanced.cjs](../tests/advanced.cjs) | Forkerte udbetalinger og husfordele ved de 36 terningepar. Afprøver også afrunding på små Lay-indsatser, Odds-råd ved lav saldo, træningskurven, temaer og offlinegenstart. |
+| [chips.cjs](../tests/chips.cjs) | Ugyldige beløb, grænser, forslag, mobilbredder, gamle gemninger, deling af solospil mellem faner, fortrydelse og Come ved lav saldo. |
 | [languages.cjs](../tests/languages.cjs) | Manglende oversættelser og pladsholdere, forkert standardsprog, gemt sprogvalg og problemer ved forskellige skærmbredder. |
-| [multiplayer.cjs](../tests/multiplayer.cjs) | Seks lokale spillere, fyldt bord, blandede sprog, individuelle saldi, ugyldige kommandoer og genforbindelse. |
+| [multiplayer.cjs](../tests/multiplayer.cjs) | Seks lokale spillere, fyldt bord, blandede sprog, individuelle saldi, adskillelse fra solo, ugyldige kommandoer og genforbindelse. |
 | [point.cjs](../tests/point.cjs) | Pointtal, næste come-out, hvilende Place, aktive Come-indsatser, gentagne gevinster og nulstilling. |
 | [tables.cjs](../tests/tables.cjs) | Kasterens egen linjeindsats, lav saldo, QR, chat, turneringsslut, revanche, værtskifte og udfald. |
 

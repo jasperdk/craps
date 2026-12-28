@@ -20,7 +20,7 @@ const server=http.createServer((req,res)=>{
  const url='http://127.0.0.1:'+server.address().port+'/craps/';
  await p.goto(url);
  await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
- await p.context().setOffline(true);await p.goto(url+'?v=4.4');
+ await p.context().setOffline(true);await p.goto(url+'?v=4.4.1');
  await p.waitForSelector('#offline');await p.waitForSelector('#pass');
  assert.equal(await p.evaluate(()=>rulesOf(s).set),'classic');
  const checks=await p.evaluate(()=>{
@@ -56,6 +56,13 @@ const server=http.createServer((req,res)=>{
     }
    }
   }
+  // Net Lay profit in cents, with half cents rounded up after commission.
+  for(const k of ['l4','l10'])for(const [v,cents] of [[1,48],[3,143],[5,238],[9,428],[17,808]]){
+   const g={...initial(),skip:true,point:6,rules:{...defaults,set:'extended',fee:5}};
+   for(let i=0;i<v;i++)if(applyMove({game:g},{kind:'add',k,v:1}))throw Error('Lay rejected');
+   const rec=resolve(3,4,g);
+   eq(rec.net,cents/100,k+' stake '+v);eq(g.cash,1000+cents/100,k+' cash');
+  }
   const classic={game:{...initial(),skip:true}};
   if(!applyMove(classic,{kind:'add',k:'horn',v:10}))throw Error('classic accepted Horn');
   const g={...initial(),cash:990,point:6,bet:{come:10}};
@@ -65,6 +72,15 @@ const server=http.createServer((req,res)=>{
   return count
  });
  console.log('Payout, edge and accounting checks',checks);
+ // The first lesson wins 20 each time. Repeating it should add to the curve.
+ await p.evaluate(()=>{lesson(0,'pass');lesson(0,'pass');closeModal()});
+ assert.deepEqual(await p.evaluate(()=>statsFor('training').data),[1000,1020,1040]);
+ await p.evaluate(()=>{
+  const t=statsFor('training');
+  delete t.cumulative;t.data=[1000,1020,1020];storeLocal(statsKey('training'),t)
+ });
+ await p.reload();
+ assert.deepEqual(await p.evaluate(()=>statsFor('training').data),[1000,1020,1040]);
  await p.click('[data-tool=train]');await shot('training4');
  for(let i=0;i<await p.locator('[data-tool=lesson]').count();i++){
   await p.click('[data-index="'+i+'"]');await p.click('[data-tool=answer]');
@@ -94,6 +110,16 @@ const server=http.createServer((req,res)=>{
  for(const width of [320,375,700,844,1024,1440]){
   await p.setViewportSize({width,height:width===844?390:850});
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width)
+ }
+ for(const code of ['da','en']){
+  await p.selectOption('#language',code);
+  for(const cash of [0,4,5]){
+   const [actual,expected]=await p.evaluate(cash=>{
+    s={...initial(),rules:{...defaults,set:'extended',min:5},cash,point:6,bet:{pass:1000-cash}};
+    render();return [$('.tip p').textContent,cash<5?tr('noOdds',5):tr('oddsTip')]
+   },cash);
+   assert.equal(actual,expected,code+' Odds with cash '+cash)
+  }
  }
  assert.deepEqual(errors,[]);console.log('PWA offline, trainer, stats, themes and extended betting passed.')
  }finally{server.close();await browser.close()}

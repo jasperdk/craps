@@ -1,6 +1,6 @@
 # Craps på dansk og engelsk
 
-[Spil version 4.4](https://jasperdk.github.io/craps/?v=4.4) · [Fortsæt i en ny session](docs/SESSION.md) · [Plan og teststatus](PLAN.md)
+[Spil version 4.4.1](https://jasperdk.github.io/craps/?v=4.4.1) · [Fortsæt i en ny session](docs/SESSION.md) · [Plan og teststatus](PLAN.md)
 
 Lær craps ved at spille alene eller sammen med op til fem venner. Guiden forklarer dit seneste kast og viser, hvad der kan ske med dine indsatser på det næste. Spillet er gratis og kræver ingen konto.
 
@@ -39,7 +39,7 @@ Tryk på **Klassisk** under jetonerne eller **Indstillinger → Bordregler**. V�
 - På **Klassisk** skal kasteren selv satse på **Pass Line** eller **Don’t Pass** ved hvert come-out. De andre spillere kan frit vælge deres indsatser eller sidde over. En vindende Place-indsats bliver stående. Har du fx 12 på Place 6 og slår 6 med aktivt pointtal, får du 14 i gevinst og har stadig 12 på feltet. Du kan tage indsatsen hjem under **Mine indsatser**. Slår du 7 med aktivt pointtal, taber du den.
 - På **Udvidet** får du både gevinsten og Place-indsatsen tilbage. Kasteren kan spille uden en linjeindsats. Her afrundes gevinster til to decimaler pr. indsats.
 - Rammer du pointtallet, slutter runden. Tilbageværende Place-indsatser får mærket **OFF**. De er på pause under hele come-out, også hvis du slår deres tal eller 7. De bliver aktive fra kastet efter et nyt pointtal. Det samme gælder Hardways, Buy og Lay på Udvidet. Et **C** eller **D** på et tal gælder fortsat under come-out. Come vinder, hvis tallet kommer før 7, og Don’t Come vinder, hvis 7 kommer først.
-- Bordreglerne bestemmer minimum pr. felt, højeste ekstra risiko på Odds, udbetalingen på Field ved 12 og kommission ved gevinst. Buy beregner gebyret af indsatsen og Lay af bruttogevinsten.
+- Bordreglerne bestemmer minimum pr. felt, højeste ekstra risiko på Odds, udbetalingen på Field ved 12 og kommission ved gevinst. Buy beregner gebyret af indsatsen og Lay af bruttogevinsten. Ved en halv hundrededel rundes op. På Lay 4 giver 3 jetoner med 5 % kommission derfor 1,43 i nettogevinst, hvis 7 kommer først.
 
 ## Hele jetoner på Klassisk
 
@@ -57,13 +57,15 @@ Hvis ingen kan dække en linjeindsats, og der kun er bundne Come-indsatser tilba
 
 ## Lær spillet
 
+Når du har Pass Line og et pointtal, tjekker guiden, om du har råd til den mindste tilladte Odds-indsats på det valgte bord.
+
 **Hvorfor?** forklarer de afgjorte indsatser. **Chancer** viser alle 36 terningepar. **Træning** har 17 øvelser med faste eksempler og egen saldo. Vælg mellem at minimere husfordelen og at begrænse beløbet i risiko. Rigtige spil bruger tilfældige kast.
 
-**Statistik** viser separate resultater for solo, træning og spil med venner på denne enhed. Gevinstprocenten er vundne divideret med vundne og tabte. Husfordelen vægtes efter oprindelig indsats og inkluderer åbne indsatser. Kurven viser formuen inklusive bundne indsatser over op til 200 kast. Du kan nulstille tallene for hver spiltype separat.
+**Statistik** viser separate resultater for solo, træning og spil med venner på denne enhed. Gevinstprocenten er vundne divideret med vundne og tabte. Husfordelen vægtes efter oprindelig indsats og inkluderer åbne indsatser. Kurven viser formuen inklusive bundne indsatser over op til 200 kast. I træning viser kurven 1.000 plus det samlede nettoresultat af øvelserne. Du kan nulstille tallene for hver spiltype separat.
 
 ## Gem eller nulstil dit spil
 
-Solospillet gemmes automatisk i den aktuelle browser, når den tillader lokal lagring. Brug samme browserprofil og samme adresse for at fortsætte. En anden enhed, en downloadet HTML-fil og GitHub Pages deler ikke automatisk saldo.
+Solospillet gemmes automatisk i den aktuelle browser, når den tillader lokal lagring. Brug samme browserprofil og samme adresse for at fortsætte. Åbne faner på samme webadresse deler solospillet. Vent på, at den næste fane viser den nye saldo, før du spiller videre dér. Et vennebord har sin egen saldo. En anden enhed, en downloadet HTML-fil og GitHub Pages deler ikke automatisk saldo.
 
 | Hvad vil du gøre? | Sådan gør du |
 | --- | --- |
