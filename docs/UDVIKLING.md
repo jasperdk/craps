@@ -53,6 +53,12 @@ Ved det andet kast får spilleren 10 i oprindelig linjeindsats, 10 i linjegevins
 
 Ved en ny indsatstype skal felt, tilladte tidspunkter, beløb, afregning, pauser, mulighed for at tage indsatsen hjem og statistik passe sammen. Gennemgå også `edge`, `helpText`, evt. `extraHelp`, `lessons` og `validSnapshot`. Beregn forventede facit uafhængigt af produktionskoden i testen.
 
+## Spilleside og menu
+
+Spillesiden viser spillet, saldoen, hjælp og vejledning. `mainMenu` opretter knapperne til indstillinger, bordregler, spil med venner, træning, chancer og statistik i dialogen. På et vennebord viser samme menu bordadministration, chat og stilling. `menuBack` går tilbage til menuen. Spilleregler og hjælp til låste felter er læsevisninger. Knappen til flere felter skifter kun visning på Udvidet.
+
+Ved nye indstillinger skal betjeningen ligge i menuen. Eksempelvis læser `renderStrategy` spillerens valg, mens `settings` viser vælgeren. Brug [menu.js](../tests/menu.js) i browsertestene til at åbne menuen og afprøve valgene.
+
 ## Sprog og guide
 
 `startLanguage` foretrækker et gemt valg og derefter grundsproget fra `navigator.language`. Uden match bruges engelsk. `languages` indeholder sprognavn og landestandard. `messages` indeholder teksterne. `tr` indsætter værdier i eksempelvis `{0}`, mens `fmt` viser tal på det valgte sprog.

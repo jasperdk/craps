@@ -57,7 +57,7 @@ Kør en enkelt test med eksempelvis `node tests/chips.cjs`. Ved visuelle ændrin
 | --- | --- |
 | [advanced.cjs](../tests/advanced.cjs) | Forkerte udbetalinger og husfordele ved de 36 terningepar. Kontrollerer strategiguidens beløb, husfordel og sprog. Afprøver også afrunding på små Lay-indsatser, Odds-råd ved lav saldo, træningskurven, temaer og offlinegenstart. |
 | [chips.cjs](../tests/chips.cjs) | Ugyldige beløb, grænser, forslag, mobilbredder, gamle gemninger, deling af solospil mellem faner, fortrydelse og Come ved lav saldo. |
-| [languages.cjs](../tests/languages.cjs) | Manglende oversættelser og pladsholdere, forkert standardsprog, gemt sprogvalg og problemer ved forskellige skærmbredder. |
+| [languages.cjs](../tests/languages.cjs) | Indstillinger uden for menuen, navigation tilbage fra indstillinger, oversættelser, gemt sprogvalg og layout ved forskellige skærmbredder. |
 | [multiplayer.cjs](../tests/multiplayer.cjs) | Seks lokale spillere, fyldt bord, blandede sprog, individuelle saldi, adskillelse fra solo, ugyldige kommandoer og genforbindelse. |
 | [point.cjs](../tests/point.cjs) | Pointtal, næste come-out, hvilende Place, aktive Come-indsatser, gentagne gevinster og nulstilling. |
 | [tables.cjs](../tests/tables.cjs) | Strategiråd til kaster og medspiller, kasterens egen linjeindsats, lav saldo, QR, chat, turneringsslut, revanche, værtskifte og udfald. |
@@ -68,7 +68,7 @@ Ved fejl skal du notere testfil, første fejlmeddelelse, gren og commit. Gentag 
 
 Multiplayertestene i repoet bruger faner i samme browser med BroadcastChannel. For også at kontrollere PeerJS og WebRTC skal du bruge to adskilte browserprofiler eller to enheder. Brug testnavne og hold invitationskoden privat.
 
-1. Åbn [den udgivne side](https://jasperdk.github.io/craps/) hos værten. Start et privat klassisk bord på dansk. Åbn invitationslinket i den anden profil, vælg engelsk og tilslut gæsten.
+1. Åbn [den udgivne side](https://jasperdk.github.io/craps/) hos værten. Vælg **Menu → Spil med venner**, og start et privat klassisk bord på dansk. Åbn invitationslinket i den anden profil, vælg engelsk og tilslut gæsten.
 2. Lad værten lægge 10 på Pass Line og gæsten 25 på Don’t Pass. Kontrollér frie saldi på henholdsvis 990 og 975. Kasteren skal vente på gæstens klarmelding.
 3. Lad gæsten melde sig klar, fortryde klarmeldingen og melde sig klar igen. Kast én gang. Begge skal se de samme terninger og det samme pointtal med hver sin forklaring.
 4. Genindlæs gæstens fane, og tilslut igen. Kontrollér, at gæsten får samme plads, saldo og indsatser. Der må ikke være kommet et ekstra kast.
@@ -112,7 +112,7 @@ Ved ren dokumentation kan HTML være identisk på flere commits. Kontrollér da 
 | Problem | Første kontrol |
 | --- | --- |
 | 404 på GitHub Pages | Brug `https://jasperdk.github.io/craps/` med projektnavnet. Se under **Settings → Pages**, at kilden er `main` og roden, at filen hedder `index.html`, og at seneste Pages-kørsel lykkedes. |
-| Gammel udgave efter en opdatering | Afslut igangværende indsatser og forlad fællesbordet. Vælg **Indstillinger → Opdatér spil**, når knappen vises, eller luk alle spilfaner og åbn igen online. Service workeren fjerner forespørgselsdelen af adressen ved cacheopslag. Et nyt `?v=` alene tømmer derfor ikke cachen. |
+| Gammel udgave efter en opdatering | Afslut igangværende indsatser og forlad fællesbordet. Vælg **Menu → Indstillinger → Opdatér spil**, når knappen vises, eller luk alle spilfaner og åbn igen online. Service workeren fjerner forespørgselsdelen af adressen ved cacheopslag. Et nyt `?v=` alene tømmer derfor ikke cachen. |
 | Solo virker, men venner kan ikke tilslutte sig | Kontrollér, at begge bruger samme version, at værtsfanen er åben, og at invitationen er aktuel. Prøv adskilte profiler og eventuelt et andet netværk. En turnering låser nye deltagere ude efter første kast. |
 | En gemning ser ud til at mangle | Kontrollér browserprofil, webadresse og privat tilstand. Undgå at slette webstedsdata som første trin. Det kan fjerne både spil og statistik. |
 | En udgivelse skal rulles tilbage | Find det fejlbehæftede commit. Forbered en målrettet tilbageførsel med `git revert`, og gennemgå resultatet. Giv ændrede spilfiler en ny cacheversion, test og udgiv efter samme procedure. |

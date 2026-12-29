@@ -1,3 +1,4 @@
+const {menu,setting}=require('./menu.js');
 const assert=require('node:assert/strict');
 const path=require('node:path');
 const fs=require('node:fs');
@@ -20,39 +21,39 @@ const server=http.createServer((req,res)=>{
  const url='http://127.0.0.1:'+server.address().port+'/craps/';
  await p.goto(url);
  await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
- await p.context().setOffline(true);await p.goto(url+'?v=4.5');
+ await p.context().setOffline(true);await p.goto(url+'?v=4.6');
  await p.waitForSelector('#offline');await p.waitForSelector('#pass');
  assert.equal(await p.evaluate(()=>rulesOf(s).set),'classic');
  // The strategy guide only advises. It never submits a bet.
- assert.equal(await p.inputValue('#strategy'),'strategyOff');
+ assert.equal(await p.evaluate(()=>pref.strategy),'strategyOff');
  assert.equal(await p.textContent('#strategyAdvice'),'');
- await p.selectOption('#strategy','lowRisk');
+ await setting(p,'#strategySetting','lowRisk');
  assert.match(await p.textContent('#strategyAdvice strong'),/1 på Pass Line/);
- await p.click('#skip');
- await p.selectOption('#strategy','optimal');
+ await menu(p,'#skip');
+ await setting(p,'#strategySetting','optimal');
  assert.match(await p.textContent('#strategyAdvice strong'),/1 på Don’t Pass/);
  assert.equal(await p.locator('#strategyAdvice dd').last().textContent(),'1,36 %');
- await p.selectOption('#strategy','balanced');
+ await setting(p,'#strategySetting','balanced');
  assert.match(await p.textContent('#strategyAdvice strong'),/10 på Pass Line/);
  assert.deepEqual(await p.evaluate(()=>[s.cash,s.bet,s.undo,s.rolls]),[1000,{},[],0]);
  await p.reload();
- assert.equal(await p.inputValue('#strategy'),'balanced');
+ assert.equal(await p.evaluate(()=>pref.strategy),'balanced');
  await p.click('#pass');
  await p.evaluate(()=>{randDie=()=>3});
  await p.click('#roll');
  assert.deepEqual(await p.locator('#strategyAdvice dd').allTextContents(),['10','+12','0 %']);
  assert.match(await p.textContent('#strategyAdvice p'),/6 kommer før 7/);
- await p.selectOption('#strategy','lowRisk');
+ await setting(p,'#strategySetting','lowRisk');
  assert.match(await p.textContent('#strategyAdvice strong'),/Undlad/);
- await p.click('#settings');await p.selectOption('#strategySetting','optimal');await p.click('#close');
- assert.equal(await p.inputValue('#strategy'),'optimal');
+ await menu(p,'#settings');await p.selectOption('#strategySetting','optimal');await p.click('#close');
+ assert.equal(await p.evaluate(()=>pref.strategy),'optimal');
  await p.click('#odds');
  assert.equal(await p.locator('#strategyAdvice dd').count(),0);
  await p.click('#undo');
- await p.selectOption('#language','en');
+ await setting(p,'#dialogLang','en');
  assert.match(await p.textContent('#strategyAdvice p'),/6 comes before 7/);
- await p.click('#toggle');assert.equal(await p.isVisible('#strategyPanel'),false);
- await p.click('#toggle');
+ await setting(p,'[data-act=guide]');assert.equal(await p.isVisible('#strategyPanel'),false);
+ await setting(p,'[data-act=guide]');
  for(const width of [320,390,701,820,951,1280]){
   await p.setViewportSize({width,height:844});
   assert.equal(await p.evaluate(()=>['#strategyPanel','#strategyAdvice'].every(k=>$(k).scrollWidth<=$(k).clientWidth)&&document.documentElement.scrollWidth<=innerWidth),true,'strategy width '+width)
@@ -93,8 +94,8 @@ const server=http.createServer((req,res)=>{
  });
  assert.deepEqual(examples,[['layOdds',10,8.33],null,['b6',1,1.2],['dc',1,1],null,['odds',26,39],null,null]);
  console.log(recommendations,'legal strategy suggestions checked');
- await p.selectOption('#strategy','strategyOff');
- await p.selectOption('#language','da');
+ await setting(p,'#strategySetting','strategyOff');
+ await setting(p,'#dialogLang','da');
  await p.evaluate(()=>{s=initial();localStorage.removeItem(statsKey('solo'));render()});
  const checks=await p.evaluate(()=>{
   let count=0;
@@ -154,7 +155,7 @@ const server=http.createServer((req,res)=>{
  });
  await p.reload();
  assert.deepEqual(await p.evaluate(()=>statsFor('training').data),[1000,1020,1040]);
- await p.click('[data-tool=train]');await shot('training4');
+ await menu(p,'[data-tool=train]');await shot('training4');
  for(let i=0;i<await p.locator('[data-tool=lesson]').count();i++){
   await p.click('[data-index="'+i+'"]');await p.click('[data-tool=answer]');
   assert.doesNotMatch(await p.locator('#dialogMain').textContent(),/NaN|undefined/);
@@ -162,9 +163,9 @@ const server=http.createServer((req,res)=>{
  }
  await p.click('#close');assert.equal(await p.evaluate(()=>s.cash),1000);
  assert.equal(await p.evaluate(()=>statsFor('training').done.length),17);
- await p.click('[data-tool=prob]');await p.click('[data-num="8"]');
+ await menu(p,'[data-tool=prob]');await p.click('[data-num="8"]');
  assert.equal(await p.locator('.hit').count(),5);await shot('prob4');await p.click('#close');
- await p.click('[data-tool=advanced]');await p.selectOption('#rule-set','extended');await p.selectOption('#rule-field12','3');await p.click('[data-tool=saveRules]');
+ await menu(p,'#tableRules');await p.selectOption('#rule-set','extended');await p.selectOption('#rule-field12','3');await p.click('[data-tool=saveRules]');
  await p.click('#horn');await shot('extra4');
  // Check the DOM in the same event, before any timer or animation can finish.
  assert.equal(await p.evaluate(()=>{
@@ -174,8 +175,8 @@ const server=http.createServer((req,res)=>{
     && !document.querySelector('.flight,.cube') && !document.querySelector('.dice').getAnimations({subtree:true}).length;
  }),true);
  assert.equal(await p.evaluate(()=>s.cash),1270);
- await p.click('#settings');await p.selectOption('#theme','riviera');await p.click('[data-pref=voice]');await p.click('#close');
- await p.click('[data-tool=stats]');await shot('stats4');await p.click('#close');
+ await menu(p,'#settings');await p.selectOption('#theme','riviera');await p.click('[data-pref=voice]');await p.click('#close');
+ await menu(p,'[data-tool=stats]');await shot('stats4');await p.click('#close');
  await p.reload();assert.equal(await p.evaluate(()=>s.cash),1270);
  assert.equal(await p.evaluate(()=>rulesOf(s).set),'extended');
  assert.equal(await p.evaluate(()=>pref.theme),'riviera');
@@ -185,7 +186,7 @@ const server=http.createServer((req,res)=>{
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width)
  }
  for(const code of ['da','en']){
-  await p.selectOption('#language',code);
+  await setting(p,'#dialogLang',code);
   for(const cash of [0,4,5]){
    const [actual,expected]=await p.evaluate(cash=>{
     s={...initial(),rules:{...defaults,set:'extended',min:5},cash,point:6,bet:{pass:1000-cash}};

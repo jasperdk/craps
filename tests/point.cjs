@@ -1,3 +1,4 @@
+const {menu}=require('./menu.js');
 const assert=require('node:assert/strict');
 const path=require('node:path');
 const {chromium}=require('playwright');
@@ -39,7 +40,7 @@ const {chromium}=require('playwright');
    })
   });
   assert.deepEqual(repeated,[[992,12,14],[1006,12,14],[1006,0,-22]]);
-  await p.click('#skip');await p.click('#pass');
+  await menu(p,'#skip');await p.click('#pass');
   await p.evaluate(()=>{let dice=[3,3,3,3];randDie=()=>dice.shift()});
   await p.click('#roll');await p.click('#p8');
   assert.equal(await p.evaluate(()=>s.bet.p8),undefined);
@@ -73,7 +74,7 @@ const {chromium}=require('playwright');
   assert.equal(await p.evaluate(()=>s.bet.c6),6);
   assert.match(await p.locator('#feedback > .resting').textContent(),/Place 8/);
   assert.match(await p.locator('#feedback > .remain:not(.resting)').textContent(),/Come 6/);
-  await p.click('#settings');await p.click('[data-act=restart]');await p.click('[data-act=reset]');
+  await menu(p,'#settings');await p.click('[data-act=restart]');await p.click('[data-act=reset]');
   await p.reload();
   assert.deepEqual(await p.evaluate(()=>[s.cash,s.point,s.rolls,s.bet]),[1000,0,0,{}]);
   assert.deepEqual(errors,[]);

@@ -1,3 +1,4 @@
+const {menu,setting}=require('./menu.js');
 // Two independent clients exercise the shared table through real UI events.
 const assert=require('node:assert/strict');
 const path=require('node:path');
@@ -12,10 +13,10 @@ const site='http://localhost:3000/craps/';
   const p=await ctx.newPage();p.setDefaultTimeout(13000);
   p.on('pageerror',e=>{errors.push(e.stack);console.log(e.stack)});
   await p.addInitScript(()=>{Object.defineProperty(window,'Peer',{get:()=>undefined,set:()=>{},configurable:true})});
-  await p.goto(site+(code?'?v=4.5#bord='+code:''));
+  await p.goto(site+(code?'?v=4.6#bord='+code:''));
   await p.evaluate(()=>{s.motion=false});
   if(!code){
-   await p.click('#friends');await p.click('#setup summary');
+   await menu(p,'#friends');await p.click('#setup summary');
    await p.selectOption('#rule-set',set);await p.selectOption('#limit','5')
   }
   await p.fill('#nickname',name);await p.click('[type=submit]');
@@ -28,8 +29,8 @@ const site='http://localhost:3000/craps/';
  await shooter.waitForFunction(()=>room?.entered);
  await owner.click('[data-mp=back]');await owner.click('#passDice');
  await shooter.waitForFunction(()=>room.shooter===room.slot);
- await owner.selectOption('#strategy','lowRisk');
- await shooter.selectOption('#strategy','lowRisk');
+ await setting(owner,'#strategySetting','lowRisk');
+ await setting(shooter,'#strategySetting','lowRisk');
  assert.match(await owner.textContent('#strategyAdvice'),/sidde over/);
  assert.match(await shooter.textContent('#strategyAdvice'),/Don’t Pass/);
  await owner.click('#pass');await owner.click('#roll');
@@ -79,8 +80,8 @@ const site='http://localhost:3000/craps/';
  await h.click('[data-mp=back]');
  const g=await player('Bo',code);await g.waitForFunction(()=>room?.entered);
  assert.equal(await g.evaluate(()=>s.rules.set),'extended');
- await g.click('#chat');await g.fill('#chatLine','<b>Hej!</b>');await g.click('#talk button[type=submit]');
- await h.waitForFunction(()=>room.chat.length===1);await h.click('#chat');
+ await menu(g,'#chat');await g.fill('#chatLine','<b>Hej!</b>');await g.click('#talk button[type=submit]');
+ await h.waitForFunction(()=>room.chat.length===1);await menu(h,'#chat');
  assert.equal(await h.locator('#chatList b').count(),1);assert.match(await h.locator('#chatList').textContent(),/<b>Hej!/);
  await h.click('#close');await g.click('#close');
  await h.click('[data-tool=advanced]');await h.click('#horn');await h.click('#horn');await h.click('#undo');
@@ -118,7 +119,7 @@ const site='http://localhost:3000/craps/';
  await g.waitForFunction(()=>!room.finished&&s.rolls===0);
  assert.equal(await h.evaluate(()=>s.cash),1000);
  await g.click('[data-tool=advanced]');await g.click('#horn');await h.waitForFunction(()=>room.roster[1].bet.horn===40&&room.seats[1].ack===room.seq);
- await h.click('#friends');await h.click('[data-tool=handover]');await h.click('[data-tool=commitTransfer]');
+ await menu(h,'#friends');await h.click('[data-tool=handover]');await h.click('[data-tool=commitTransfer]');
  await g.waitForFunction(()=>room?.host&&room.roster.every(x=>x.online));
  await h.waitForFunction(()=>room&&!room.host&&!room.paused);
  assert.equal(await g.evaluate(()=>s.bet.horn),40);

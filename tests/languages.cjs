@@ -1,3 +1,4 @@
+const {menu,setting}=require('./menu.js');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
@@ -18,7 +19,23 @@ const { chromium } = require('playwright');
       assert.equal(await lang(),expected);
       assert.equal(await content('#cash'), expected==='da'?'1.000':'1,000');
       assert.equal(await content('#lesson h1'),expected==='da'?'Din første indsats':'Your first bet');
-      assert.equal(await page.locator('#settings').getAttribute('aria-label'),expected==='da'?'Indstillinger':'Settings');
+      assert.equal(await page.locator('#menu').getAttribute('aria-label'),'Menu');
+      assert.deepEqual(await page.locator('header button:visible').evaluateAll(nodes=>nodes.map(b=>b.id)),['rules','menu']);
+      assert.equal(await page.locator('select:visible,[role=switch]:visible,main [data-tool]:visible,#skip:visible,#friends:visible').count(),0);
+      await page.click('#rules');
+      assert.equal(await page.locator('#dialogMain button,#dialogMain select').count(),0);
+      await page.click('#close');
+      await page.click('#field');
+      assert.equal(await page.locator('[data-act=unlock]').count(),0);
+      await page.click('#close');
+      await menu(page,'#settings');
+      await page.click('[data-act=mute]');
+      assert.equal(await page.evaluate(()=>pref.muted),true);
+      await page.click('[data-act=mute]');
+      await page.click('#menuBack');
+      await page.click('#tableRules');
+      assert.equal(await page.isVisible('#rule-set'),true);
+      await page.click('#close');
       await page.evaluate(() => {
         for(const [key,translations] of Object.entries(messages)){
           const params = text => (text.match(/\{\d+\}/g)||[]).sort().join();
@@ -28,11 +45,11 @@ const { chromium } = require('playwright');
         }
       });
       if(locale==='fr-FR'){await page.close();continue}
-      await page.selectOption('#language','da');
+      await setting(page,'#dialogLang','da');
       await page.click('#pass');
       await page.evaluate(() => {s.motion=false;randDie=()=>3});
       await page.click('#roll');await page.waitForFunction(()=>s.point===6);
-      await page.selectOption('#language','en');
+      await setting(page,'#dialogLang','en');
       assert.equal(await content('#lesson h1'),'Your point is 6');
       assert.equal(await content('#total'),'10');
       await page.click('#odds');
@@ -40,7 +57,7 @@ const { chromium } = require('playwright');
       assert.equal(await content('#cash'),'1,022');
       await page.reload();
       assert.equal(await lang(),'en');
-      await page.click('#settings');await page.selectOption('#dialogLang','da');
+      await menu(page,'#settings');await page.selectOption('#dialogLang','da');
       assert.equal(await content('#modalHeading'),'Indstillinger');
       await page.click('#close');await page.click('#history');
       assert.match(await content('#dialogMain'),/Runde 1/);
@@ -51,7 +68,7 @@ const { chromium } = require('playwright');
         s.log=[{a:2,b:3,n:5,p:6,next:6,end:false,r:1,net:0,items:[{k:'come',txt:'Come flytter til 5'}]}];
         save();
       });
-      await page.reload();await page.selectOption('#language','en');
+      await page.reload();await setting(page,'#dialogLang','en');
       assert.match(await content('#feedback'),/Come moves to 5/);
       assert.match(await content('#lesson'),/Come on 5/);
       await page.click('#rules');
@@ -65,11 +82,14 @@ const { chromium } = require('playwright');
       assert.equal(await page.inputValue('#enterCode'),'ABCD-2345-EFGH');
       await page.click('#close');
       for (const code of ['da','en']){
-        await page.selectOption('#language',code);
+        await setting(page,'#dialogLang',code);
         for(const width of [320,360,390,768,781,820,950,951,1024,1081,1280,1440]){
           await page.setViewportSize({width,height:860});
           assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
-          const overflow = await page.evaluate(()=>[...document.querySelectorAll('header button,.language,#roll,.nav,.guide-footer')].filter(e=>e.scrollWidth>e.clientWidth+2).map(e=>e.id||e.className));
+          await page.click('#menu');
+          assert.equal(await page.evaluate(()=>$('#modal').scrollWidth<=$('#modal').clientWidth),true);
+          await page.click('#close');
+          const overflow = await page.evaluate(()=>[...document.querySelectorAll('header button,#roll,.nav,.guide-footer')].filter(e=>e.scrollWidth>e.clientWidth+2).map(e=>e.id||e.className));
           assert.deepEqual(overflow,[],code+' '+width+' '+overflow);
           if (process.env.SHOTS && [390,1280].includes(width))await page.screenshot({path:path.join(process.env.SHOTS,code+width+'.png'),fullPage:true});
         }

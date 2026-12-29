@@ -1,6 +1,6 @@
 # Craps på dansk og engelsk
 
-[Spil version 4.5](https://jasperdk.github.io/craps/?v=4.5) · [Fortsæt i en ny session](docs/SESSION.md) · [Plan og teststatus](PLAN.md)
+[Spil version 4.6](https://jasperdk.github.io/craps/?v=4.6) · [Fortsæt i en ny session](docs/SESSION.md) · [Plan og teststatus](PLAN.md)
 
 Lær craps ved at spille alene eller sammen med op til fem venner. Guiden forklarer dit seneste kast og viser, hvad der kan ske med dine indsatser på det næste. Spillet er gratis og kræver ingen konto.
 
@@ -8,7 +8,9 @@ Lær craps ved at spille alene eller sammen med op til fem venner. Guiden forkla
 
 Vælg en jeton, tryk på **Pass Line** og derefter **Kast terninger**. Du får 1.000 virtuelle jetoner uden pengeværdi. På første kast vinder 7 og 11, mens 2, 3 og 12 taber. Et andet tal bliver dit pointtal. Ram det før 7 for at vinde.
 
-![Crapsbordet med fælles kast, jetoner og individuel guide](bord.png)
+Tryk på bogen øverst for at læse **Spilleregler**. De tre streger øverst til højre åbner **Menu**. Her kan du tilpasse spillet, spille med venner, træne og se statistik. Pilen i en undermenu fører tilbage til menuen. Krydset lukker den og viser spillet igen.
+
+![Crapsbordet med jetoner og guide til første indsats](bord.png)
 
 ## Fortsæt arbejdet i en anden session
 
@@ -25,7 +27,7 @@ Vælg en jeton, tryk på **Pass Line** og derefter **Kast terninger**. Du får 1
 
 ## Vælg bord
 
-Tryk på **Klassisk** under jetonerne eller **Indstillinger → Bordregler**. Vælg **Klassisk** eller **Udvidet**, og tryk **Anvend**. Du kan skifte mellem runder, når alle indsatser er afgjort eller fjernet. På et fællesbord træffer værten valget i oprettelsesvinduet.
+Åbn **Menu → Bordregler**. Vælg **Klassisk** eller **Udvidet**, og tryk **Anvend**. Du kan skifte mellem runder, når alle indsatser er afgjort eller fjernet. På et fællesbord træffer værten valget i oprettelsesvinduet.
 
 | Bord | Væddemål |
 | --- | --- |
@@ -34,7 +36,7 @@ Tryk på **Klassisk** under jetonerne eller **Indstillinger → Bordregler**. V�
 
 **Flere felter** og **Hovedbord** skifter mellem de to dele af et udvidet bord. Du kan se indsatser på den anden del under jetonerne. Navnene beskriver udvalget i spillet. Fysiske casinoer kan tilbyde begge udvalg og forskellige regler.
 
-- I solo åbner Don’t Pass og Field efter én runde, Place efter to og Come og Don’t Come efter tre. Vælg **Spring introen over** for at åbne hovedbordet straks.
+- I solo åbner Don’t Pass og Field efter én runde, Place efter to og Come og Don’t Come efter tre. Vælg **Menu → Spring introen over** for at åbne hovedbordet straks.
 - **Horn ×4** satser én jeton på hvert af tallene 2, 3, 11 og 12. Ved træf trækkes de tre tabte dele fra gevinsten.
 - På **Klassisk** skal kasteren selv satse på **Pass Line** eller **Don’t Pass** ved hvert come-out. De andre spillere kan frit vælge deres indsatser eller sidde over. En vindende Place-indsats bliver stående. Har du fx 12 på Place 6 og slår 6 med aktivt pointtal, får du 14 i gevinst og har stadig 12 på feltet. Du kan tage indsatsen hjem under **Mine indsatser**. Slår du 7 med aktivt pointtal, taber du den.
 - På **Udvidet** får du både gevinsten og Place-indsatsen tilbage. Kasteren kan spille uden en linjeindsats. Her afrundes gevinster til to decimaler pr. indsats.
@@ -59,13 +61,13 @@ Hvis ingen kan dække en linjeindsats, og der kun er bundne Come-indsatser tilba
 
 Når du har Pass Line og et pointtal, tjekker guiden, om du har råd til den mindste tilladte Odds-indsats på det valgte bord.
 
-**Hvorfor?** forklarer de afgjorte indsatser. **Chancer** viser alle 36 terningepar. **Træning** har 17 øvelser med faste eksempler og egen saldo. Vælg mellem at minimere husfordelen og at begrænse beløbet i risiko. Rigtige spil bruger tilfældige kast.
+**Hvorfor?** forklarer de afgjorte indsatser. **Menu → Chancer** viser alle 36 terningepar. **Menu → Træning** har 17 øvelser med faste eksempler og egen saldo. Vælg mellem at minimere husfordelen og at begrænse beløbet i risiko. Rigtige spil bruger tilfældige kast.
 
-**Statistik** viser separate resultater for solo, træning og spil med venner på denne enhed. Gevinstprocenten er vundne divideret med vundne og tabte. Husfordelen vægtes efter oprindelig indsats og inkluderer åbne indsatser. Kurven viser formuen inklusive bundne indsatser over op til 200 kast. I træning viser kurven 1.000 plus det samlede nettoresultat af øvelserne. Du kan nulstille tallene for hver spiltype separat.
+**Menu → Statistik** viser separate resultater for solo, træning og spil med venner på denne enhed. Gevinstprocenten er vundne divideret med vundne og tabte. Husfordelen vægtes efter oprindelig indsats og inkluderer åbne indsatser. Kurven viser formuen inklusive bundne indsatser over op til 200 kast. I træning viser kurven 1.000 plus det samlede nettoresultat af øvelserne. Du kan nulstille tallene for hver spiltype separat.
 
 ### Strategiguide
 
-Vælg **Strategiguide** under **Din guide** eller i **Indstillinger**. Funktionen er slået fra til at begynde med. Dit valg gemmes i browseren. Guiden opdaterer sit forslag efter indsatser og kast. Du placerer selv jetonerne.
+Åbn **Menu → Indstillinger → Strategiguide**. Forslagene vises under **Din guide**. Funktionen er slået fra til at begynde med. Dit valg gemmes i browseren. Guiden opdaterer sit forslag efter indsatser og kast. Du placerer selv jetonerne.
 
 | Strategi | Sådan vælger guiden |
 | --- | --- |
@@ -83,27 +85,27 @@ Solospillet gemmes automatisk i den aktuelle browser, når den tillader lokal la
 
 | Hvad vil du gøre? | Sådan gør du |
 | --- | --- |
-| Starte forfra med 1.000 jetoner | Vælg **Indstillinger → Start forfra → Start nyt spil** i solo. Det sletter åbne indsatser og kasthistorik og starter introduktionen igen. Bordregler og statistik bevares. |
-| Slette statistikken for én spiltype | Vælg **Statistik → spiltype → Nulstil statistik → Bekræft**. Det sletter også fremskridt for den valgte spiltype. Saldoen bevares. |
-| Gå fra et fællesbord tilbage til solo | Vælg **Forlad bordet** som gæst. Er du vært, kan du først give værtsrollen videre. **Luk bordet** afslutter bordet for alle. |
+| Starte forfra med 1.000 jetoner | Vælg **Menu → Indstillinger → Start forfra → Start nyt spil** i solo. Det sletter åbne indsatser og kasthistorik og starter introduktionen igen. Bordregler og statistik bevares. |
+| Slette statistikken for én spiltype | Vælg **Menu → Statistik → spiltype → Nulstil statistik → Bekræft**. Det sletter også fremskridt for den valgte spiltype. Saldoen bevares. |
+| Gå fra et fællesbord tilbage til solo | Åbn **Menu → Dit bord**, og vælg **Forlad bordet** som gæst. Er du vært, kan du først give værtsrollen videre. **Luk bordet** afslutter bordet for alle. |
 
 ## Spil med venner
 
-1. Vælg **Spil med venner**, skriv dit navn og vælg bordtype. Åbn **Bordregler · Spilform** for at vælge fri leg eller en turnering på 5, 10 eller 20 runder.
+1. Vælg **Menu → Spil med venner**, skriv dit navn og vælg bordtype. Åbn **Bordregler · Spilform** for at vælge fri leg eller en turnering på 5, 10 eller 20 runder.
 2. Vælg **Opret privat bord**. Del link, kode eller QR-kode med op til fem venner. Brug den samme version af spillet.
-3. Tryk på en spiller for at se indsatser. I kan chatte, reagere med emoji eller slå chat fra. Værten kan fjerne en spiller.
+3. Vælg **Menu → Dit bord** for at invitere flere eller se spillernes indsatser. Under **Menu → Chat** kan I skrive sammen, reagere med emoji eller slå chat fra. Værten kan fjerne en spiller.
 4. Mindst to spillere skal være tilsluttet. Alle tilsluttede spillere undtagen kasteren vælger **Klar** før hvert kast. Man kan sidde over eller vælge **Ret indsats**. Kasteren kaster, og værten afregner. 7 med aktivt pointtal giver turen videre. Kasteren kan også give terningerne videre frivilligt.
 5. Turneringer låser deltagerlisten ved første kast. Ved rundeloftet returneres frie indsatser, og bundne spilles færdig. På Klassisk slutter turneringen også, hvis alle er under bordets minimum og alle indsatser er afgjort. Højeste formue vinder, og ved lighed deler spillerne førstepladsen. Værten kan starte en revanche.
 
-Gå til bordmenuen og vælg **Giv værtsrollen videre**, inden du lukker værtens fane. Værtskiftet kræver, at alle spillere er online og har kvitteret for den seneste tilstand. Vent på genforbindelse. Ved et uventet udfald forsøger en reservevært at overtage. En afbrudt plads er reserveret i 90 sekunder. Når du forlader bordet, får du dit solospil tilbage.
+Åbn **Menu → Dit bord** og vælg **Giv værtsrollen videre**, inden du lukker værtens fane. Værtskiftet kræver, at alle spillere er online og har kvitteret for den seneste tilstand. Vent på genforbindelse. Ved et uventet udfald forsøger en reservevært at overtage. En afbrudt plads er reserveret i 90 sekunder. Når du forlader bordet, får du dit solospil tilbage.
 
 Del kun invitationen med venner, du stoler på. Alle med koden kan tilslutte sig et åbent bord og se saldi og indsatser. WebRTC kan vise deltagernes IP-adresser. Reserveværten modtager en kopi af bordets tilstand inklusive genforbindelsesnøgler i hukommelsen. Chat gemmes kun midlertidigt ved bordet. Brug et kaldenavn.
 
 ## Sprog, grafik og mobil
 
-Ved første besøg vælger spillet dansk eller engelsk ud fra browserens sprog med engelsk som reserve. **DA / EN** gemmer dit eget valg. Alle kan skifte sprog uafhængigt. Se [udviklerhåndbogen](docs/UDVIKLING.md#sprog-og-guide), hvis du vil tilføje et sprog.
+Ved første besøg vælger spillet dansk eller engelsk ud fra browserens sprog med engelsk som reserve. Vælg selv sprog i **Menu → Indstillinger → Sprog**. Alle kan skifte sprog uafhængigt. Se [udviklerhåndbogen](docs/UDVIKLING.md#sprog-og-guide), hvis du vil tilføje et sprog.
 
-Under **Indstillinger** kan du vælge vejledningsniveau, Las Vegas, Monte Carlo eller VIP, jetonanimationer, vibration og separate lyde. Dealeren anvender kun en lokal stemme på det valgte sprog. Teksten vises også uden stemme. Fuldskærm og vibration afhænger af browseren.
+Under **Menu → Indstillinger** kan du vælge vejledningsniveau, Las Vegas, Monte Carlo eller VIP, jetonanimationer, vibration og separate lyde. Dealeren anvender kun en lokal stemme på det valgte sprog. Teksten vises også uden stemme. Fuldskærm og vibration afhænger af browseren.
 
 Åbn siden online én gang for at gemme den til offlinebrug. Brug **Installér spillet** eller browserens installationsmenu. På iOS vælger du **Del → Føj til hjemmeskærm** i Safari. Solo fungerer offline. Du kan også hente [index.html](index.html) som rå fil og åbne den direkte uden installation.
 
